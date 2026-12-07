@@ -35,7 +35,7 @@ async function readBody(request) {
 }
 
 function baseSignatures(env) {
-  return Number(getEnv(env, 'BASE_SIGNATURES', '300')) || 300;
+  return Number(getEnv(env, 'BASE_SIGNATURES', '50')) || 50;
 }
 
 // ---------- Media (press / video / etc) ----------
