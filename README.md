@@ -39,7 +39,8 @@ npx wrangler pages secret put ADMIN_PW --project-name=savecolor
 npx wrangler pages secret put ADMIN_TOKEN --project-name=savecolor
 ```
 
-`wrangler.toml`의 `[vars]`에 `ADMIN_ID`, `BASE_SIGNATURES`가 있습니다. 필요하면 대시보드에서 덮어쓰세요.
+`ADMIN_ID`, `ADMIN_PW`, `ADMIN_TOKEN`, `BASE_SIGNATURES` 모두 secrets로 등록합니다.  
+(`wrangler.toml`의 `[vars]`에 같은 이름을 두면 배포가 "Binding name already in use"로 실패합니다.)
 
 ### 4) 배포
 

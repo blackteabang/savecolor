@@ -8,8 +8,5 @@ database_name = "savecolor"
 database_id = "3cbc7a9a-11c3-45b8-8aca-e20146a2ee49"
 preview_database_id = "3cbc7a9a-11c3-45b8-8aca-e20146a2ee49"
 
-[vars]
-BASE_SIGNATURES = "50"
-ADMIN_ID = "admin"
-# Set secrets in Cloudflare dashboard / `wrangler pages secret put`:
-# ADMIN_PW, ADMIN_TOKEN
+# 환경변수는 [vars] 가 아니라 Pages secrets 로 관리합니다 (이름 충돌 방지).
+#   npx wrangler pages secret put ADMIN_ID|ADMIN_PW|ADMIN_TOKEN|BASE_SIGNATURES --project-name=savecolor
