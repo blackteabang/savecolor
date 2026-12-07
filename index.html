@@ -419,12 +419,12 @@
                 <div class="bg-blue-900/40 p-4 sm:p-6 rounded-2xl border border-blue-400/30">
                     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-1 sm:gap-0 mb-3">
                         <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-blue-200">설립 지지 서명 현황</span>
-                        <span id="signature-count-display" class="text-xl sm:text-2xl font-black text-[#FFD700]">50 / 1,000</span>
+                        <span id="signature-count-display" class="text-xl sm:text-2xl font-black text-[#FFD700]">300 / 1,000</span>
                     </div>
                     <div class="w-full bg-blue-800 rounded-full h-3 sm:h-4 overflow-hidden">
                         <div id="progress-bar" class="progress-bar-fill h-full w-[0%]"></div>
                     </div>
-                    <p id="signature-progress-msg" class="text-xs text-blue-200 mt-3 font-medium leading-relaxed break-keep">현재 5% 달성! 비영리기관 설립을 위해 950명의 서명이 더 필요합니다.</p>
+                    <p id="signature-progress-msg" class="text-xs text-blue-200 mt-3 font-medium leading-relaxed break-keep">현재 30% 달성! 비영리기관 설립을 위해 700명의 서명이 더 필요합니다.</p>
                 </div>
             </div>
 
@@ -784,7 +784,7 @@
 
         // --- [State Management] ---
         let currentFilter = 'normal';
-        let signatureCount = 50;
+        let signatureCount = 300;
         // GitHub Pages(프로젝트 사이트)에서는 /savecolor 같은 base path가 필요합니다.
         const SITE_BASE = (() => {
             if (!location.hostname.endsWith('github.io')) return '';
@@ -1121,7 +1121,7 @@
                 if (!metaRes.ok || !sigRes.ok) return;
                 const meta = await metaRes.json();
                 const signatures = await sigRes.json();
-                const base = Number(meta.baseSignatures) || 50;
+                const base = Number(meta.baseSignatures) || 300;
                 const extra = Array.isArray(signatures) ? signatures.length : 0;
                 signatureCount = base + extra + readLocal('signatures').length;
                 updateProgress();
