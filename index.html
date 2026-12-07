@@ -391,12 +391,14 @@
                 다름색
             </div>
             <div class="hidden md:flex gap-8 font-bold text-sm">
+                <a href="#press" class="hover:text-[#0055AA] transition-colors">언론 보도</a>
                 <a href="#mission" class="hover:text-[#0055AA] transition-colors">우리의 미션</a>
                 <a href="#insight" class="hover:text-[#0055AA] transition-colors">데이터 통계</a>
                 <a href="#simulation" class="hover:text-[#0055AA] transition-colors">시각 체험</a>
                 <a href="#guide" class="hover:text-[#0055AA] transition-colors">행동 지침</a>
                 <a href="#voices" class="hover:text-[#0055AA] transition-colors">지지 한마디</a>
                 <a href="#faq" class="hover:text-[#0055AA] transition-colors">오해와 진실</a>
+                <a href="media.html" class="hover:text-[#0055AA] transition-colors">미디어</a>
             </div>
             <a href="#hero-action" class="bg-[#0055AA] text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm hover:bg-blue-800 transition-all shrink-0">
                 서명하기
@@ -453,6 +455,23 @@
         </div>
         <!-- Decorative Canvas Pattern -->
         <canvas id="hero-pattern" class="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none"></canvas>
+    </section>
+
+    <!-- [Section 1-2] Press -->
+    <section id="press" class="py-12 sm:py-16 md:py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12">
+                <span class="text-[#0055AA] font-black text-xs sm:text-sm uppercase tracking-widest">In the News</span>
+                <h2 class="text-2xl sm:text-4xl font-black mt-2 break-keep">언론이 주목한 색각이상</h2>
+                <div class="w-16 sm:w-20 h-1.5 sm:h-2 bg-[#FFD700] mx-auto mt-4 sm:mt-6"></div>
+            </div>
+            <div id="press-list" class="grid md:grid-cols-2 gap-5 sm:gap-8"></div>
+            <div class="text-center mt-8 sm:mt-10">
+                <a href="media.html" class="inline-flex items-center gap-2 bg-[#0055AA] text-white font-black text-sm sm:text-base px-6 sm:px-8 py-3 sm:py-3.5 rounded-full hover:bg-blue-800 transition-all">
+                    미디어 모아보기 <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
     </section>
 
     <!-- [Section 2] Support Comments -->
@@ -676,6 +695,7 @@
                 <div>
                     <h5 class="text-white font-bold mb-4 uppercase tracking-widest text-xs">빠른 링크</h5>
                     <ul class="text-sm space-y-2">
+                        <li><a href="media.html" class="hover:text-white transition-colors">미디어 모아보기</a></li>
                         <li><a href="privacy.html" class="hover:text-white transition-colors">개인정보 처리방침</a></li>
                         <li><a href="terms.html" class="hover:text-white transition-colors">이용 약관</a></li>
                         <li><a href="#" class="hover:text-white transition-colors">서명 참여 내역 확인</a></li>
@@ -688,7 +708,46 @@
         </div>
     </footer>
 
+    <script src="media-data.js"></script>
     <script>
+        // --- [Press: 메인 화면 언론 보도] ---
+        (function renderPress() {
+            const el = document.getElementById('press-list');
+            if (!el) return;
+            const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+            const items = (window.MEDIA_ITEMS || [])
+                .filter((i) => i.featured)
+                .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+                .slice(0, 3);
+            if (!items.length) {
+                document.getElementById('press').classList.add('hidden');
+                return;
+            }
+            el.className = items.length === 1 ? 'grid gap-5 sm:gap-8 max-w-2xl mx-auto' : 'grid md:grid-cols-2 gap-5 sm:gap-8';
+            el.innerHTML = items.map((i) => {
+                const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(i.date || '');
+                const date = m ? `${m[1]}.${m[2]}.${m[3]}` : esc(i.date);
+                const url = /^https?:\/\//i.test(i.url || '') ? i.url : '#';
+                return `
+                <a href="${esc(url)}" target="_blank" rel="noopener noreferrer"
+                   class="group flex flex-col bg-white rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-gray-100 hover:border-[#0055AA] hover:shadow-xl transition-all">
+                    <div class="relative aspect-video bg-gradient-to-br from-[#0055AA] to-[#1e7bd8] overflow-hidden">
+                        ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer"
+                            class="w-full h-full object-cover" onerror="this.style.display='none'">` : ''}
+                        <span class="absolute left-3 top-3 bg-[#FFD700] text-[#0055AA] text-xs font-black px-3 py-1 rounded-full">${esc(i.outlet)}</span>
+                    </div>
+                    <div class="p-5 sm:p-6 flex flex-col gap-2 flex-1">
+                        <span class="text-xs text-gray-400 font-bold">${date}${i.reporter ? ' · ' + esc(i.reporter) : ''}</span>
+                        <h3 class="text-lg sm:text-xl font-black leading-snug break-keep group-hover:text-[#0055AA] transition-colors">${esc(i.title)}</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed break-keep">${esc(i.summary)}</p>
+                        <span class="mt-auto pt-2 text-sm font-black text-[#0055AA]">기사 원문 보기 →</span>
+                    </div>
+                </a>`;
+            }).join('');
+        })();
+
         // --- [Data Storage] ---
         const tabData = {
             '당사자': {

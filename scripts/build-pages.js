@@ -7,6 +7,8 @@ const out = path.join(root, 'public');
 const files = [
   'index.html',
   'admin.html',
+  'media.html',
+  'media-data.js',
   'config.js',
   'faq.json',
   'privacy.html',

@@ -43,6 +43,11 @@ npx wrangler pages secret put ADMIN_TOKEN --project-name=savecolor
 
 ### 4) 배포
 
+GitHub 저장소 `blackteabang/savecolor` 가 Cloudflare Pages에 연결되어 있습니다.  
+`main` 에 푸시하면 자동으로 `npm run build:pages` → `public` 배포됩니다.
+
+수동 배포:
+
 ```bash
 npm run cf:deploy
 ```
@@ -67,6 +72,13 @@ export CLOUDFLARE_API_TOKEN=...
 node scripts/setup-savecolor-dns.js
 ```
 
+
+## 미디어(언론 보도) 추가
+
+`media-data.js` 의 `MEDIA_ITEMS` 맨 앞에 항목을 추가하면 됩니다.
+
+- 메인 화면 "언론 보도"에는 `featured: true` 인 최신 3건이 노출됩니다.
+- `/media.html` ("미디어 모아보기")에는 전체가 유형별(기사/영상/기타)로 모입니다.
 
 ### 로컬 Pages + D1
 

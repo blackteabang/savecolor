@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미디어 모아보기 - 다름색</title>
+    <meta name="description" content="다름색과 색각이상 인식 개선에 관한 언론 보도와 미디어를 모아 봅니다.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
+    <style>
+        :root { --primary: #0055AA; --secondary: #FFD700; }
+        body { font-family: 'Pretendard', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+        .media-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+        .media-filter {
+            padding: 0.55rem 1.05rem;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 999px;
+            background: #fff;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #6B7280;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: color .15s ease, border-color .15s ease, background .15s ease;
+        }
+        .media-filter:hover { border-color: var(--primary); color: var(--primary); }
+        .media-filter.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .media-card {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+        }
+        .media-card:hover { box-shadow: 0 12px 28px rgba(0, 85, 170, .12); transform: translateY(-3px); border-color: var(--primary); }
+        .media-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #0055AA, #1e7bd8);
+            overflow: hidden;
+        }
+        .media-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .media-thumb .fallback {
+            position: absolute; inset: 0;
+            display: none; align-items: center; justify-content: center;
+            color: #FFD700; font-weight: 900; font-size: 1.25rem; letter-spacing: .05em;
+        }
+        .media-thumb.is-broken img { display: none; }
+        .media-thumb.is-broken .fallback { display: flex; }
+        .media-badge {
+            display: inline-block;
+            padding: .2rem .6rem;
+            border-radius: 999px;
+            font-size: .6875rem;
+            font-weight: 800;
+            background: #EEF5FF;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b-2 border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="text-xl sm:text-2xl font-black text-[#0055AA] shrink-0">다름색</a>
+            <div class="hidden md:flex gap-8 font-bold text-sm">
+                <a href="index.html#mission" class="hover:text-[#0055AA] transition-colors">우리의 미션</a>
+                <a href="index.html#press" class="hover:text-[#0055AA] transition-colors">언론 보도</a>
+                <a href="media.html" class="text-[#0055AA]">미디어</a>
+                <a href="index.html#voices" class="hover:text-[#0055AA] transition-colors">지지 한마디</a>
+                <a href="index.html#faq" class="hover:text-[#0055AA] transition-colors">오해와 진실</a>
+            </div>
+            <a href="index.html#hero-action" class="bg-[#0055AA] text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm hover:bg-blue-800 transition-all shrink-0">
+                서명하기
+            </a>
+        </div>
+    </nav>
+
+    <header class="bg-[#0055AA] py-12 sm:py-16 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <span class="text-[#FFD700] font-black text-xs sm:text-sm uppercase tracking-widest">Media</span>
+            <h1 class="text-3xl sm:text-5xl font-black mt-2 break-keep">미디어 모아보기</h1>
+            <p class="text-sm sm:text-lg text-blue-100 mt-4 max-w-2xl mx-auto leading-relaxed break-keep">
+                색각이상 인식 개선과 다름색을 다룬 기사와 영상을 한곳에 모았습니다.
+            </p>
+        </div>
+    </header>
+
+    <main class="py-10 sm:py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div id="media-filters" class="media-filters mb-8 sm:mb-10" role="tablist" aria-label="미디어 유형"></div>
+            <p id="media-count" class="text-sm text-gray-500 font-bold mb-4"></p>
+            <div id="media-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+            <div id="media-empty" class="hidden py-16 text-center text-gray-400 text-sm">해당 유형의 미디어가 아직 없습니다.</div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-950 text-gray-400 py-10 border-t-4 border-[#0055AA]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-sm flex flex-col sm:flex-row gap-3 sm:gap-8 sm:justify-between">
+            <div>
+                <div class="text-lg font-black text-white mb-2">다름색</div>
+                <p>대표 이메일: diffredgreen@gmail.com</p>
+                <p class="text-xs mt-3 text-gray-500 leading-relaxed break-keep">
+                    각 기사의 저작권은 해당 언론사에 있으며, 본 페이지는 요약과 원문 링크만 제공합니다.
+                </p>
+            </div>
+            <ul class="space-y-2">
+                <li><a href="index.html" class="hover:text-white transition-colors">메인으로</a></li>
+                <li><a href="privacy.html" class="hover:text-white transition-colors">개인정보 처리방침</a></li>
+                <li><a href="terms.html" class="hover:text-white transition-colors">이용 약관</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="media-data.js"></script>
+    <script>
+        (function () {
+            const items = (window.MEDIA_ITEMS || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+            const labels = window.MEDIA_TYPE_LABELS || {};
+            const filtersEl = document.getElementById('media-filters');
+            const gridEl = document.getElementById('media-grid');
+            const emptyEl = document.getElementById('media-empty');
+            const countEl = document.getElementById('media-count');
+            let current = 'all';
+
+            const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+
+            const safeUrl = (u) => /^https?:\/\//i.test(u || '') ? u : '#';
+
+            const formatDate = (d) => {
+                const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+                return m ? `${m[1]}.${m[2]}.${m[3]}` : esc(d);
+            };
+
+            function renderFilters() {
+                const types = ['all'].concat(Object.keys(labels).filter((t) => items.some((i) => i.type === t)));
+                filtersEl.innerHTML = types.map((t) => {
+                    const label = t === 'all' ? '전체' : labels[t];
+                    const n = t === 'all' ? items.length : items.filter((i) => i.type === t).length;
+                    return `<button type="button" role="tab" class="media-filter${t === current ? ' is-active' : ''}" data-type="${esc(t)}" aria-selected="${t === current}">${esc(label)} ${n}</button>`;
+                }).join('');
+            }
+
+            function renderGrid() {
+                const list = current === 'all' ? items : items.filter((i) => i.type === current);
+                countEl.textContent = `총 ${list.length}건`;
+                emptyEl.classList.toggle('hidden', list.length > 0);
+                gridEl.innerHTML = list.map((i) => `
+                    <a class="media-card" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">
+                        <div class="media-thumb">
+                            ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.title)}" loading="lazy" referrerpolicy="no-referrer">` : ''}
+                            <div class="fallback">${esc(i.outlet)}</div>
+                        </div>
+                        <div class="p-4 sm:p-5 flex flex-col gap-2 flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="media-badge">${esc(labels[i.type] || '기타')}</span>
+                                <span class="text-xs font-bold text-gray-700">${esc(i.outlet)}</span>
+                                <span class="text-xs text-gray-400">${formatDate(i.date)}</span>
+                            </div>
+                            <h2 class="text-base sm:text-lg font-black leading-snug break-keep">${esc(i.title)}</h2>
+                            <p class="text-sm text-gray-600 leading-relaxed break-keep">${esc(i.summary)}</p>
+                            <span class="mt-auto pt-2 text-sm font-black text-[#0055AA]">원문 보기 →</span>
+                        </div>
+                    </a>
+                `).join('');
+                gridEl.querySelectorAll('.media-thumb img').forEach((img) => {
+                    img.addEventListener('error', () => img.parentElement.classList.add('is-broken'));
+                });
+            }
+
+            filtersEl.addEventListener('click', (e) => {
+                const btn = e.target.closest('.media-filter');
+                if (!btn) return;
+                current = btn.dataset.type;
+                renderFilters();
+                renderGrid();
+            });
+
+            renderFilters();
+            renderGrid();
+        })();
+    </script>
+</body>
+</html>
