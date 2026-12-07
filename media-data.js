@@ -1,8 +1,10 @@
-// 미디어(언론 보도·영상 등) 목록입니다.
-// 새 항목은 배열 맨 앞에 추가하면 메인 화면과 /media.html 에 자동 반영됩니다.
+// 미디어(언론 보도·영상 등) 데이터.
+//
+// 운영 중에는 관리자 > "미디어 관리"에서 등록/수정/삭제하고 `/api/media` 로 불러옵니다.
+// 아래 MEDIA_ITEMS 는 API 를 쓸 수 없을 때(정적 호스팅, 로컬 Express 등)만 쓰는 대체 데이터입니다.
 //
 // type: 'article'(기사) | 'video'(영상) | 'etc'(기타)
-// featured: true 이면 메인 화면 "언론 보도" 섹션에 노출 (최신순 최대 3건)
+// featured: true 이면 메인 화면 "언론 보도" 섹션에 노출, 모든 항목은 /media.html 에 노출
 window.MEDIA_ITEMS = [
     {
         id: 'khan-weekly-202612070600011',
@@ -34,4 +36,26 @@ window.MEDIA_TYPE_LABELS = {
     article: '기사',
     video: '영상',
     etc: '기타'
+};
+
+// 미디어 목록 불러오기: API 우선, 실패하면 MEDIA_ITEMS 로 대체.
+// (API 가 빈 배열을 돌려주면 "등록된 미디어 없음"으로 보고 그대로 비워 둡니다.)
+window.loadMediaItems = async function loadMediaItems() {
+    const fallback = () => (window.MEDIA_ITEMS || []).slice();
+    const base = (typeof window.API_BASE === 'string' ? window.API_BASE : '').replace(/\/$/, '');
+    // API 서버가 없는 GitHub Pages 에서는 바로 대체 데이터 사용
+    if (!base && /github\.io$/.test(location.hostname)) return fallback();
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+        const res = await fetch(`${base}/api/media`, { cache: 'no-store', signal: controller.signal });
+        if (!res.ok) return fallback();
+        const data = await res.json();
+        return Array.isArray(data) ? data : fallback();
+    } catch (error) {
+        return fallback();
+    } finally {
+        clearTimeout(timer);
+    }
 };

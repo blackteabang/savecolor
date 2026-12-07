@@ -506,7 +506,7 @@
     </section>
 
     <!-- [Section 1-2] Press -->
-    <section id="press" class="py-12 sm:py-16 md:py-20 bg-gray-50">
+    <section id="press" class="hidden py-12 sm:py-16 md:py-20 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-8 sm:mb-12">
                 <span class="text-[#0055AA] font-black text-xs sm:text-sm uppercase tracking-widest">In the News</span>
@@ -711,21 +711,28 @@
     <script src="media-data.js"></script>
     <script>
         // --- [Press: 메인 화면 언론 보도] ---
-        (function renderPress() {
+        // 관리자 > 미디어 관리에서 "메인 노출"로 선택한 항목만 표시합니다. (없으면 섹션 숨김)
+        (async function renderPress() {
+            const section = document.getElementById('press');
             const el = document.getElementById('press-list');
-            if (!el) return;
+            if (!section || !el) return;
             const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[c]));
-            const items = (window.MEDIA_ITEMS || [])
+            const all = await window.loadMediaItems();
+            const items = all
                 .filter((i) => i.featured)
-                .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-                .slice(0, 3);
+                .sort((a, b) => String(b.date).localeCompare(String(a.date)));
             if (!items.length) {
-                document.getElementById('press').classList.add('hidden');
+                section.classList.add('hidden');
                 return;
             }
-            el.className = items.length === 1 ? 'grid gap-5 sm:gap-8 max-w-2xl mx-auto' : 'grid md:grid-cols-2 gap-5 sm:gap-8';
+            section.classList.remove('hidden');
+            el.className = items.length === 1
+                ? 'grid gap-5 sm:gap-8 max-w-2xl mx-auto'
+                : items.length === 2 || items.length === 4
+                    ? 'grid md:grid-cols-2 gap-5 sm:gap-8'
+                    : 'grid md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8';
             el.innerHTML = items.map((i) => {
                 const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(i.date || '');
                 const date = m ? `${m[1]}.${m[2]}.${m[3]}` : esc(i.date);
@@ -742,7 +749,7 @@
                         <span class="text-xs text-gray-400 font-bold">${date}${i.reporter ? ' · ' + esc(i.reporter) : ''}</span>
                         <h3 class="text-lg sm:text-xl font-black leading-snug break-keep group-hover:text-[#0055AA] transition-colors">${esc(i.title)}</h3>
                         <p class="text-sm text-gray-600 leading-relaxed break-keep">${esc(i.summary)}</p>
-                        <span class="mt-auto pt-2 text-sm font-black text-[#0055AA]">기사 원문 보기 →</span>
+                        <span class="mt-auto pt-2 text-sm font-black text-[#0055AA]">${i.type === 'video' ? '영상 보기' : '원문 보기'} →</span>
                     </div>
                 </a>`;
             }).join('');

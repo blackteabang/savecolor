@@ -76,10 +76,13 @@ node scripts/setup-savecolor-dns.js
 
 ## 미디어(언론 보도) 추가
 
-`media-data.js` 의 `MEDIA_ITEMS` 맨 앞에 항목을 추가하면 됩니다.
+**관리자 페이지(`/admin`) → "미디어 관리"** 에서 추가·수정·삭제합니다. (Cloudflare D1 `media` 테이블에 저장)
 
-- 메인 화면 "언론 보도"에는 `featured: true` 인 최신 3건이 노출됩니다.
-- `/media.html` ("미디어 모아보기")에는 전체가 유형별(기사/영상/기타)로 모입니다.
+- 원문 주소를 넣고 "주소로 자동 채우기"를 누르면 제목·매체·발행일·썸네일을 불러옵니다. 요약은 저작권을 고려해 직접 작성합니다.
+- "메인 노출"을 켠 항목만 메인 화면 "언론 보도"에 표시됩니다. (0건이면 섹션 자체가 숨겨집니다)
+- `/media` ("미디어 모아보기")에는 등록된 전체가 유형별(기사/영상/기타)로 모입니다.
+- 배포 전 원격 D1에 `migrations/0003_media.sql` 적용이 필요합니다: `npm run cf:migrate:remote`
+- API(`/api/media`) 실패 시에는 `media-data.js` 의 정적 목록이 대체로 표시됩니다. (Express/MySQL 모드에는 미디어 API가 없어 이 목록만 사용)
 
 ### 로컬 Pages + D1
 

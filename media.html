@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>미디어 모아보기 - 다름색</title>
     <meta name="description" content="다름색과 색각이상 인식 개선에 관한 언론 보도와 미디어를 모아 봅니다.">
+    <script src="config.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
     <style>
@@ -117,7 +118,7 @@
     <script src="media-data.js"></script>
     <script>
         (function () {
-            const items = (window.MEDIA_ITEMS || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+            let items = [];
             const labels = window.MEDIA_TYPE_LABELS || {};
             const filtersEl = document.getElementById('media-filters');
             const gridEl = document.getElementById('media-grid');
@@ -148,6 +149,9 @@
             function renderGrid() {
                 const list = current === 'all' ? items : items.filter((i) => i.type === current);
                 countEl.textContent = `총 ${list.length}건`;
+                emptyEl.textContent = items.length === 0
+                    ? '등록된 미디어가 아직 없습니다.'
+                    : '해당 유형의 미디어가 아직 없습니다.';
                 emptyEl.classList.toggle('hidden', list.length > 0);
                 gridEl.innerHTML = list.map((i) => `
                     <a class="media-card" href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">
@@ -163,7 +167,7 @@
                             </div>
                             <h2 class="text-base sm:text-lg font-black leading-snug break-keep">${esc(i.title)}</h2>
                             <p class="text-sm text-gray-600 leading-relaxed break-keep">${esc(i.summary)}</p>
-                            <span class="mt-auto pt-2 text-sm font-black text-[#0055AA]">원문 보기 →</span>
+                            <span class="mt-auto pt-2 text-sm font-black text-[#0055AA]">${i.type === 'video' ? '영상 보기' : '원문 보기'} →</span>
                         </div>
                     </a>
                 `).join('');
@@ -180,8 +184,13 @@
                 renderGrid();
             });
 
-            renderFilters();
-            renderGrid();
+            countEl.textContent = '불러오는 중...';
+            window.loadMediaItems().then((list) => {
+                items = list.slice().sort((a, b) =>
+                    String(b.date).localeCompare(String(a.date)) || (Number(b.id) || 0) - (Number(a.id) || 0));
+                renderFilters();
+                renderGrid();
+            });
         })();
     </script>
 </body>
