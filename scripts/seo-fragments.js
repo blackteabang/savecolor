@@ -2,7 +2,8 @@ const fs = require('fs');
 const path = require('path');
 
 const SITE = 'https://savecolor.org';
-const DESCRIPTION = '한국 색각이상(색맹·색약) 당사자 약 150만 명이 지도, 채용, 일상 정보에서 겪는 장벽을 허물기 위한 비영리단체 다름색 설립 서명 캠페인입니다. 같은 기회를 위해 서명해 주세요.';
+const PAGE_TITLE = '다름색 | 색각이상·적록색약·색맹·색약 서명';
+const DESCRIPTION = '색각이상(색맹·색약)과 적록색약·적록색맹을 가진 약 150만 명의 색각이상자가 지도, 채용, 일상에서 겪는 장벽을 허물기 위한 다름색 설립 서명입니다.';
 
 function escapeHtml(str) {
   return String(str)
@@ -66,7 +67,7 @@ function jsonLdScript(items) {
       },
       image: `${SITE}/og-image.png`,
       email: 'diffredgreen@gmail.com',
-      description: '색각이상(색맹·색약) 당사자의 정보 접근성과 기회 평등을 위해 설립을 준비 중인 비영리 캠페인 다름색.',
+      description: '색각이상(색맹·색약, 적록색약·적록색맹) 당사자의 정보 접근성과 기회 평등을 위해 설립을 준비 중인 비영리 캠페인 다름색.',
       slogan: '모두가 같은 색을 보지는 않지만, 같은 기회를 누리는 세상',
       areaServed: { '@type': 'Country', name: '대한민국' },
       knowsLanguage: 'ko'
@@ -85,7 +86,7 @@ function jsonLdScript(items) {
       '@type': 'WebPage',
       '@id': `${SITE}/#webpage`,
       url: `${SITE}/`,
-      name: '다름색 | 색각이상·색맹·색약, 같은 기회를 위한 서명',
+      name: PAGE_TITLE,
       description: DESCRIPTION,
       inLanguage: 'ko',
       isPartOf: { '@id': `${SITE}/#website` },
