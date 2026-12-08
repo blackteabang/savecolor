@@ -76,7 +76,17 @@ node scripts/setup-savecolor-dns.js
 
 ## 검색 등록 (Google · Naver · Daum)
 
-대표 주소는 `https://savecolor.org` 입니다. `www` 는 이 주소로 모입니다.
+대표 주소는 `https://savecolor.org` 입니다. 페이지의 canonical 도 이 주소입니다.
+
+`www.savecolor.org` 는 Pages `_redirects` 로 옮길 수 없습니다. 도메인 단위 규칙은 그 파일에서 무시됩니다. 존 `savecolor.org` 에 Redirect Rule 을 둡니다.
+
+1. Cloudflare 대시보드 → 도메인 `savecolor.org` → Rules → Overview → Create rule → Redirect Rule.
+2. 이름: `www to apex`.
+3. 조건: Hostname equals `www.savecolor.org`.
+4. 동작: Dynamic, 식은 `concat("https://savecolor.org", http.request.uri.path)`, 상태 코드 301, Preserve query string 켜기.
+5. 배포 후 `curl -sI https://www.savecolor.org/media` 의 `location` 이 `https://savecolor.org/media` 인지 확인합니다.
+
+www 의 DNS 는 지금처럼 Pages 로 프록시된 채 두어도 됩니다. 이 규칙은 오리진보다 앞에서 실행됩니다.
 
 - 메타 태그 소유확인은 `index.html`의 `검색 소유확인` 주석 바로 다음 줄, `<head>` 안에 넣습니다. 배포는 `main` 푸시입니다.
 - HTML 파일 소유확인은 저장소 루트에 받은 파일을 두고 `scripts/build-pages.js`의 `files` 배열에 그 파일명을 추가한 뒤 푸시합니다. 확인 주소는 `https://savecolor.org/파일명.html` 입니다.
