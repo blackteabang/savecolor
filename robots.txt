@@ -1,0 +1,29 @@
+# https://savecolor.org/robots.txt
+# User-agent * 는 Googlebot, 네이버 Yeti, 다음 Daumoa 를 함께 가립니다.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /data/
+Disallow: /faq.json
+
+User-agent: Yeti
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /data/
+Disallow: /faq.json
+
+User-agent: Daumoa
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /data/
+Disallow: /faq.json
+
+Sitemap: https://savecolor.org/sitemap.xml
+
+# Daum 웹마스터도구(https://webmaster.daum.net) 소유확인 코드를
+# 아래 빈 줄 다음에 한 줄로 붙여 넣으세요. 이 주석은 지워도 됩니다.
+# 예: DaumWebMasterTool:발급코드

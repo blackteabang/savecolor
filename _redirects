@@ -1,0 +1,3 @@
+# 대표 주소는 https://savecolor.org 입니다.
+# /media.html 같은 주소는 Cloudflare Pages 가 이미 /media 로 보냅니다.
+https://www.savecolor.org/* https://savecolor.org/:splat 301
