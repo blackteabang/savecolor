@@ -12,3 +12,4 @@ public/
 .dev.vars
 .wrangler/
 migrations/0002_seed_faq.sql
+scripts/.fonts/

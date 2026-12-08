@@ -74,6 +74,17 @@ node scripts/setup-savecolor-dns.js
 ```
 
 
+## 검색 등록 (Google · Naver · Daum)
+
+대표 주소는 `https://savecolor.org` 입니다. `www` 는 이 주소로 모입니다.
+
+- 메타 태그 소유확인은 `index.html`의 `검색 소유확인` 주석 바로 다음 줄, `<head>` 안에 넣습니다. 배포는 `main` 푸시입니다.
+- HTML 파일 소유확인은 저장소 루트에 받은 파일을 두고 `scripts/build-pages.js`의 `files` 배열에 그 파일명을 추가한 뒤 푸시합니다. 확인 주소는 `https://savecolor.org/파일명.html` 입니다.
+- Daum 웹마스터도구 인증 코드는 `robots.txt` 맨 아래 한 줄로 붙입니다.
+- 사이트맵: `https://savecolor.org/sitemap.xml`
+
+관리자(`/admin`)와 API(`/api`)는 `robots.txt`와 `noindex`로 검색에서 빠져 있습니다. FAQ를 관리자에서 고치면 `faq.json`도 같이 고쳐야 홈의 FAQ 구조화 데이터가 맞습니다. `npm run build:pages`가 `faq.json`으로 그 부분을 다시 채웁니다.
+
 ## 미디어(언론 보도) 추가
 
 **관리자 페이지(`/admin`) → "미디어 관리"** 에서 추가·수정·삭제합니다. (Cloudflare D1 `media` 테이블에 저장)

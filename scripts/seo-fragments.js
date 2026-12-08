@@ -1,0 +1,138 @@
+const fs = require('fs');
+const path = require('path');
+
+const SITE = 'https://savecolor.org';
+const DESCRIPTION = '한국 색각이상(색맹·색약) 당사자 약 150만 명이 지도, 채용, 일상 정보에서 겪는 장벽을 허물기 위한 비영리단체 다름색 설립 서명 캠페인입니다. 같은 기회를 위해 서명해 주세요.';
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function loadFaq(root) {
+  const items = JSON.parse(fs.readFileSync(path.join(root, 'faq.json'), 'utf8'));
+  if (!Array.isArray(items)) return [];
+  return items.filter((item) => item && item.question && item.answer);
+}
+
+function faqCategories(items) {
+  const cats = [];
+  items.forEach((item) => {
+    const cat = String(item.category || '').trim();
+    if (cat && !cats.includes(cat)) cats.push(cat);
+  });
+  return ['전체', ...cats].slice(0, 10);
+}
+
+function faqCatsHtml(items) {
+  return faqCategories(items).map((cat) => {
+    const active = cat === '전체';
+    return `                <button type="button" class="faq-cat${active ? ' is-active' : ''}" data-faq-cat="${escapeHtml(cat)}" role="tab" aria-selected="${active ? 'true' : 'false'}">${escapeHtml(cat)}</button>`;
+  }).join('\n');
+}
+
+function faqListHtml(items) {
+  if (!items.length) {
+    return '                <p class="text-center text-gray-500 py-8 text-sm">등록된 질문이 없습니다.</p>';
+  }
+  return items.map((item) => `                <details class="faq-item">
+                    <summary>
+                        <span class="faq-q" aria-hidden="true">Q</span>
+                        <span class="faq-question">${escapeHtml(item.question)}</span>
+                    </summary>
+                    <div class="faq-answer-wrap">
+                        <p class="faq-answer whitespace-pre-line">${escapeHtml(item.answer)}</p>
+                    </div>
+                </details>`).join('\n');
+}
+
+function jsonLdScript(items) {
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE}/#organization`,
+      name: '다름색',
+      alternateName: ['다름색 설립 준비위원회', 'Dareum-saek'],
+      url: `${SITE}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE}/apple-touch-icon.png`,
+        width: 180,
+        height: 180
+      },
+      image: `${SITE}/og-image.png`,
+      email: 'diffredgreen@gmail.com',
+      description: '색각이상(색맹·색약) 당사자의 정보 접근성과 기회 평등을 위해 설립을 준비 중인 비영리 캠페인 다름색.',
+      slogan: '모두가 같은 색을 보지는 않지만, 같은 기회를 누리는 세상',
+      areaServed: { '@type': 'Country', name: '대한민국' },
+      knowsLanguage: 'ko'
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: '다름색',
+      alternateName: 'savecolor.org',
+      inLanguage: 'ko',
+      description: DESCRIPTION,
+      publisher: { '@id': `${SITE}/#organization` }
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${SITE}/#webpage`,
+      url: `${SITE}/`,
+      name: '다름색 | 색각이상·색맹·색약, 같은 기회를 위한 서명',
+      description: DESCRIPTION,
+      inLanguage: 'ko',
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@id': `${SITE}/#organization` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: `${SITE}/og-image.png`,
+        width: 1200,
+        height: 630
+      }
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE}/#faq`,
+      url: `${SITE}/#faq`,
+      inLanguage: 'ko',
+      isPartOf: { '@id': `${SITE}/#webpage` },
+      mainEntity: items.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer
+        }
+      }))
+    }
+  ];
+  const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2)
+    .replace(/</g, '\\u003c');
+  return `<script type="application/ld+json" id="seo-jsonld">\n${json}\n    </script>`;
+}
+
+function applySeo(html, root) {
+  const items = loadFaq(root);
+  let out = html.replace(
+    /<script type="application\/ld\+json" id="seo-jsonld">[\s\S]*?<\/script>/,
+    jsonLdScript(items)
+  );
+  out = out.replace(
+    /<!-- seo-faq-cats:start -->[\s\S]*?<!-- seo-faq-cats:end -->/,
+    `<!-- seo-faq-cats:start -->\n${faqCatsHtml(items)}\n            <!-- seo-faq-cats:end -->`
+  );
+  out = out.replace(
+    /<!-- seo-faq:start -->[\s\S]*?<!-- seo-faq:end -->/,
+    `<!-- seo-faq:start -->\n${faqListHtml(items)}\n            <!-- seo-faq:end -->`
+  );
+  return out;
+}
+
+module.exports = { applySeo, DESCRIPTION };
