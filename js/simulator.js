@@ -1299,16 +1299,11 @@
             document.getElementById('cam-start').addEventListener('click', startCamera);
             document.getElementById('cam-retake').addEventListener('click', startCamera);
             document.getElementById('cam-stop').addEventListener('click', function () { stopCamera(true); });
-            document.getElementById('album-link').addEventListener('click', function () {
-                document.getElementById('file-gallery').click();
-            });
-            ['file-gallery', 'file-camera'].forEach(function (id) {
-                const input = document.getElementById(id);
-                input.addEventListener('change', function () {
-                    const file = input.files && input.files[0];
-                    loadFile(file);
-                    input.value = '';
-                });
+            const cameraInput = document.getElementById('file-camera');
+            cameraInput.addEventListener('change', function () {
+                const file = cameraInput.files && cameraInput.files[0];
+                loadFile(file);
+                cameraInput.value = '';
             });
             const handle = document.getElementById('split-handle');
             function moveSplit(e) {

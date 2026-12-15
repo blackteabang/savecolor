@@ -673,22 +673,6 @@ input[type="range"] {
     font-size: 0.75rem;
 }
 
-.text-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 2.75rem;
-    margin: 0.15rem 0 0;
-    border: 0;
-    background: transparent;
-    color: #4b5563;
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-decoration: underline;
-    cursor: pointer;
-}
-
 .live-tools { margin-top: 0.65rem; }
 
 .cam-actions {
