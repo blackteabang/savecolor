@@ -687,7 +687,6 @@
         const viewSim = document.getElementById('view-sim');
         const originalCtx = viewOriginal.getContext('2d', { willReadFrequently: true });
         const simCtx = viewSim.getContext('2d', { willReadFrequently: true });
-        const severityInput = document.getElementById('severity');
         const quizOptions = document.getElementById('quiz-options');
         const quizFeedback = document.getElementById('quiz-feedback');
         const quizNext = document.getElementById('quiz-next');
@@ -700,20 +699,9 @@
             window.setTimeout(function () { el.textContent = message; }, 30);
         }
 
-        function severityPhrase(value, type) {
-            if (value === 0) return '일반 시선과 같습니다.';
-            if (type === 'achroma' && value === 100) return '색이 거의 없는 전색맹에 가깝습니다.';
-            if (value === 100) return '이색형 색각, 흔히 말하는 색맹에 가깝습니다.';
-            if (value < 40) return '약한 색약에 가깝습니다.';
-            if (value < 80) return '중간 정도입니다.';
-            return '강한 색약에 가깝습니다.';
-        }
-
         function updateNotes() {
-            document.getElementById('severity-value').textContent = String(state.severity);
-            severityInput.setAttribute('aria-valuetext', '정도 ' + state.severity + '%');
             const quizSetting = document.getElementById('quiz-setting');
-            if (quizSetting) quizSetting.textContent = TYPE_LABEL[state.type] + ' ' + state.severity + '%';
+            if (quizSetting) quizSetting.textContent = TYPE_LABEL[state.type];
             document.querySelectorAll('.type').forEach(function (label) {
                 const input = label.querySelector('input');
                 label.classList.toggle('is-selected', input.value === state.type);
@@ -723,7 +711,7 @@
         function shareUrl() {
             const url = new URL(location.href);
             url.searchParams.set('type', state.type);
-            url.searchParams.set('severity', String(state.severity));
+            url.searchParams.delete('severity');
             if (state.userPhoto) url.searchParams.delete('scene');
             else url.searchParams.set('scene', state.scene);
             url.hash = '';
@@ -935,11 +923,11 @@
             const n = quiz.correct;
             let line = '다섯 문제 중 ' + n + '개를 구분했습니다.';
             if (n === QUESTIONS.length) {
-                line += ' 이 설정에서는 모두 구분하셨습니다. 정도를 올리거나 다른 유형으로 바꾸면 같은 문제가 어려워질 수 있습니다.';
+                line += ' 이 유형에서는 모두 구분하셨습니다. 다른 유형으로 바꾸면 같은 문제가 어려워질 수 있습니다.';
             } else if (n <= 2) {
                 line += ' 구분하기 어려웠다면, 색만으로 된 버튼과 표가 매일 이렇게 모호하다는 뜻입니다. 사람의 문제가 아니라 화면의 문제입니다.';
             } else {
-                line += ' 일부는 구분되고 일부는 비슷했습니다. 유형과 정도에 따라 어려운 색이 달라집니다.';
+                line += ' 일부는 구분되고 일부는 비슷했습니다. 유형에 따라 어려운 색이 달라집니다.';
             }
             return line;
         }
@@ -990,10 +978,6 @@
             const params = new URLSearchParams(location.search);
             const type = params.get('type');
             if (TYPE_LABEL[type]) state.type = type;
-            if (params.has('severity')) {
-                const value = Number(params.get('severity'));
-                if (Number.isInteger(value) && value >= 0 && value <= 100) state.severity = value;
-            }
             if (sceneById[params.get('scene')]) state.scene = params.get('scene');
         }
 
@@ -1275,17 +1259,6 @@
                     syncUrl();
                 });
             });
-            severityInput.addEventListener('input', function () {
-                state.severity = Number(severityInput.value);
-                updateNotes();
-                scheduleSim();
-                window.clearTimeout(quizTimer);
-                quizTimer = window.setTimeout(repaintChoices, 90);
-            });
-            severityInput.addEventListener('change', function () {
-                repaintChoices();
-                syncUrl();
-            });
             document.getElementById('scene-grid').addEventListener('click', function (e) {
                 const btn = e.target.closest('[data-scene]');
                 if (!btn) return;
@@ -1429,7 +1402,6 @@
                 readParams();
                 const radio = document.querySelector('input[name="cvd-type"][value="' + state.type + '"]');
                 if (radio) radio.checked = true;
-                severityInput.value = String(state.severity);
                 updateNotes();
                 setSplit(50);
                 if (state.scene) showScene(state.scene, { silent: true, keepUrl: true });
