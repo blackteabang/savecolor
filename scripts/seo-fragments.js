@@ -36,6 +36,28 @@ function faqCatsHtml(items) {
   }).join('\n');
 }
 
+function normalizeSources(sources) {
+  if (!Array.isArray(sources)) return [];
+  const out = [];
+  for (const source of sources) {
+    if (!source || typeof source !== 'object') continue;
+    const url = String(source.url || '');
+    const title = String(source.title || '').trim();
+    if (!/^https?:\/\//i.test(url) || !title) continue;
+    out.push({ title, url });
+  }
+  return out;
+}
+
+function faqSourcesHtml(sources) {
+  const list = normalizeSources(sources);
+  if (!list.length) return '';
+  const links = list.map((source) =>
+    `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a>`
+  ).join('<span aria-hidden="true"> · </span>');
+  return `\n                        <p class="faq-sources"><span class="faq-sources-label">출처</span> ${links}</p>`;
+}
+
 function faqListHtml(items) {
   if (!items.length) {
     return '                <p class="text-center text-gray-500 py-8 text-sm">등록된 질문이 없습니다.</p>';
@@ -46,7 +68,7 @@ function faqListHtml(items) {
                         <span class="faq-question">${escapeHtml(item.question)}</span>
                     </summary>
                     <div class="faq-answer-wrap">
-                        <p class="faq-answer whitespace-pre-line">${escapeHtml(item.answer)}</p>
+                        <p class="faq-answer whitespace-pre-line">${escapeHtml(item.answer)}</p>${faqSourcesHtml(item.sources)}
                     </div>
                 </details>`).join('\n');
 }
