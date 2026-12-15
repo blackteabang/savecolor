@@ -751,7 +751,7 @@
             const rounded = Math.round(split);
             const handle = document.getElementById('split-handle');
             handle.setAttribute('aria-valuenow', String(rounded));
-            handle.setAttribute('aria-valuetext', '왼쪽 원본 ' + rounded + '%, 오른쪽 시뮬레이션 ' + (100 - rounded) + '%');
+            handle.setAttribute('aria-valuetext', '왼쪽 원래 색 ' + rounded + '%, 오른쪽 색약자 ' + (100 - rounded) + '%');
             if (liveGl) liveGl.uSplit = split / 100;
         }
 
