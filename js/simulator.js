@@ -1439,17 +1439,13 @@
                 scene.draw(src.getContext('2d'), SCENE_W, SCENE_H);
                 const ctx = thumb.getContext('2d');
                 ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = 'high';
+                try { ctx.imageSmoothingQuality = 'high'; } catch (err) {}
                 ctx.clearRect(0, 0, thumb.width, thumb.height);
                 ctx.drawImage(src, 0, 0, thumb.width, thumb.height);
             });
         };
-        if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(draw);
-            window.setTimeout(draw, 1200);
-        } else {
-            draw();
-        }
+        draw();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
     }
 
     return {

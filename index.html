@@ -588,6 +588,7 @@
             border-radius: 0.7rem;
             background: #F3F4F6;
             display: block;
+            pointer-events: none;
         }
         .home-scene span {
             display: flex;
@@ -1225,27 +1226,27 @@
                 <div class="w-16 sm:w-20 h-1.5 sm:h-2 bg-[#FFD700] mx-auto"></div>
             </div>
             <div id="home-scene-grid" class="home-scenes">
-                <a class="home-scene" href="simulator.html?scene=traffic">
+                <a class="home-scene" href="/simulator?scene=traffic">
                     <canvas data-thumb="traffic" width="480" height="300" aria-hidden="true"></canvas>
                     <span>신호등</span>
                 </a>
-                <a class="home-scene" href="simulator.html?scene=subway">
+                <a class="home-scene" href="/simulator?scene=subway">
                     <canvas data-thumb="subway" width="480" height="300" aria-hidden="true"></canvas>
                     <span>지하철 노선도</span>
                 </a>
-                <a class="home-scene" href="simulator.html?scene=meat">
+                <a class="home-scene" href="/simulator?scene=meat">
                     <canvas data-thumb="meat" width="480" height="300" aria-hidden="true"></canvas>
                     <span>구운 고기</span>
                 </a>
-                <a class="home-scene" href="simulator.html?scene=charger">
+                <a class="home-scene" href="/simulator?scene=charger">
                     <canvas data-thumb="charger" width="480" height="300" aria-hidden="true"></canvas>
                     <span>충전기 불</span>
                 </a>
-                <a class="home-scene" href="simulator.html?scene=sheet">
+                <a class="home-scene" href="/simulator?scene=sheet">
                     <canvas data-thumb="sheet" width="480" height="300" aria-hidden="true"></canvas>
                     <span>빨간 숫자</span>
                 </a>
-                <a class="home-scene" href="simulator.html?scene=chart">
+                <a class="home-scene" href="/simulator?scene=chart">
                     <canvas data-thumb="chart" width="480" height="300" aria-hidden="true"></canvas>
                     <span>막대그래프</span>
                 </a>
@@ -1445,7 +1446,7 @@
     </footer>
 
     <script src="media-data.js"></script>
-    <script src="js/simulator.js"></script>
+    <script src="js/simulator.js?v=4"></script>
     <script>
         // --- [Press: 메인 화면 언론 보도] ---
         // 관리자 > 미디어 관리에서 "메인 노출"로 선택한 항목만 표시합니다. (없으면 섹션 숨김)
