@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시각 체험 | 다름색</title>
+    <meta name="description" content="내 사진과 일상 장면으로 적색약·녹색약·청색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않아요. 한국 색각이상자 약 150만 명.">
+    <meta name="keywords" content="다름색, 색각이상, 색맹, 색약, 적색약, 녹색약, 청색약, 전색맹, 시각 체험, savecolor">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0055AA">
+    <link rel="canonical" href="https://savecolor.org/simulator">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="image_src" href="https://savecolor.org/og-image.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" content="다름색">
+    <meta property="og:title" content="시각 체험 | 다름색">
+    <meta property="og:description" content="내 사진과 일상 장면으로 적색약·녹색약·청색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않습니다.">
+    <meta property="og:url" content="https://savecolor.org/simulator">
+    <meta property="og:image" content="https://savecolor.org/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="다름색. 모두가 같은 색을 보지는 않지만, 같은 기회를 누리는 세상.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="시각 체험 | 다름색">
+    <meta name="twitter:description" content="내 사진과 일상 장면으로 적색약·녹색약·청색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않습니다.">
+    <meta name="twitter:image" content="https://savecolor.org/og-image.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://savecolor.org/simulator#webpage",
+          "url": "https://savecolor.org/simulator",
+          "name": "시각 체험 | 다름색",
+          "description": "내 사진과 일상 장면으로 적색약·녹색약·청색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않아요.",
+          "inLanguage": "ko",
+          "isPartOf": { "@id": "https://savecolor.org/#website" },
+          "about": { "@id": "https://savecolor.org/#organization" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "다름색", "item": "https://savecolor.org/" },
+            { "@type": "ListItem", "position": 2, "name": "시각 체험", "item": "https://savecolor.org/simulator" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
+    <link rel="stylesheet" href="css/simulator.css">
+</head>
+<body>
+    <a class="skip" href="#compare">체험으로 건너뛰기</a>
+    <!-- site-header:start -->
+<!-- 공통 상단 메뉴. 문구를 바꿀 때는 이 파일만 수정한 뒤 node scripts/apply-site-header.js 를 실행합니다. -->
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 2px solid #f3f4f6;
+    }
+    .site-header-bar {
+        position: relative;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+        height: 3.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .site-logo {
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: #0055AA;
+        text-decoration: none;
+        flex-shrink: 0;
+        margin-right: auto;
+    }
+    .site-cta {
+        flex-shrink: 0;
+        background: #0055AA;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.75rem;
+        line-height: 1;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+    }
+    .site-cta:hover { background: #1e40af; }
+    .site-menu-btn {
+        flex-shrink: 0;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 0;
+        border-radius: 0.75rem;
+        background: transparent;
+        color: #111827;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .site-menu-bars,
+    .site-menu-bars::before,
+    .site-menu-bars::after {
+        display: block;
+        width: 1.15rem;
+        height: 2px;
+        background: currentColor;
+        border-radius: 1px;
+        position: relative;
+    }
+    .site-menu-bars::before,
+    .site-menu-bars::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+    .site-menu-bars::before { top: -6px; }
+    .site-menu-bars::after { top: 6px; }
+    .site-header.is-open .site-menu-bars { background: transparent; }
+    .site-header.is-open .site-menu-bars::before { top: 0; transform: rotate(45deg); }
+    .site-header.is-open .site-menu-bars::after { top: 0; transform: rotate(-45deg); }
+    .site-nav { display: none; }
+    .site-link,
+    .site-drop-row > a {
+        color: #111827;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.9375rem;
+        white-space: nowrap;
+    }
+    .site-link.is-current,
+    .site-drop-row > a.is-current { color: #0055AA; }
+    .site-drop { position: relative; }
+    .site-drop-row { display: flex; align-items: center; }
+    .site-chevron {
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 0;
+        border-radius: 0.4rem;
+        background: transparent;
+        color: #4b5563;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .site-chevron span {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+    }
+    .site-drop.is-open > .site-drop-row .site-chevron { color: #0055AA; }
+    .site-sub a {
+        display: block;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.55rem;
+        color: #1f2937;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    .site-sub a:hover,
+    .site-sub a:focus-visible { background: #eef5fc; color: #0055AA; }
+    .site-sub a.is-current { color: #0055AA; }
+    .site-header a:focus-visible,
+    .site-header button:focus-visible {
+        outline: 3px solid #FFD700;
+        outline-offset: 2px;
+    }
+    .nav-anchor { height: 0; }
+    section[id],
+    h2[id],
+    .nav-anchor { scroll-margin-top: 5.25rem; }
+    @media (max-width: 767px) {
+        .site-header.is-open .site-nav {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+            background: #fff;
+            border-bottom: 2px solid #f3f4f6;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+            padding: 0.35rem 1rem 1rem;
+            max-height: calc(100dvh - 3.5rem);
+            overflow: auto;
+        }
+        .site-link,
+        .site-drop-row > a {
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding: 0 0.15rem;
+        }
+        .site-chevron { display: none; }
+        .site-sub { padding: 0 0 0.35rem 0.85rem; }
+        .site-sub a { min-height: 2.5rem; display: flex; align-items: center; }
+    }
+    @media (min-width: 640px) {
+        .site-header-bar { height: 4rem; padding: 0 1.5rem; }
+        .site-logo { font-size: 1.5rem; }
+        .site-cta { font-size: 0.875rem; padding: 0.5rem 1.15rem; }
+    }
+    @media (min-width: 768px) {
+        .site-menu-btn { display: none; }
+        .site-logo { margin-right: 0; }
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+            margin-left: auto;
+        }
+        .site-link,
+        .site-drop-row > a {
+            padding: 0.4rem 0.55rem;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+        }
+        .site-link:hover,
+        .site-drop-row > a:hover { color: #0055AA; }
+        .site-link.is-current,
+        .site-drop-row > a.is-current { box-shadow: inset 0 -2px 0 #FFD700; }
+        .site-sub {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.55rem);
+            left: 0;
+            min-width: 13rem;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.9rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            padding: 0.35rem;
+            z-index: 60;
+        }
+        .site-drop.is-open > .site-sub { display: block; }
+        .site-drop--end > .site-sub { left: auto; right: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .site-menu-bars,
+        .site-menu-bars::before,
+        .site-menu-bars::after { transition: none; }
+    }
+</style>
+<header class="site-header">
+    <div class="site-header-bar">
+        <a class="site-logo" href="/">다름색</a>
+        <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+            <div class="site-drop">
+                <div class="site-drop-row">
+                    <a href="/learn" data-nav="learn">바로 알기</a>
+                    <button type="button" class="site-chevron" aria-expanded="false" aria-controls="site-menu-learn" aria-label="바로 알기 하위 메뉴">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div id="site-menu-learn" class="site-sub">
+                    <a href="/learn" data-nav="learn">색각이상 바로 알기</a>
+                    <a href="/#mission">우리의 미션</a>
+                    <a href="/#insight">데이터 통계</a>
+                    <a href="/#faq">오해와 진실</a>
+                </div>
+            </div>
+            <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
+            <div class="site-drop">
+                <div class="site-drop-row">
+                    <a href="/#guide">함께하기</a>
+                    <button type="button" class="site-chevron" aria-expanded="false" aria-controls="site-menu-join" aria-label="함께하기 하위 메뉴">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div id="site-menu-join" class="site-sub">
+                    <a href="/#guide">행동 지침</a>
+                    <a href="/#voices">지지 한마디</a>
+                </div>
+            </div>
+            <a class="site-link" href="/media" data-nav="media">미디어</a>
+        </nav>
+        <a class="site-cta" href="/#hero-action">서명하기</a>
+        <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+            <span class="site-menu-bars" aria-hidden="true"></span>
+        </button>
+    </div>
+</header>
+<script>
+(function () {
+    var header = document.querySelector('.site-header');
+    if (!header || header.dataset.ready === '1') return;
+    header.dataset.ready = '1';
+    var menuBtn = header.querySelector('.site-menu-btn');
+    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+    var current = '';
+    if (/\/learn$/.test(path)) current = 'learn';
+    else if (/\/media$/.test(path)) current = 'media';
+    else if (/\/simulator$/.test(path)) current = 'simulator';
+    header.querySelectorAll('[data-nav]').forEach(function (el) {
+        if (el.getAttribute('data-nav') !== current) return;
+        el.classList.add('is-current');
+        var inTopRow = el.classList.contains('site-link') || (el.parentElement && el.parentElement.classList.contains('site-drop-row'));
+        if (inTopRow) el.setAttribute('aria-current', 'page');
+    });
+
+    function setMenu(open) {
+        header.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    }
+    function closeDrops() {
+        header.querySelectorAll('.site-drop.is-open').forEach(function (drop) {
+            drop.classList.remove('is-open');
+            var btn = drop.querySelector('.site-chevron');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+    menuBtn.addEventListener('click', function () {
+        setMenu(!header.classList.contains('is-open'));
+    });
+    header.querySelectorAll('.site-chevron').forEach(function (btn) {
+        btn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var drop = btn.closest('.site-drop');
+            var willOpen = !drop.classList.contains('is-open');
+            closeDrops();
+            if (willOpen) {
+                drop.classList.add('is-open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+    header.querySelectorAll('.site-nav a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (window.matchMedia('(max-width: 767px)').matches) setMenu(false);
+            closeDrops();
+        });
+    });
+    document.addEventListener('click', function (event) {
+        if (!header.contains(event.target)) {
+            setMenu(false);
+            closeDrops();
+        }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        setMenu(false);
+        closeDrops();
+    });
+    window.addEventListener('resize', function () {
+        if (window.matchMedia('(min-width: 768px)').matches) setMenu(false);
+    });
+})();
+</script>
+<!-- site-header:end -->
+
+    <header class="bg-[#0055AA] py-12 sm:py-16 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
+            <span class="text-[#FFD700] font-black text-xs sm:text-sm uppercase tracking-widest">Visual experience</span>
+            <h1 class="text-3xl sm:text-5xl font-black mt-2 break-keep">시선의 차이를 직접 확인해 보세요</h1>
+            <p class="text-sm sm:text-lg text-blue-100 mt-4 max-w-2xl mx-auto leading-relaxed break-keep">한국에는 약 150만 명의 색각이상자가 있습니다. 적색약, 녹색약, 청색약, 전색맹이 같은 장면을 어떻게 보는지 내 사진과 일상 그림으로 비교해 보세요. 이 화면은 이해를 돕는 근사이며, 모든 분의 실제 시각을 그대로 재현하지는 않습니다.</p>
+        </div>
+    </header>
+
+    <div class="subnav" aria-label="이 페이지">
+        <div class="wrap" style="display:flex; gap:0.5rem; overflow-x:auto;">
+            <a href="#compare">비교</a>
+            <a href="#scenes">일상 장면</a>
+            <a href="#quiz">퀴즈</a>
+            <a href="#join">지지 서명</a>
+        </div>
+    </div>
+
+    <main>
+        <div id="live" class="sr-only" aria-live="polite"></div>
+
+        <section class="section" id="compare" aria-labelledby="compare-title">
+            <div class="wrap">
+                <h2 id="compare-title">내 사진으로 비교하기</h2>
+                <div class="rule" aria-hidden="true"></div>
+                <p class="lede">왼쪽은 원래 색, 오른쪽은 선택한 시선입니다. 경계선을 움직여 같은 위치를 바로 견줘 보세요.</p>
+
+                <div class="controls">
+                    <div class="card">
+                        <fieldset class="types">
+                            <legend>어떤 시선으로 볼까요</legend>
+                            <label class="type">
+                                <input type="radio" name="cvd-type" value="protan">
+                                <span class="type-name">적색약</span>
+                                <span class="type-en">protan</span>
+                            </label>
+                            <label class="type is-selected">
+                                <input type="radio" name="cvd-type" value="deutan" checked>
+                                <span class="type-name">녹색약</span>
+                                <span class="type-en">deutan</span>
+                            </label>
+                            <label class="type">
+                                <input type="radio" name="cvd-type" value="tritan">
+                                <span class="type-name">청색약</span>
+                                <span class="type-en">tritan</span>
+                            </label>
+                            <label class="type">
+                                <input type="radio" name="cvd-type" value="achroma">
+                                <span class="type-name">전색맹</span>
+                                <span class="type-en">achromatopsia</span>
+                            </label>
+                        </fieldset>
+                        <p id="type-note" class="note">녹색약은 가장 흔한 유형입니다. 빨강과 초록이 비슷한 황갈색으로 모입니다. 100%는 녹색맹에 가깝습니다.</p>
+                        <div style="margin-top:0.9rem">
+                            <label class="severity-label" for="severity"><span>정도</span><span><span id="severity-value">100</span>%</span></label>
+                            <input id="severity" type="range" min="0" max="100" value="100" step="1" aria-describedby="severity-hint">
+                            <div class="range-scale" aria-hidden="true">
+                                <span>0 일반 시선</span>
+                                <span>50</span>
+                                <span>100 가장 강함</span>
+                            </div>
+                            <p id="severity-hint" class="hint">0%는 일반 시선과 같고, 100%는 그 유형에서 가장 강한 경우입니다.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <p id="privacy-note" class="privacy">사진은 서버로 전송되지 않아요. 선택한 이미지는 이 브라우저 안에서만 처리되고, 저장하거나 다른 곳으로 보내지 않습니다.</p>
+                        <div class="file-row">
+                            <input id="file-gallery" class="file-input" type="file" accept="image/*" aria-describedby="privacy-note">
+                            <label class="btn btn-yellow" for="file-gallery">앨범에서 고르기</label>
+                            <input id="file-camera" class="file-input" type="file" accept="image/*" capture="environment" aria-describedby="privacy-note">
+                            <label class="btn btn-ghost" for="file-camera">카메라로 찍기</label>
+                        </div>
+                        <p class="hint">사진을 비교 화면 위에 끌어다 놓아도 됩니다. 휴대폰에서는 카메라 버튼으로 바로 찍을 수 있습니다.</p>
+                        <button type="button" class="btn btn-ghost btn-small" id="photo-reset" hidden style="margin-top:0.7rem">예시 장면으로 돌아가기</button>
+                    </div>
+                </div>
+
+                <div class="stage-wrap" id="stage-wrap">
+                    <div class="stage-frame" id="stage-frame">
+                        <div class="stage" id="stage">
+                            <canvas id="view-original" aria-hidden="true"></canvas>
+                            <canvas id="view-sim" class="view-sim" aria-hidden="true"></canvas>
+                            <div id="split-handle" class="handle" role="slider" tabindex="0"
+                                aria-label="원본과 시뮬레이션 경계. 왼쪽이 원본, 오른쪽이 시뮬레이션입니다."
+                                aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal"
+                                aria-valuetext="왼쪽 원본 50%, 오른쪽 시뮬레이션 50%">
+                                <span class="knob" aria-hidden="true">↔</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="compare-key">
+                    <span id="tag-before">왼쪽 · 원본</span>
+                    <span id="tag-after">오른쪽 · 시뮬레이션</span>
+                </div>
+                <div class="split-actions" role="group" aria-label="비교 위치">
+                    <button type="button" class="btn btn-ghost btn-small" id="split-original" aria-pressed="false">원본만</button>
+                    <button type="button" class="btn btn-ghost btn-small" id="split-half" aria-pressed="true">반반</button>
+                    <button type="button" class="btn btn-ghost btn-small" id="split-sim" aria-pressed="false">시뮬레이션만</button>
+                </div>
+                <p class="hint">경계선을 좌우로 끌거나, 경계선을 선택한 뒤 왼쪽·오른쪽 방향키로 옮기세요. Home과 End는 양끝입니다.</p>
+                <p class="caption" id="scene-caption">장면을 준비하고 있습니다.</p>
+            </div>
+        </section>
+
+        <section class="section" id="scenes" aria-labelledby="scenes-title">
+            <div class="wrap">
+                <h2 id="scenes-title">일상에서 마주치는 장면</h2>
+                <div class="rule" aria-hidden="true"></div>
+                <p class="lede">아래 그림은 이 페이지를 위해 직접 그렸습니다. 실제 노선도나 상품 사진을 쓰지 않았습니다. 고르면 위 비교 화면에 올라갑니다.</p>
+                <div class="scenes" id="scene-grid" role="group" aria-label="일상 장면">
+                    <button type="button" class="scene" data-scene="traffic" aria-pressed="false">
+                        <canvas data-thumb="traffic" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">신호등</span>
+                    </button>
+                    <button type="button" class="scene" data-scene="subway" aria-pressed="false">
+                        <canvas data-thumb="subway" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">지하철 노선도</span>
+                    </button>
+                    <button type="button" class="scene" data-scene="meat" aria-pressed="false">
+                        <canvas data-thumb="meat" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">구운 고기</span>
+                    </button>
+                    <button type="button" class="scene" data-scene="charger" aria-pressed="false">
+                        <canvas data-thumb="charger" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">충전기 불</span>
+                    </button>
+                    <button type="button" class="scene" data-scene="sheet" aria-pressed="false">
+                        <canvas data-thumb="sheet" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">빨간 숫자</span>
+                    </button>
+                    <button type="button" class="scene" data-scene="chart" aria-pressed="false">
+                        <canvas data-thumb="chart" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">막대그래프</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="quiz" aria-labelledby="quiz-title">
+            <div class="wrap">
+                <h2 id="quiz-title">짧게 느껴 보는 자리</h2>
+                <div class="rule" aria-hidden="true"></div>
+                <p class="lede">지금 고른 시선으로 색을 구분해 보세요. 맞히는 시험이 아닙니다. 색만으로 정보를 전할 때 어떤 느낌인지 보는 연습이고, 틀려도 전혀 이상하지 않습니다. 선택지는 가, 나, 다, 라로 읽히며, 정답의 색 이름은 고른 뒤에 글로 알려 드립니다.</p>
+                <div class="quiz-top">
+                    <p id="quiz-progress" class="quiz-score">1 / 5</p>
+                    <p id="quiz-score" class="quiz-score">맞힌 문제 0개</p>
+                </div>
+                <p id="quiz-setting" class="hint">지금 퀴즈에 적용된 시선: 녹색약 100%</p>
+                <p id="quiz-prompt" class="lede" style="font-weight:800; color:#111827; margin-top:0.8rem">문제를 준비하고 있습니다.</p>
+                <div id="quiz-options" class="quiz-grid"></div>
+                <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
+                <div class="quiz-actions">
+                    <button type="button" class="btn" id="quiz-next" hidden>다음 문제</button>
+                    <button type="button" class="btn btn-ghost" id="quiz-restart">처음부터 다시</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="join" aria-labelledby="join-title">
+            <div class="wrap">
+                <div class="join">
+                    <h2 id="join-title">이 차이가 장벽이 되지 않도록</h2>
+                    <p>다름색은 약 150만 명의 색각이상자가 지도, 채용, 일상 정보에서 막히지 않도록 비영리 설립을 준비하고 있습니다. 체험을 나눠 주시고, 지지 서명으로 함께해 주세요.</p>
+                    <div class="join-actions">
+                        <button type="button" class="btn btn-yellow" id="share-btn">공유하기</button>
+                        <button type="button" class="btn btn-ghost" id="copy-btn">링크 복사</button>
+                        <a class="btn btn-yellow" href="index.html#hero-action">지지 서명하기</a>
+                    </div>
+                    <p id="share-status" class="share-status" aria-live="polite"></p>
+                    <input id="share-url" class="share-url" type="text" readonly hidden aria-label="공유 링크">
+                </div>
+                <p class="cite" style="margin-top:1rem">
+                    시뮬레이션 근거. 적색약·녹색약·청색약의 색 변환은 Machado, Oliveira, Fernandes의 2009년 논문
+                    「A Physiologically-based Model for Simulation of Color Vision Deficiency」(IEEE TVCG)에 실린 행렬을 사용합니다.
+                    논문은 정도 0.0부터 1.0까지 0.1 간격의 행렬을 제공하며, 그 사이 값은 이웃한 두 행렬을 직선으로 보간했습니다.
+                    행렬은 선형 RGB에 적용한 뒤 다시 화면 색으로 바꿉니다.
+                    전색맹은 이 논문이 다루지 않아, 같은 정도 값으로 원래 색과 상대 휘도(밝기)를 섞어 무채색에 가깝게 보여 줍니다.
+                    <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html" target="_blank" rel="noopener noreferrer">논문 페이지에서 행렬 표 보기</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-950 text-gray-400 py-10 border-t-4 border-[#0055AA]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-sm flex flex-col sm:flex-row gap-3 sm:gap-8 sm:justify-between">
+            <div>
+                <div class="text-lg font-black text-white mb-2">다름색</div>
+                <p>대표 이메일: diffredgreen@gmail.com</p>
+            </div>
+            <ul class="space-y-2">
+                <li><a href="index.html" class="hover:text-white transition-colors">메인으로</a></li>
+                <li><a href="privacy.html" class="hover:text-white transition-colors">개인정보 처리방침</a></li>
+                <li><a href="terms.html" class="hover:text-white transition-colors">이용 약관</a></li>
+            </ul>
+        </div>
+    </footer>
+    <noscript>
+        <p class="wrap" style="padding:1rem 0 2rem">시각 체험은 브라우저에서 그림을 그려 비교합니다. 자바스크립트를 켜 주세요. 사진을 올리더라도 서버로 전송되지 않아요.</p>
+    </noscript>
+    <script src="js/simulator.js"></script>
+</body>
+</html>
