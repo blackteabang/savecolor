@@ -695,6 +695,19 @@ button.cam-entry {
 
 #viewer-title { margin: 0 0 0.75rem; }
 
+.page-hero.is-round {
+    background: transparent !important;
+    padding: 0.85rem 0 0;
+}
+.page-hero.is-round .page-hero-box {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    background: #0055AA;
+    color: #fff;
+    border-radius: 1.25rem;
+    padding: 1.35rem 1.15rem;
+}
+
 .micro {
     margin: 0.15rem 0 0;
     text-align: left;

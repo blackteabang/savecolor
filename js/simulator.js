@@ -821,6 +821,12 @@
             document.title = title === HUB_TITLE ? '시각 체험 | 다름색' : title + ' | 시각 체험 | 다름색';
         }
 
+        function setCameraChrome(on) {
+            document.getElementById('page-hero').classList.toggle('is-round', on);
+            const viewer = document.getElementById('viewer');
+            if (viewer) viewer.setAttribute('aria-labelledby', on ? 'page-title' : 'viewer-title');
+        }
+
         function showHub() {
             state.camera = false;
             state.scene = null;
@@ -830,14 +836,19 @@
             document.getElementById('viewer').hidden = true;
             document.getElementById('preview').hidden = true;
             document.getElementById('cam-start').hidden = true;
+            document.getElementById('viewer-title').hidden = false;
+            setCameraChrome(false);
             setPageTitle(HUB_TITLE);
         }
 
-        function showViewer(title) {
+        function showViewer(title, camera) {
             document.getElementById('hub').hidden = true;
             document.getElementById('scenes').hidden = true;
             document.getElementById('viewer').hidden = false;
-            document.getElementById('viewer-title').textContent = title;
+            const heading = document.getElementById('viewer-title');
+            heading.textContent = title;
+            heading.hidden = !!camera;
+            setCameraChrome(!!camera);
             setPageTitle(title);
         }
 
@@ -885,7 +896,7 @@
             state.camera = true;
             state.scene = null;
             state.userPhoto = false;
-            showViewer(CAMERA_TITLE);
+            showViewer(CAMERA_TITLE, true);
             document.getElementById('preview').hidden = true;
             document.getElementById('cam-start').hidden = autoStart;
             const cap = document.getElementById('scene-caption');
@@ -1090,7 +1101,7 @@
                 const result = await fileToCanvas(file);
                 state.userPhoto = true;
                 state.camera = true;
-                showViewer(CAMERA_TITLE);
+                showViewer(CAMERA_TITLE, true);
                 revealPreview();
                 setStillMode();
                 setSource(result.canvas);
