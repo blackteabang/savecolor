@@ -866,7 +866,7 @@
                 if (!thumb) return;
                 const tctx = thumb.getContext('2d');
                 tctx.imageSmoothingEnabled = true;
-                tctx.imageSmoothingQuality = 'high';
+                try { tctx.imageSmoothingQuality = 'high'; } catch (err) {}
                 tctx.clearRect(0, 0, thumb.width, thumb.height);
                 tctx.drawImage(scene.canvas, 0, 0, thumb.width, thumb.height);
             });
@@ -949,7 +949,13 @@
                 let nameText = opt.label;
                 if (opt.correct) nameText += ' · 정답';
                 if (i === index && !opt.correct) nameText += ' · 고른 답';
-                btn.querySelector('.choice-name').textContent = nameText;
+                let nameEl = btn.querySelector('.choice-name');
+                if (!nameEl) {
+                    nameEl = document.createElement('span');
+                    nameEl.className = 'choice-name';
+                    btn.append(nameEl);
+                }
+                nameEl.textContent = nameText;
                 if (opt.correct) btn.classList.add('is-correct');
                 if (i === index) btn.classList.add('is-picked');
                 btn.setAttribute('aria-label', letter + ', ' + opt.label + (opt.correct ? ', 정답' : '') + (i === index ? ', 고른 답' : ''));
@@ -1339,6 +1345,12 @@
                 renderQuiz();
             });
             document.getElementById('quiz-restart').addEventListener('click', restartQuiz);
+            quizOptions.addEventListener('click', function (e) {
+                const btn = e.target.closest('.choice');
+                if (!btn) return;
+                const index = Array.prototype.indexOf.call(quizOptions.children, btn);
+                if (index >= 0) answerQuiz(index);
+            });
 
             document.getElementById('share-btn').addEventListener('click', sharePage);
             document.getElementById('copy-btn').addEventListener('click', copyLink);
@@ -1400,15 +1412,17 @@
         function boot(fontsLoadedLater) {
             if (!booted) {
                 booted = true;
-                buildScenes();
-                bind();
-                readParams();
+                try { renderQuiz(); } catch (err) { console.error(err); }
+                try { bind(); } catch (err) { console.error(err); }
+                try { readParams(); } catch (err) { console.error(err); }
                 const radio = document.querySelector('input[name="cvd-type"][value="' + state.type + '"]');
                 if (radio) radio.checked = true;
-                updateNotes();
-                setSplit(50);
-                if (state.scene) showScene(state.scene, { silent: true, keepUrl: true });
-                renderQuiz();
+                try { updateNotes(); } catch (err) { console.error(err); }
+                try { setSplit(50); } catch (err) { console.error(err); }
+                try { buildScenes(); } catch (err) { console.error(err); }
+                if (state.scene) {
+                    try { showScene(state.scene, { silent: true, keepUrl: true }); } catch (err) { console.error(err); }
+                }
                 return;
             }
             if (fontsLoadedLater && state.scene && !state.userPhoto && !cameraOn) {
@@ -1418,11 +1432,9 @@
             }
         }
 
+        boot(false);
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(function () { boot(true); });
-            window.setTimeout(function () { boot(false); }, 1200);
-        } else {
-            boot(false);
         }
     }
 

@@ -458,8 +458,13 @@
                     <p id="quiz-score" class="quiz-score">맞힌 문제 0개</p>
                 </div>
                 <p id="quiz-setting" class="hint">녹색약</p>
-                <p id="quiz-prompt" class="lede" style="font-weight:800; color:#111827; margin-top:0.8rem">문제를 준비하고 있습니다.</p>
-                <div id="quiz-options" class="quiz-grid"></div>
+                <p id="quiz-prompt" class="lede" style="font-weight:800; color:#111827; margin-top:0.8rem">어느 버튼이 빨간색인가요?</p>
+                <div id="quiz-options" class="quiz-grid">
+                    <button type="button" class="choice" data-choice="0"><span class="choice-key">가</span><span class="swatch" style="background:#2E7D32"></span></button>
+                    <button type="button" class="choice" data-choice="1"><span class="choice-key">나</span><span class="swatch" style="background:#D32F2F"></span></button>
+                    <button type="button" class="choice" data-choice="2"><span class="choice-key">다</span><span class="swatch" style="background:#EF6C00"></span></button>
+                    <button type="button" class="choice" data-choice="3"><span class="choice-key">라</span><span class="swatch" style="background:#6D4C41"></span></button>
+                </div>
                 <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
                 <div class="quiz-actions">
                     <button type="button" class="btn" id="quiz-next" hidden>다음 문제</button>
@@ -505,6 +510,6 @@
     <noscript>
         <p class="wrap" style="padding:1rem 0 2rem">시각 체험은 브라우저에서 그림을 그려 비교합니다. 자바스크립트를 켜 주세요. 사진을 올리더라도 서버로 전송되지 않아요.</p>
     </noscript>
-    <script src="js/simulator.js"></script>
+    <script src="js/simulator.js?v=5"></script>
 </body>
 </html>

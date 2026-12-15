@@ -529,11 +529,14 @@ input[type="range"] {
     text-align: left;
 }
 
-.choice canvas {
+.choice canvas,
+.choice .swatch {
     width: 100%;
     height: auto;
+    aspect-ratio: 320 / 168;
     border-radius: 0.65rem;
     background: var(--bg);
+    display: block;
 }
 
 .choice-key { font-weight: 900; color: var(--primary); }
