@@ -670,6 +670,7 @@
     function initPage() {
         const state = { type: 'deutan', severity: 100, scene: null, userPhoto: false, camera: false };
         const HUB_TITLE = '약 150만 명이 보는 색을 카메라로 확인해 보세요';
+        const CAMERA_TITLE = '사진을 찍어서 색약자가 보는 시선을 확인해보세요.';
         let cameraOn = false;
         let cameraStream = null;
         let liveRaf = 0;
@@ -837,18 +838,11 @@
             document.getElementById('cam-start').hidden = true;
         }
 
-        function updateCamActions() {
-            document.getElementById('cam-stop').hidden = !cameraOn;
-            document.getElementById('cam-retake').hidden = !(cameraOn || state.userPhoto);
-        }
-
         function setStillMode() {
             stage.classList.remove('is-live');
             document.getElementById('live-view').hidden = true;
             document.getElementById('view-original').hidden = false;
             document.getElementById('view-sim').hidden = false;
-            document.getElementById('cam-stop').hidden = true;
-            updateCamActions();
         }
 
         function setLiveMode() {
@@ -856,8 +850,6 @@
             document.getElementById('live-view').hidden = false;
             document.getElementById('view-original').hidden = true;
             document.getElementById('view-sim').hidden = true;
-            document.getElementById('cam-stop').hidden = false;
-            updateCamActions();
             const cap = document.getElementById('scene-caption');
             cap.hidden = true;
             cap.textContent = '';
@@ -877,7 +869,6 @@
             const cap = document.getElementById('scene-caption');
             cap.hidden = false;
             cap.textContent = scene.caption;
-            updateCamActions();
             if (!opts || !opts.silent) announce(scene.name + ' 장면을 보여 줍니다.');
             if (!opts || !opts.keepUrl) syncUrl();
         }
@@ -886,13 +877,12 @@
             state.camera = true;
             state.scene = null;
             state.userPhoto = false;
-            showViewer('사진찍어 확인하기');
+            showViewer(CAMERA_TITLE);
             document.getElementById('preview').hidden = true;
             document.getElementById('cam-start').hidden = autoStart;
             const cap = document.getElementById('scene-caption');
             cap.hidden = true;
             cap.textContent = '';
-            updateCamActions();
             if (autoStart) startCamera();
         }
 
@@ -1092,7 +1082,7 @@
                 const result = await fileToCanvas(file);
                 state.userPhoto = true;
                 state.camera = true;
-                showViewer('사진찍어 확인하기');
+                showViewer(CAMERA_TITLE);
                 revealPreview();
                 setStillMode();
                 setSource(result.canvas);
@@ -1242,8 +1232,6 @@
             }
             const video = document.getElementById('cam-video');
             if (video) video.srcObject = null;
-            const stopBtn = document.getElementById('cam-stop');
-            if (stopBtn) stopBtn.hidden = true;
         }
 
         function freezeLiveFrame() {
@@ -1256,7 +1244,6 @@
             canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
             state.userPhoto = true;
             state.scene = null;
-            setPressed('');
             setStillMode();
             setSource(canvas);
             return true;
@@ -1334,8 +1321,6 @@
                 else if (state.camera) openCameraScreen(false);
                 else showHub();
             });
-            document.getElementById('cam-retake').addEventListener('click', startCamera);
-            document.getElementById('cam-stop').addEventListener('click', function () { stopCamera(true); });
             const cameraInput = document.getElementById('file-camera');
             cameraInput.addEventListener('change', function () {
                 const file = cameraInput.files && cameraInput.files[0];

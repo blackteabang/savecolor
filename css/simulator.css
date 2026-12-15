@@ -231,8 +231,8 @@ main { padding-bottom: 3rem; }
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.35rem;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
 }
 
 .types legend {
@@ -246,13 +246,14 @@ main { padding-bottom: 3rem; }
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.75rem;
-    padding: 0.35rem 0.15rem;
-    border: 2px solid var(--line);
-    border-radius: 0.8rem;
-    background: #fff;
+    min-height: 3.25rem;
+    padding: 0.45rem 0.85rem;
+    border: 1.5px solid #d5deea;
+    border-radius: 999px;
+    background: #f8fafc;
     cursor: pointer;
     text-align: center;
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .type input {
@@ -262,7 +263,7 @@ main { padding-bottom: 3rem; }
     height: 1px;
 }
 
-.type-name { font-weight: 800; font-size: 0.8125rem; line-height: 1.2; }
+.type-name { font-weight: 800; font-size: 0.98rem; line-height: 1.2; }
 
 .type-en { color: var(--muted); font-size: 0.75rem; font-weight: 700; }
 
@@ -270,6 +271,7 @@ main { padding-bottom: 3rem; }
     background: var(--primary);
     border-color: var(--primary);
     color: #fff;
+    box-shadow: 0 8px 18px rgba(0, 85, 170, 0.18);
 }
 
 .type.is-selected .type-en { color: #dbeafe; }
@@ -340,6 +342,7 @@ input[type="range"] {
 
 .stage-wrap {
     margin-top: 1rem;
+    margin-bottom: 0.35rem;
     display: flex;
     justify-content: center;
 }
@@ -641,20 +644,24 @@ a.scene:hover { text-decoration: none; border-color: var(--primary); }
 
 .compare-section { padding-top: 0.85rem; }
 
-.cam-entry {
+button.cam-entry {
+    -webkit-appearance: none;
+    appearance: none;
     display: flex;
     align-items: center;
     gap: 0.9rem;
     width: 100%;
-    min-height: 4.5rem;
+    min-height: 4.75rem;
     margin: 0;
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1rem;
     border: 0;
     border-radius: 1.15rem;
     background: #FFD700;
+    background-color: #FFD700;
     color: #0055AA;
     text-align: left;
     cursor: pointer;
+    font: inherit;
 }
 
 .cam-entry-icon {
@@ -669,12 +676,10 @@ a.scene:hover { text-decoration: none; border-color: var(--primary); }
     justify-content: center;
 }
 
-.cam-entry-copy { display: flex; flex-direction: column; min-width: 0; }
-
 .cam-entry-title {
     font-weight: 900;
-    font-size: 1.15rem;
-    line-height: 1.3;
+    font-size: 1.05rem;
+    line-height: 1.35;
 }
 
 .back-link {
@@ -698,15 +703,9 @@ a.scene:hover { text-decoration: none; border-color: var(--primary); }
     font-weight: 700;
 }
 
-.live-tools { margin-top: 0.65rem; }
+.live-tools { margin-top: 1.5rem; }
 
-.cam-actions {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.15rem;
-}
-
-.cam-actions .btn { flex: 1 1 0; min-height: 2.75rem; }
+#viewer { padding-bottom: 1.75rem; }
 
 #cam-video {
     position: absolute;
