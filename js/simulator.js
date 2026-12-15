@@ -668,7 +668,8 @@
     }
 
     function initPage() {
-        const state = { type: 'deutan', severity: 100, scene: null, userPhoto: false };
+        const state = { type: 'deutan', severity: 100, scene: null, userPhoto: false, camera: false };
+        const HUB_TITLE = '약 150만 명이 보는 색을 카메라로 확인해 보세요';
         let cameraOn = false;
         let cameraStream = null;
         let liveRaf = 0;
@@ -715,8 +716,16 @@
             const url = new URL(location.href);
             url.searchParams.set('type', state.type);
             url.searchParams.delete('severity');
-            if (state.userPhoto) url.searchParams.delete('scene');
-            else url.searchParams.set('scene', state.scene);
+            if (state.scene && !state.userPhoto && !state.camera) {
+                url.searchParams.set('scene', state.scene);
+                url.searchParams.delete('camera');
+            } else if (state.camera || state.userPhoto) {
+                url.searchParams.delete('scene');
+                url.searchParams.set('camera', '1');
+            } else {
+                url.searchParams.delete('scene');
+                url.searchParams.delete('camera');
+            }
             url.hash = '';
             return url.toString();
         }
@@ -797,24 +806,40 @@
             runSim();
         }
 
-        function setPressed(id) {
-            document.querySelectorAll('[data-scene]').forEach(function (btn) {
-                const on = btn.getAttribute('data-scene') === id;
-                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-                let badge = btn.querySelector('.scene-now');
-                if (!badge) {
-                    badge = document.createElement('span');
-                    badge.className = 'scene-now';
-                    badge.textContent = ' · 보는 중';
-                    btn.querySelector('.scene-name').append(badge);
-                }
-                badge.hidden = !on;
-            });
+        function setPageTitle(title) {
+            const hero = document.querySelector('h1');
+            if (hero) hero.textContent = title;
+            document.title = title === HUB_TITLE ? '시각 체험 | 다름색' : title + ' | 시각 체험 | 다름색';
+        }
+
+        function showHub() {
+            state.camera = false;
+            state.scene = null;
+            state.userPhoto = false;
+            document.getElementById('hub').hidden = false;
+            document.getElementById('scenes').hidden = false;
+            document.getElementById('viewer').hidden = true;
+            document.getElementById('preview').hidden = true;
+            document.getElementById('cam-start').hidden = true;
+            setPageTitle(HUB_TITLE);
+        }
+
+        function showViewer(title) {
+            document.getElementById('hub').hidden = true;
+            document.getElementById('scenes').hidden = true;
+            document.getElementById('viewer').hidden = false;
+            document.getElementById('viewer-title').textContent = title;
+            setPageTitle(title);
         }
 
         function revealPreview() {
             document.getElementById('preview').hidden = false;
             document.getElementById('cam-start').hidden = true;
+        }
+
+        function updateCamActions() {
+            document.getElementById('cam-stop').hidden = !cameraOn;
+            document.getElementById('cam-retake').hidden = !(cameraOn || state.userPhoto);
         }
 
         function setStillMode() {
@@ -823,6 +848,7 @@
             document.getElementById('view-original').hidden = false;
             document.getElementById('view-sim').hidden = false;
             document.getElementById('cam-stop').hidden = true;
+            updateCamActions();
         }
 
         function setLiveMode() {
@@ -831,6 +857,7 @@
             document.getElementById('view-original').hidden = true;
             document.getElementById('view-sim').hidden = true;
             document.getElementById('cam-stop').hidden = false;
+            updateCamActions();
             const cap = document.getElementById('scene-caption');
             cap.hidden = true;
             cap.textContent = '';
@@ -841,15 +868,32 @@
             const scene = sceneById[id] || sceneById.traffic;
             state.scene = scene.id;
             state.userPhoto = false;
-            setPressed(scene.id);
+            state.camera = false;
+            showViewer(scene.name);
+            document.getElementById('cam-start').hidden = true;
             revealPreview();
             setStillMode();
             setSource(scene.canvas);
             const cap = document.getElementById('scene-caption');
             cap.hidden = false;
             cap.textContent = scene.caption;
+            updateCamActions();
             if (!opts || !opts.silent) announce(scene.name + ' 장면을 보여 줍니다.');
             if (!opts || !opts.keepUrl) syncUrl();
+        }
+
+        function openCameraScreen(autoStart) {
+            state.camera = true;
+            state.scene = null;
+            state.userPhoto = false;
+            showViewer('사진찍어 확인하기');
+            document.getElementById('preview').hidden = true;
+            document.getElementById('cam-start').hidden = autoStart;
+            const cap = document.getElementById('scene-caption');
+            cap.hidden = true;
+            cap.textContent = '';
+            updateCamActions();
+            if (autoStart) startCamera();
         }
 
         function buildScenes() {
@@ -987,7 +1031,8 @@
             const params = new URLSearchParams(location.search);
             const type = params.get('type');
             if (TYPE_LABEL[type]) state.type = type;
-            if (sceneById[params.get('scene')]) state.scene = params.get('scene');
+            state.scene = sceneById[params.get('scene')] ? params.get('scene') : null;
+            state.camera = params.get('camera') === '1' && !state.scene;
         }
 
         function isImageFile(file) {
@@ -1046,7 +1091,8 @@
                 stopCamera(false);
                 const result = await fileToCanvas(file);
                 state.userPhoto = true;
-                setPressed('');
+                state.camera = true;
+                showViewer('사진찍어 확인하기');
                 revealPreview();
                 setStillMode();
                 setSource(result.canvas);
@@ -1242,6 +1288,7 @@
                 if (!ensureLiveGl()) {
                     liveBlocked = true;
                     stopTracks();
+                    document.getElementById('cam-start').hidden = false;
                     openCaptureFallback();
                     return;
                 }
@@ -1253,6 +1300,7 @@
             } catch (err) {
                 liveBlocked = true;
                 stopTracks();
+                document.getElementById('cam-start').hidden = false;
                 openCaptureFallback();
             }
         }
@@ -1268,17 +1316,24 @@
                     syncUrl();
                 });
             });
-            document.getElementById('scene-grid').addEventListener('click', function (e) {
-                const btn = e.target.closest('[data-scene]');
-                if (!btn) return;
-                showScene(btn.getAttribute('data-scene'));
-                const rect = stage.getBoundingClientRect();
-                if (rect.top < 0 || rect.top > window.innerHeight * 0.35) {
-                    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                    stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-                }
+            document.getElementById('cam-open').addEventListener('click', function () {
+                const url = new URL(location.href);
+                url.searchParams.delete('scene');
+                url.searchParams.set('camera', '1');
+                history.pushState({ view: 'camera' }, '', url);
+                openCameraScreen(true);
             });
             document.getElementById('cam-start').addEventListener('click', startCamera);
+            window.addEventListener('popstate', function () {
+                stopCamera(false);
+                readParams();
+                const radio = document.querySelector('input[name="cvd-type"][value="' + state.type + '"]');
+                if (radio) radio.checked = true;
+                updateNotes();
+                if (state.scene) showScene(state.scene, { silent: true, keepUrl: true });
+                else if (state.camera) openCameraScreen(false);
+                else showHub();
+            });
             document.getElementById('cam-retake').addEventListener('click', startCamera);
             document.getElementById('cam-stop').addEventListener('click', function () { stopCamera(true); });
             const cameraInput = document.getElementById('file-camera');
@@ -1422,6 +1477,8 @@
                 try { buildScenes(); } catch (err) { console.error(err); }
                 if (state.scene) {
                     try { showScene(state.scene, { silent: true, keepUrl: true }); } catch (err) { console.error(err); }
+                } else if (state.camera) {
+                    try { openCameraScreen(false); } catch (err) { console.error(err); }
                 }
                 return;
             }

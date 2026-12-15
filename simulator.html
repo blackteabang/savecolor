@@ -56,7 +56,7 @@
     <link rel="stylesheet" href="css/simulator.css">
 </head>
 <body>
-    <a class="skip" href="#compare">체험으로 건너뛰기</a>
+    <a class="skip" href="#hub">체험으로 건너뛰기</a>
     <!-- site-header:start -->
 <!-- 공통 상단 메뉴. 문구를 바꿀 때는 이 파일만 수정한 뒤 node scripts/apply-site-header.js 를 실행합니다. -->
 <style>
@@ -360,13 +360,69 @@
     <main>
         <div id="live" class="sr-only" aria-live="polite"></div>
 
-        <section class="section compare-section" id="compare" aria-labelledby="compare-title">
+        <section class="section compare-section" id="hub" aria-labelledby="hub-title">
             <div class="wrap">
-                <h2 id="compare-title" class="sr-only">내 사진으로 비교하기</h2>
-                <button type="button" class="cam-go" id="cam-start">카메라로 보기</button>
-                <p class="micro">사진은 저장되지 않아요</p>
-                <input id="file-camera" class="file-input" type="file" accept="image/*" capture="environment">
+                <h2 id="hub-title" class="sr-only">사진으로 확인하기</h2>
+                <button type="button" class="cam-entry" id="cam-open">
+                    <span class="cam-entry-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M9.2 4.5 7.9 6.4H5.2A2.2 2.2 0 0 0 3 8.6v8.7c0 1.2 1 2.2 2.2 2.2h13.6a2.2 2.2 0 0 0 2.2-2.2V8.6a2.2 2.2 0 0 0-2.2-2.2h-2.7L14.8 4.5H9.2Zm2.8 12.1a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"/></svg>
+                    </span>
+                    <span class="cam-entry-copy">
+                        <span class="cam-entry-title">사진찍어 확인하기</span>
+                        <span class="micro">사진은 저장되지 않아요</span>
+                    </span>
+                </button>
+            </div>
+        </section>
 
+        <section class="section" id="scenes" aria-labelledby="scenes-title">
+            <div class="wrap">
+                <h2 id="scenes-title">일상에서 마주치는 장면</h2>
+                <div class="rule" aria-hidden="true"></div>
+                <p class="lede">카드를 누르면 그 장면 화면으로 이동합니다.</p>
+                <div class="scenes" id="scene-grid">
+                    <a class="scene" href="/simulator?scene=traffic">
+                        <canvas data-thumb="traffic" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">신호등</span>
+                    </a>
+                    <a class="scene" href="/simulator?scene=subway">
+                        <canvas data-thumb="subway" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">지하철 노선도</span>
+                    </a>
+                    <a class="scene" href="/simulator?scene=meat">
+                        <canvas data-thumb="meat" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">구운 고기</span>
+                    </a>
+                    <a class="scene" href="/simulator?scene=charger">
+                        <canvas data-thumb="charger" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">충전기 불</span>
+                    </a>
+                    <a class="scene" href="/simulator?scene=sheet">
+                        <canvas data-thumb="sheet" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">빨간 숫자</span>
+                    </a>
+                    <a class="scene" href="/simulator?scene=chart">
+                        <canvas data-thumb="chart" width="480" height="300" aria-hidden="true"></canvas>
+                        <span class="scene-name">막대그래프</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section compare-section" id="viewer" hidden aria-labelledby="viewer-title">
+            <div class="wrap">
+                <a class="back-link" href="/simulator">목록으로</a>
+                <h2 id="viewer-title">장면</h2>
+                <button type="button" class="cam-entry" id="cam-start" hidden>
+                    <span class="cam-entry-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M9.2 4.5 7.9 6.4H5.2A2.2 2.2 0 0 0 3 8.6v8.7c0 1.2 1 2.2 2.2 2.2h13.6a2.2 2.2 0 0 0 2.2-2.2V8.6a2.2 2.2 0 0 0-2.2-2.2h-2.7L14.8 4.5H9.2Zm2.8 12.1a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"/></svg>
+                    </span>
+                    <span class="cam-entry-copy">
+                        <span class="cam-entry-title">사진찍어 확인하기</span>
+                        <span class="micro">사진은 저장되지 않아요</span>
+                    </span>
+                </button>
+                <input id="file-camera" class="file-input" type="file" accept="image/*" capture="environment">
                 <div id="preview" hidden>
                     <div class="stage-wrap" id="stage-wrap">
                         <div class="stage-frame" id="stage-frame">
@@ -406,44 +462,10 @@
                         </fieldset>
                         <div class="cam-actions">
                             <button type="button" class="btn btn-ghost btn-small" id="cam-stop" hidden>멈추기</button>
-                            <button type="button" class="btn btn-small" id="cam-retake">다시 찍기</button>
+                            <button type="button" class="btn btn-small" id="cam-retake" hidden>다시 찍기</button>
                         </div>
                     </div>
                     <p class="caption" id="scene-caption" hidden></p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="scenes" aria-labelledby="scenes-title">
-            <div class="wrap">
-                <h2 id="scenes-title">일상에서 마주치는 장면</h2>
-                <div class="rule" aria-hidden="true"></div>
-                <p class="lede">고르면 위에 바로 보입니다.</p>
-                <div class="scenes" id="scene-grid" role="group" aria-label="일상 장면">
-                    <button type="button" class="scene" data-scene="traffic" aria-pressed="false">
-                        <canvas data-thumb="traffic" width="480" height="300" aria-hidden="true"></canvas>
-                        <span class="scene-name">신호등</span>
-                    </button>
-                    <button type="button" class="scene" data-scene="subway" aria-pressed="false">
-                        <canvas data-thumb="subway" width="480" height="300" aria-hidden="true"></canvas>
-                        <span class="scene-name">지하철 노선도</span>
-                    </button>
-                    <button type="button" class="scene" data-scene="meat" aria-pressed="false">
-                        <canvas data-thumb="meat" width="480" height="300" aria-hidden="true"></canvas>
-                        <span class="scene-name">구운 고기</span>
-                    </button>
-                    <button type="button" class="scene" data-scene="charger" aria-pressed="false">
-                        <canvas data-thumb="charger" width="480" height="300" aria-hidden="true"></canvas>
-                        <span class="scene-name">충전기 불</span>
-                    </button>
-                    <button type="button" class="scene" data-scene="sheet" aria-pressed="false">
-                        <canvas data-thumb="sheet" width="480" height="300" aria-hidden="true"></canvas>
-                        <span class="scene-name">빨간 숫자</span>
-                    </button>
-                    <button type="button" class="scene" data-scene="chart" aria-pressed="false">
-                        <canvas data-thumb="chart" width="480" height="300" aria-hidden="true"></canvas>
-                        <span class="scene-name">막대그래프</span>
-                    </button>
                 </div>
             </div>
         </section>
@@ -510,6 +532,6 @@
     <noscript>
         <p class="wrap" style="padding:1rem 0 2rem">시각 체험은 브라우저에서 그림을 그려 비교합니다. 자바스크립트를 켜 주세요. 사진을 올리더라도 서버로 전송되지 않아요.</p>
     </noscript>
-    <script src="js/simulator.js?v=5"></script>
+    <script src="js/simulator.js?v=6"></script>
 </body>
 </html>
