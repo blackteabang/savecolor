@@ -7,7 +7,10 @@
 (function (root, factory) {
     const api = factory();
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
-    if (typeof document !== 'undefined') api.initPage();
+    if (typeof document !== 'undefined') {
+        if (document.getElementById('cam-start')) api.initPage();
+        else if (document.getElementById('home-scene-grid')) api.paintHomeScenes();
+    }
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
     const SCENE_W = 1200;
     const SCENE_H = 750;
@@ -1423,10 +1426,37 @@
         }
     }
 
+    function paintHomeScenes() {
+        const root = document.getElementById('home-scene-grid');
+        if (!root) return;
+        const draw = function () {
+            SCENES.forEach(function (scene) {
+                const thumb = root.querySelector('canvas[data-thumb="' + scene.id + '"]');
+                if (!thumb) return;
+                const src = document.createElement('canvas');
+                src.width = SCENE_W;
+                src.height = SCENE_H;
+                scene.draw(src.getContext('2d'), SCENE_W, SCENE_H);
+                const ctx = thumb.getContext('2d');
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.clearRect(0, 0, thumb.width, thumb.height);
+                ctx.drawImage(src, 0, 0, thumb.width, thumb.height);
+            });
+        };
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(draw);
+            window.setTimeout(draw, 1200);
+        } else {
+            draw();
+        }
+    }
+
     return {
         matrixFor: matrixFor,
         applyLinearPixel: applyLinearPixel,
         linearToSrgb: linearToSrgb,
-        initPage: initPage
+        initPage: initPage,
+        paintHomeScenes: paintHomeScenes
     };
 });
