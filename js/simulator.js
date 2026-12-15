@@ -517,37 +517,37 @@
         {
             id: 'traffic',
             name: '신호등',
-            caption: '왼쪽 신호는 빨간 불이 켜져 있고, 오른쪽 신호는 초록 불이 켜져 있습니다. 등은 같은 동그라미라서, 색이 비슷해지면 어느 쪽이 켜졌는지 위치로 가늠하게 됩니다. 보행 신호는 서 있는 모양과 걷는 모양으로 구분했습니다.',
+            caption: '왼쪽은 빨간 불, 오른쪽은 초록 불입니다.',
             draw: drawTraffic
         },
         {
             id: 'subway',
             name: '지하철 노선도',
-            caption: '가상의 다름시 노선도입니다. 실제 지하철 노선도를 베끼지 않았습니다. 빨강과 초록, 주황과 갈색이 비슷해지면 호선 이름이나 무늬 없이 길을 따라가기 어렵습니다.',
+            caption: '빨강과 초록 노선이 비슷하면 호선 이름을 봐야 합니다.',
             draw: drawSubway
         },
         {
             id: 'meat',
             name: '구운 고기',
-            caption: '왼쪽은 덜 익은 붉은 고기, 오른쪽은 익은 갈색 고기입니다. 두 색이 가까워 보이면 익었는지를 색만으로 판단하기 어렵습니다.',
+            caption: '덜 익은 고기와 익은 고기가 비슷해 보일 수 있습니다.',
             draw: drawMeat
         },
         {
             id: 'charger',
             name: '충전기 불',
-            caption: '왼쪽 빨간 불은 충전 중, 오른쪽 초록 불은 충전 완료입니다. 불의 크기와 위치가 같으면 글자 없이 끝났는지 알기 어렵습니다. 적색약에서는 빨간 불이 더 어둡게 보이기도 합니다.',
+            caption: '충전 중과 충전 완료는 불 색만 다릅니다.',
             draw: drawCharger
         },
         {
             id: 'sheet',
             name: '빨간 숫자',
-            caption: '지출은 빨간 글씨와 빨간 동그라미, 수입은 초록으로 나타냈습니다. 색이 탁해지면 금액 앞의 부호와 ‘지출·수입’ 같은 말이 있어야 숫자를 잘못 읽지 않습니다.',
+            caption: '지출은 빨간 글씨, 수입은 초록 글씨입니다.',
             draw: drawSheet
         },
         {
             id: 'chart',
             name: '막대그래프',
-            caption: '비용은 빨간 막대, 매출은 초록 막대입니다. 범례가 색뿐이면 어느 막대가 무엇인지 연결하기 어렵습니다. 빗금이나 막대 옆 글자가 있으면 읽을 수 있습니다.',
+            caption: '비용은 빨간 막대, 매출은 초록 막대입니다.',
             draw: drawChart
         }
     ];
@@ -665,7 +665,12 @@
     }
 
     function initPage() {
-        const state = { type: 'deutan', severity: 100, scene: 'traffic', userPhoto: false };
+        const state = { type: 'deutan', severity: 100, scene: null, userPhoto: false };
+        let cameraOn = false;
+        let cameraStream = null;
+        let liveRaf = 0;
+        let liveBlocked = false;
+        let liveGl = null;
         const quiz = { index: 0, correct: 0, answered: false };
         let cache = null;
         let split = 50;
@@ -705,12 +710,10 @@
         }
 
         function updateNotes() {
-            document.getElementById('type-note').textContent = TYPE_NOTE[state.type];
             document.getElementById('severity-value').textContent = String(state.severity);
-            const phrase = '정도 ' + state.severity + '%. ' + severityPhrase(state.severity, state.type);
-            document.getElementById('severity-hint').textContent = severityPhrase(state.severity, state.type);
-            severityInput.setAttribute('aria-valuetext', phrase);
-            document.getElementById('quiz-setting').textContent = '지금 퀴즈에 적용된 시선: ' + TYPE_LABEL[state.type] + ' ' + state.severity + '%';
+            severityInput.setAttribute('aria-valuetext', '정도 ' + state.severity + '%');
+            const quizSetting = document.getElementById('quiz-setting');
+            if (quizSetting) quizSetting.textContent = TYPE_LABEL[state.type] + ' ' + state.severity + '%';
             document.querySelectorAll('.type').forEach(function (label) {
                 const input = label.querySelector('input');
                 label.classList.toggle('is-selected', input.value === state.type);
@@ -740,14 +743,14 @@
             const handle = document.getElementById('split-handle');
             handle.setAttribute('aria-valuenow', String(rounded));
             handle.setAttribute('aria-valuetext', '왼쪽 원본 ' + rounded + '%, 오른쪽 시뮬레이션 ' + (100 - rounded) + '%');
-            document.getElementById('tag-before').hidden = split < 8;
-            document.getElementById('tag-after').hidden = split > 92;
-            [['split-original', 0], ['split-half', 50], ['split-sim', 100]].forEach(function (pair) {
-                document.getElementById(pair[0]).setAttribute('aria-pressed', rounded === pair[1] ? 'true' : 'false');
-            });
+            if (liveGl) liveGl.uSplit = split / 100;
         }
 
         function layoutStage() {
+            if (cameraOn) {
+                resizeLive();
+                return;
+            }
             if (!cache) return;
             const wrap = document.getElementById('stage-wrap');
             const maxW = wrap.clientWidth || 320;
@@ -818,14 +821,42 @@
             });
         }
 
+        function revealPreview() {
+            document.getElementById('preview').hidden = false;
+            document.getElementById('cam-start').hidden = true;
+        }
+
+        function setStillMode() {
+            stage.classList.remove('is-live');
+            document.getElementById('live-view').hidden = true;
+            document.getElementById('view-original').hidden = false;
+            document.getElementById('view-sim').hidden = false;
+            document.getElementById('cam-stop').hidden = true;
+        }
+
+        function setLiveMode() {
+            stage.classList.add('is-live');
+            document.getElementById('live-view').hidden = false;
+            document.getElementById('view-original').hidden = true;
+            document.getElementById('view-sim').hidden = true;
+            document.getElementById('cam-stop').hidden = false;
+            const cap = document.getElementById('scene-caption');
+            cap.hidden = true;
+            cap.textContent = '';
+        }
+
         function showScene(id, opts) {
+            stopCamera(false);
             const scene = sceneById[id] || sceneById.traffic;
             state.scene = scene.id;
             state.userPhoto = false;
-            document.getElementById('photo-reset').hidden = true;
             setPressed(scene.id);
+            revealPreview();
+            setStillMode();
             setSource(scene.canvas);
-            document.getElementById('scene-caption').textContent = scene.caption;
+            const cap = document.getElementById('scene-caption');
+            cap.hidden = false;
+            cap.textContent = scene.caption;
             if (!opts || !opts.silent) announce(scene.name + ' 장면을 보여 줍니다.');
             if (!opts || !opts.keepUrl) syncUrl();
         }
@@ -1019,18 +1050,217 @@
                 return;
             }
             try {
+                stopCamera(false);
                 const result = await fileToCanvas(file);
                 state.userPhoto = true;
                 setPressed('');
-                document.getElementById('photo-reset').hidden = false;
+                revealPreview();
+                setStillMode();
                 setSource(result.canvas);
-                let caption = '올려 주신 사진입니다. 사진은 서버로 전송되지 않아요. 왼쪽이 원본, 오른쪽이 선택한 시선입니다.';
-                if (result.scaled) caption += ' 큰 사진이라 긴 변을 1280픽셀로 줄여 보여 드립니다.';
-                document.getElementById('scene-caption').textContent = caption;
-                announce(caption);
+                const cap = document.getElementById('scene-caption');
+                cap.hidden = true;
+                cap.textContent = '';
                 syncUrl();
             } catch (err) {
                 announce('이 형식은 브라우저에서 열리지 않아요. JPG나 PNG로 다시 올려 주세요.');
+            }
+        }
+
+        function liveSupported() {
+            return !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        }
+
+        function openCaptureFallback() {
+            document.getElementById('file-camera').click();
+        }
+
+        function ensureLiveGl() {
+            if (liveGl) return liveGl;
+            const canvas = document.getElementById('live-view');
+            const gl = canvas.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true });
+            if (!gl) return null;
+            const vs = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vs, 'attribute vec2 aPos;attribute vec2 aUv;varying vec2 vUv;void main(){vUv=aUv;gl_Position=vec4(aPos,0.0,1.0);}');
+            gl.compileShader(vs);
+            const fs = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fs, [
+                'precision mediump float;',
+                'varying vec2 vUv;',
+                'uniform sampler2D uTex;',
+                'uniform float uSplit;',
+                'uniform float uM0;uniform float uM1;uniform float uM2;',
+                'uniform float uM3;uniform float uM4;uniform float uM5;',
+                'uniform float uM6;uniform float uM7;uniform float uM8;',
+                'uniform float uKind;uniform float uSev;',
+                'vec3 toLin(vec3 c){bvec3 s=greaterThan(c,vec3(0.04045));vec3 lo=c/12.92;vec3 hi=pow((c+0.055)/1.055,vec3(2.4));return vec3(s.r?hi.r:lo.r,s.g?hi.g:lo.g,s.b?hi.b:lo.b);}',
+                'vec3 toSrgb(vec3 c){bvec3 s=greaterThan(c,vec3(0.0031308));vec3 lo=c*12.92;vec3 hi=1.055*pow(max(c,vec3(0.0)),vec3(0.4166667))-0.055;return vec3(s.r?hi.r:lo.r,s.g?hi.g:lo.g,s.b?hi.b:lo.b);}',
+                'void main(){vec3 src=texture2D(uTex,vUv).rgb;if(vUv.x<=uSplit){gl_FragColor=vec4(src,1.0);return;}vec3 lin=toLin(src);vec3 outLin;',
+                'if(uKind>0.5){float y=dot(lin,vec3(0.2126729,0.7151522,0.0721750));outLin=mix(lin,vec3(y),uSev);}',
+                'else{outLin=vec3(dot(vec3(uM0,uM1,uM2),lin),dot(vec3(uM3,uM4,uM5),lin),dot(vec3(uM6,uM7,uM8),lin));}',
+                'outLin=clamp(outLin,0.0,1.0);gl_FragColor=vec4(clamp(toSrgb(outLin),0.0,1.0),1.0);}'
+            ].join(''));
+            gl.compileShader(fs);
+            if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) return null;
+            const prog = gl.createProgram();
+            gl.attachShader(prog, vs);
+            gl.attachShader(prog, fs);
+            gl.linkProgram(prog);
+            if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                -1, -1, 0, 0,
+                1, -1, 1, 0,
+                -1, 1, 0, 1,
+                1, 1, 1, 1
+            ]), gl.STATIC_DRAW);
+            const tex = gl.createTexture();
+            gl.bindTexture(gl.TEXTURE_2D, tex);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+            const loc = function (name) { return gl.getUniformLocation(prog, name); };
+            liveGl = {
+                gl: gl,
+                prog: prog,
+                buf: buf,
+                tex: tex,
+                uSplit: 0.5,
+                aPos: gl.getAttribLocation(prog, 'aPos'),
+                aUv: gl.getAttribLocation(prog, 'aUv'),
+                locs: {
+                    split: loc('uSplit'), kind: loc('uKind'), sev: loc('uSev'),
+                    m: [loc('uM0'), loc('uM1'), loc('uM2'), loc('uM3'), loc('uM4'), loc('uM5'), loc('uM6'), loc('uM7'), loc('uM8')]
+                }
+            };
+            return liveGl;
+        }
+
+        function resizeLive() {
+            const video = document.getElementById('cam-video');
+            const canvas = document.getElementById('live-view');
+            const wrap = document.getElementById('stage-wrap');
+            const vw = video.videoWidth || 4;
+            const vh = video.videoHeight || 3;
+            const maxW = wrap.clientWidth || 320;
+            const maxH = Math.min(window.innerHeight * 0.62, 640);
+            let width = maxW;
+            let height = width * (vh / vw);
+            if (height > maxH) {
+                height = maxH;
+                width = Math.min(maxW, height * (vw / vh));
+            }
+            stage.style.width = Math.round(width) + 'px';
+            stage.style.height = Math.round(height) + 'px';
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(2, Math.round(width * dpr));
+            canvas.height = Math.max(2, Math.round(height * dpr));
+            if (liveGl) liveGl.gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        function drawLive() {
+            const video = document.getElementById('cam-video');
+            const api = ensureLiveGl();
+            if (!api || video.readyState < 2) return;
+            const gl = api.gl;
+            gl.useProgram(api.prog);
+            gl.bindBuffer(gl.ARRAY_BUFFER, api.buf);
+            gl.enableVertexAttribArray(api.aPos);
+            gl.enableVertexAttribArray(api.aUv);
+            gl.vertexAttribPointer(api.aPos, 2, gl.FLOAT, false, 16, 0);
+            gl.vertexAttribPointer(api.aUv, 2, gl.FLOAT, false, 16, 8);
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, api.tex);
+            gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+            try {
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+            } catch (err) {
+                return;
+            }
+            const achroma = state.type === 'achroma';
+            const m = achroma ? null : matrixFor(state.type, state.severity);
+            gl.uniform1f(api.locs.split, split / 100);
+            gl.uniform1f(api.locs.kind, achroma ? 1 : 0);
+            gl.uniform1f(api.locs.sev, state.severity / 100);
+            for (let i = 0; i < 9; i++) gl.uniform1f(api.locs.m[i], m ? m[i] : (i % 4 === 0 ? 1 : 0));
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+
+        function loopLive() {
+            if (!cameraOn) return;
+            drawLive();
+            liveRaf = requestAnimationFrame(loopLive);
+        }
+
+        function stopTracks() {
+            cameraOn = false;
+            if (liveRaf) cancelAnimationFrame(liveRaf);
+            liveRaf = 0;
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(function (track) { track.stop(); });
+                cameraStream = null;
+            }
+            const video = document.getElementById('cam-video');
+            if (video) video.srcObject = null;
+            const stopBtn = document.getElementById('cam-stop');
+            if (stopBtn) stopBtn.hidden = true;
+        }
+
+        function freezeLiveFrame() {
+            const video = document.getElementById('cam-video');
+            if (!video || video.readyState < 2 || !video.videoWidth) return false;
+            const scale = Math.min(1, MAX_EDGE / Math.max(video.videoWidth, video.videoHeight));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(video.videoWidth * scale));
+            canvas.height = Math.max(1, Math.round(video.videoHeight * scale));
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            state.userPhoto = true;
+            state.scene = null;
+            setPressed('');
+            setStillMode();
+            setSource(canvas);
+            return true;
+        }
+
+        function stopCamera(freeze) {
+            if (freeze) freezeLiveFrame();
+            stopTracks();
+            if (!freeze) setStillMode();
+        }
+
+        async function startCamera() {
+            if (liveBlocked || !liveSupported()) {
+                openCaptureFallback();
+                return;
+            }
+            try {
+                stopTracks();
+                const stream = await navigator.mediaDevices.getUserMedia({
+                    audio: false,
+                    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }
+                });
+                cameraStream = stream;
+                const video = document.getElementById('cam-video');
+                video.srcObject = stream;
+                video.muted = true;
+                video.setAttribute('playsinline', '');
+                await video.play();
+                if (!ensureLiveGl()) {
+                    liveBlocked = true;
+                    stopTracks();
+                    openCaptureFallback();
+                    return;
+                }
+                cameraOn = true;
+                revealPreview();
+                setLiveMode();
+                resizeLive();
+                loopLive();
+            } catch (err) {
+                liveBlocked = true;
+                stopTracks();
+                openCaptureFallback();
             }
         }
 
@@ -1066,8 +1296,11 @@
                     stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
                 }
             });
-            document.getElementById('photo-reset').addEventListener('click', function () {
-                showScene(state.scene || 'traffic');
+            document.getElementById('cam-start').addEventListener('click', startCamera);
+            document.getElementById('cam-retake').addEventListener('click', startCamera);
+            document.getElementById('cam-stop').addEventListener('click', function () { stopCamera(true); });
+            document.getElementById('album-link').addEventListener('click', function () {
+                document.getElementById('file-gallery').click();
             });
             ['file-gallery', 'file-camera'].forEach(function (id) {
                 const input = document.getElementById(id);
@@ -1077,10 +1310,6 @@
                     input.value = '';
                 });
             });
-            document.getElementById('split-original').addEventListener('click', function () { setSplit(0); });
-            document.getElementById('split-half').addEventListener('click', function () { setSplit(50); });
-            document.getElementById('split-sim').addEventListener('click', function () { setSplit(100); });
-
             const handle = document.getElementById('split-handle');
             function moveSplit(e) {
                 const rect = stage.getBoundingClientRect();
@@ -1146,6 +1375,16 @@
                 if (resizeTick) cancelAnimationFrame(resizeTick);
                 resizeTick = requestAnimationFrame(layoutStage);
             });
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) stopCamera(true);
+            });
+            window.addEventListener('pagehide', function () { stopCamera(true); });
+            if ('IntersectionObserver' in window) {
+                const watcher = new IntersectionObserver(function (entries) {
+                    if (cameraOn && entries[0] && entries[0].intersectionRatio < 0.15) stopCamera(true);
+                }, { threshold: [0, 0.15, 0.5] });
+                watcher.observe(stage);
+            }
         }
 
         function setShareStatus(message) {
@@ -1198,11 +1437,11 @@
                 severityInput.value = String(state.severity);
                 updateNotes();
                 setSplit(50);
-                showScene(state.scene, { silent: true, keepUrl: true });
+                if (state.scene) showScene(state.scene, { silent: true, keepUrl: true });
                 renderQuiz();
                 return;
             }
-            if (fontsLoadedLater && !state.userPhoto) {
+            if (fontsLoadedLater && state.scene && !state.userPhoto && !cameraOn) {
                 buildScenes();
                 showScene(state.scene, { silent: true, keepUrl: true });
                 repaintChoices();
