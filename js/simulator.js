@@ -1,6 +1,7 @@
 /* 다름색 시각 체험
    적색약·녹색약·청색약: Machado, Oliveira, Fernandes 2009, Table 1.
    행렬은 선형 sRGB에 적용하고, 0.1 간격 사이를 직선 보간한다.
+   적녹색약은 같은 강도의 적색약·녹색약 행렬을 평균한다. 화면에서는 청색약을 고르지 않는다.
    전색맹은 논문 범위 밖이라 상대 휘도로 섞는다.
    https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html
 */
@@ -18,13 +19,13 @@
     const TYPE_LABEL = {
         protan: '적색약',
         deutan: '녹색약',
-        tritan: '청색약',
+        rg: '적녹색약',
         achroma: '전색맹'
     };
     const TYPE_NOTE = {
         protan: '적색약은 긴 파장을 맡는 원뿔세포가 약할 때 나타납니다. 빨강이 어둡고 탁해지고, 초록과 구분하기 어려워집니다. 100%는 적색맹에 가깝습니다.',
         deutan: '녹색약은 가장 흔한 유형입니다. 빨강과 초록이 비슷한 황갈색으로 모입니다. 100%는 녹색맹에 가깝습니다.',
-        tritan: '청색약은 드뭅니다. 파랑과 노랑의 차이가 줄어 분홍이나 회색에 가깝게 보일 수 있습니다. 100%는 청색맹에 가깝습니다.',
+        rg: '적녹색약은 빨강과 초록을 함께 구분하기 어려운 시선입니다. 적색약과 녹색약의 중간으로 보여 줍니다.',
         achroma: '전색맹은 색 자체를 거의 느끼지 못하고 밝기 차이로 세상을 봅니다. 매우 드문 유형이라, 이 슬라이더는 적록·청황 행렬 대신 밝기로 섞어 보여 줍니다.'
     };
 
@@ -94,6 +95,13 @@
     }
 
     function matrixFor(type, severity) {
+        if (type === 'rg') {
+            const protan = matrixFor('protan', severity);
+            const deutan = matrixFor('deutan', severity);
+            const blended = new Float32Array(9);
+            for (let i = 0; i < 9; i++) blended[i] = (protan[i] + deutan[i]) * 0.5;
+            return blended;
+        }
         const table = MATRICES[type];
         const clamped = Math.max(0, Math.min(100, severity));
         const lo = Math.floor(clamped / 10);

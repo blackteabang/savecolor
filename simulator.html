@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>시각 체험 | 다름색</title>
-    <meta name="description" content="내 사진과 일상 장면으로 적색약·녹색약·청색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않아요. 한국 색각이상자 약 150만 명.">
-    <meta name="keywords" content="다름색, 색각이상, 색맹, 색약, 적색약, 녹색약, 청색약, 전색맹, 시각 체험, savecolor">
+    <meta name="description" content="내 사진과 일상 장면으로 적색약·녹색약·적녹색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않아요. 한국 색각이상자 약 150만 명.">
+    <meta name="keywords" content="다름색, 색각이상, 색맹, 색약, 적색약, 녹색약, 적녹색약, 전색맹, 시각 체험, savecolor">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#0055AA">
     <link rel="canonical" href="https://savecolor.org/simulator">
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="ko_KR">
     <meta property="og:site_name" content="다름색">
     <meta property="og:title" content="시각 체험 | 다름색">
-    <meta property="og:description" content="내 사진과 일상 장면으로 적색약·녹색약·청색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않습니다.">
+    <meta property="og:description" content="내 사진과 일상 장면으로 적색약·녹색약·적녹색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않습니다.">
     <meta property="og:url" content="https://savecolor.org/simulator">
     <meta property="og:image" content="https://savecolor.org/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
     <meta property="og:image:alt" content="다름색. 모두가 같은 색을 보지는 않지만, 같은 기회를 누리는 세상.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="시각 체험 | 다름색">
-    <meta name="twitter:description" content="내 사진과 일상 장면으로 적색약·녹색약·청색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않습니다.">
+    <meta name="twitter:description" content="내 사진과 일상 장면으로 적색약·녹색약·적녹색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않습니다.">
     <meta name="twitter:image" content="https://savecolor.org/og-image.png">
     <script type="application/ld+json">
     {
@@ -36,7 +36,7 @@
           "@id": "https://savecolor.org/simulator#webpage",
           "url": "https://savecolor.org/simulator",
           "name": "시각 체험 | 다름색",
-          "description": "내 사진과 일상 장면으로 적색약·녹색약·청색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않아요.",
+          "description": "내 사진과 일상 장면으로 적색약·녹색약·적녹색약·전색맹 시선을 비교합니다. 사진은 서버로 전송되지 않아요.",
           "inLanguage": "ko",
           "isPartOf": { "@id": "https://savecolor.org/#website" },
           "about": { "@id": "https://savecolor.org/#organization" }
@@ -483,8 +483,8 @@
                                 <span class="type-name">녹색약</span>
                             </label>
                             <label class="type">
-                                <input type="radio" name="cvd-type" value="tritan">
-                                <span class="type-name">청색약</span>
+                                <input type="radio" name="cvd-type" value="rg">
+                                <span class="type-name">적녹색약</span>
                             </label>
                             <label class="type">
                                 <input type="radio" name="cvd-type" value="achroma">
@@ -536,7 +536,7 @@
                     <input id="share-url" class="share-url" type="text" readonly hidden aria-label="공유 링크">
                 </div>
                 <p class="cite" style="margin-top:1rem">
-                    적색약·녹색약·청색약은 Machado 외 (2009) 행렬을 보간해 씁니다.
+                    적색약·녹색약은 Machado 외 (2009) 행렬을 보간해 씁니다. 적녹색약은 그 둘의 중간입니다.
                     <a href="https://www.inf.ufrgs.br/~oliveira/pubs_files/CVD_Simulation/CVD_Simulation.html" target="_blank" rel="noopener noreferrer">논문</a>
                 </p>
             </div>
@@ -559,6 +559,6 @@
     <noscript>
         <p class="wrap" style="padding:1rem 0 2rem">시각 체험은 브라우저에서 그림을 그려 비교합니다. 자바스크립트를 켜 주세요. 사진을 올리더라도 서버로 전송되지 않아요.</p>
     </noscript>
-    <script src="js/simulator.js?v=7"></script>
+    <script src="js/simulator.js?v=8"></script>
 </body>
 </html>
