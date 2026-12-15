@@ -10,6 +10,9 @@ const files = [
   'admin.html',
   'learn.html',
   'media.html',
+  'simulator.html',
+  'css/simulator.css',
+  'js/simulator.js',
   'media-data.js',
   'config.js',
   'faq.json',
@@ -40,7 +43,9 @@ fs.mkdirSync(path.join(out, 'data'), { recursive: true });
 for (const file of files) {
   const src = path.join(root, file);
   if (fs.existsSync(src)) {
-    fs.copyFileSync(src, path.join(out, file));
+    const dest = path.join(out, file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
   }
 }
 
