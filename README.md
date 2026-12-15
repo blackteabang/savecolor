@@ -30,6 +30,14 @@ npm run cf:migrate:remote
 npm run cf:seed:remote
 ```
 
+이미 시드된 D1의 FAQ에 출처를 넣고 4번(청황) 답변을 고치려면, 전체를 다시 시드하지 말고 아래만 적용합니다. 질문을 관리자에서 고친 행은 출처를 덮어쓰지 않고, 옛 문장 “후천성인 경우가 대부분”이 남은 답변만 바꿉니다. 서명 데이터는 건드리지 않습니다.
+
+```bash
+npx wrangler d1 execute savecolor --remote --file=./migrations/0004_faq_sources.sql
+```
+
+홈페이지는 API의 출처가 비어 있거나 4번 답변이 옛 문장이면 `faq.json`으로 보완해 보여 줍니다. 관리자 화면의 FAQ까지 맞추려면 위 SQL이 필요합니다.
+
 ### 3) 시크릿 / 환경변수
 
 Pages 프로젝트에 아래를 설정합니다 (대시보드 또는 CLI).
@@ -83,7 +91,7 @@ node scripts/setup-savecolor-dns.js
 - Daum 웹마스터도구 인증 코드는 `robots.txt` 맨 아래 한 줄로 붙입니다.
 - 사이트맵: `https://savecolor.org/sitemap.xml`
 
-관리자(`/admin`)와 API(`/api`)는 `robots.txt`와 `noindex`로 검색에서 빠져 있습니다. FAQ를 관리자에서 고치면 `faq.json`도 같이 고쳐야 홈의 FAQ 구조화 데이터가 맞습니다. `npm run build:pages`가 `faq.json`으로 그 부분을 다시 채웁니다.
+관리자(`/admin`)와 API(`/api`)는 `robots.txt`와 `noindex`로 검색에서 빠져 있습니다. FAQ를 관리자에서 고치면 `faq.json`도 같이 고쳐야 홈의 FAQ 구조화 데이터가 맞습니다. `npm run build:pages`가 `faq.json`으로 그 부분을 다시 채웁니다. 관리자에서 FAQ를 새로 추가하면 출처는 비어 있습니다. 출처는 `faq.json`의 `sources`와 `migrations/0004_faq_sources.sql`에서 맞춥니다.
 
 ## 미디어(언론 보도) 추가
 

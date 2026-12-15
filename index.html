@@ -132,7 +132,7 @@
           "name": "파란색과 노란색을 잘 구분하지 못하는 황청색각이상도 존재하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "네, 파란색 원뿔세포에 결함이 있는 트리탄(Tritan) 결함, 즉 청색맹이나 청색약 등의 형태로 존재합니다. 이는 적록색각이상에 비해 발생 확률이 극히 낮으며, 유전적인 선천성보다는 노화나 망막 질환 등으로 인해 생기는 후천성인 경우가 대부분입니다. 청색약자는 주로 청색 계열의 인지 능력이 떨어지는 특징을 보입니다."
+            "text": "네. 파란색과 노란색을 구분하기 어려운 제3색각이상(청색약·청색맹, 청황 계열)이 있습니다. 선천성 색각이상은 대부분 적록 계열(제1·제2색각이상)이고, 선천성 제3색각이상은 상염색체 유전으로 전체 인구의 0.005% 이하입니다. 이와 달리 후천성 색각이상은 대부분 청황 계열(제3색각이상)입니다. 청색 계열 색각이상 자체가 대부분 후천성이라는 뜻이 아니라, 후천성 색각이상 가운데 청황 유형이 많다는 뜻입니다."
           }
         },
         {
@@ -347,6 +347,24 @@
             line-height: 1.65;
             word-break: keep-all;
         }
+        .faq-sources {
+            margin-top: 0.75rem;
+            font-size: 0.75rem;
+            line-height: 1.55;
+            color: #6B7280;
+            word-break: keep-all;
+        }
+        .faq-sources-label {
+            font-weight: 800;
+            margin-right: 0.35rem;
+            color: #4B5563;
+        }
+        .faq-sources a {
+            color: var(--primary);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            word-break: break-all;
+        }
         @media (min-width: 640px) {
             .faq-cats {
                 gap: 0.5rem 0.6rem;
@@ -365,6 +383,7 @@
             .faq-question { font-size: 1rem; }
             .faq-answer-wrap { padding: 0 1.1rem 1.1rem 3.45rem; }
             .faq-answer { font-size: 0.9375rem; }
+            .faq-sources { font-size: 0.8125rem; }
         }
         .comment-avatar {
             width: 2rem;
@@ -572,14 +591,16 @@
     <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b-2 border-gray-100" aria-label="주요 메뉴">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
             <a href="./" class="text-xl sm:text-2xl font-black text-[#0055AA] flex items-center gap-2 shrink-0">다름색</a>
-            <div class="hidden md:flex gap-8 font-bold text-sm">
-                <a href="#mission" class="hover:text-[#0055AA] transition-colors">우리의 미션</a>
-                <a href="#insight" class="hover:text-[#0055AA] transition-colors">데이터 통계</a>
-                <a href="#simulation" class="hover:text-[#0055AA] transition-colors">시각 체험</a>
-                <a href="#guide" class="hover:text-[#0055AA] transition-colors">행동 지침</a>
-                <a href="#voices" class="hover:text-[#0055AA] transition-colors">지지 한마디</a>
-                <a href="#faq" class="hover:text-[#0055AA] transition-colors">오해와 진실</a>
-                <a href="media.html" class="hover:text-[#0055AA] transition-colors">미디어</a>
+            <a href="learn.html" class="md:hidden text-xs font-black text-[#0055AA] shrink-0">바로 알기</a>
+            <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 font-bold text-[13px] xl:text-sm min-w-0">
+                <a href="#mission" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">우리의 미션</a>
+                <a href="#insight" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">데이터 통계</a>
+                <a href="#simulation" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">시각 체험</a>
+                <a href="#guide" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">행동 지침</a>
+                <a href="#voices" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">지지 한마디</a>
+                <a href="#faq" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">오해와 진실</a>
+                <a href="learn.html" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">바로 알기</a>
+                <a href="media.html" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">미디어</a>
             </div>
             <a href="#hero-action" class="bg-[#0055AA] text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm hover:bg-blue-800 transition-all shrink-0">
                 서명하기
@@ -602,12 +623,12 @@
                 <div class="bg-blue-900/40 p-4 sm:p-6 rounded-2xl border border-blue-400/30">
                     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-1 sm:gap-0 mb-3">
                         <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-blue-200">설립 지지 서명 현황</span>
-                        <span id="signature-count-display" class="text-xl sm:text-2xl font-black text-[#FFD700]">54 / 300</span>
+                        <span id="signature-count-display" class="text-xl sm:text-2xl font-black text-[#FFD700]">집계 중</span>
                     </div>
                     <div class="w-full bg-blue-800 rounded-full h-3 sm:h-4 overflow-hidden">
                         <div id="progress-bar" class="progress-bar-fill h-full w-[0%]"></div>
                     </div>
-                    <p id="signature-progress-msg" class="text-xs text-blue-200 mt-3 font-medium leading-relaxed break-keep">현재 18% 달성! 비영리기관 설립을 위해 246명의 서명이 더 필요합니다.</p>
+                    <p id="signature-progress-msg" class="text-xs text-blue-200 mt-3 font-medium leading-relaxed break-keep">서명 현황을 확인하고 있습니다.</p>
                 </div>
             </div>
 
@@ -759,8 +780,9 @@
                         한국 남성의 <strong>약 5.9%</strong>, 여성의 약 0.4%가 색각이상(색맹·색약)을 가지고 있습니다. 대부분은 적록색약·적록색맹입니다. 이는 결코 적은 숫자가 아닙니다. 우리 곁의 많은 사람들이 매일 신호등을 의심하고, 지하철 노선도 앞에서 망설입니다.
                     </p>
                     <div class="bg-gray-100 p-4 sm:p-6 rounded-2xl">
-                        <p class="text-xs sm:text-sm text-gray-500 italic leading-relaxed break-keep">
-                            * 본 통계는 보건복지부 및 관련 학회 자료를 근거로 재구성되었습니다.
+                        <p class="text-xs sm:text-sm text-gray-500 leading-relaxed break-keep">
+                            * 남성 5.9%, 여성 0.4%는 <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" class="text-[#0055AA] underline underline-offset-2" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a>의 자료입니다. 국내 색각이상자는 약 150만 명으로 보고 있습니다.
+                            <a href="learn.html" class="text-[#0055AA] font-bold underline underline-offset-2">색각이상 바로 알기</a>
                         </p>
                     </div>
                 </div>
@@ -870,6 +892,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">색각이상이란 망막 내 원뿔세포의 기능 이상으로 색을 정상적으로 구분하지 못하는 감각 상태를 뜻합니다. 전 세계적으로 남성 인구의 약 8%, 여성 인구의 약 0.5%가 다양한 유형의 색각이상을 가지고 있습니다. 국내 인구 중에서도 남성의 5.9%, 여성의 0.4%에 달하는 약 150만 명이 이에 해당합니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -879,6 +902,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">가장 흔한 형태의 색각이상 유전자는 성별을 결정하는 X 염색체에 연관되어 유전되기 때문입니다. 여성은 두 개의 X 염색체를 가지고 있어 하나의 염색체에 이상이 있어도 다른 정상 염색체가 이를 보완하므로 주로 보인자가 됩니다. 반면 남성은 단 하나의 X 염색체만 가지고 있어 유전자 이상이 있을 때 색각이상이 그대로 나타나게 됩니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -888,6 +912,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">적록색약은 크게 적색약(P형, L원추세포 이상)과 녹색약(D형, M원추세포 이상)으로 나뉩니다. 이들은 정상 시각자와 달리 빨간색과 초록색을 명확히 구분하지 못하며, 특정 빨강과 초록을 서로 혼동하거나 갈색 계열로 인지하기도 합니다. 또한 적색약의 경우 붉은색 계열이 정상 시각보다 더 어둡게 보이는 경향을 나타냅니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a><span aria-hidden="true"> · </span><a href="https://cudo.jp/?page_id=84" target="_blank" rel="noopener noreferrer">일본 컬러유니버설디자인기구(CUDO) 호칭 제안</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -896,7 +921,8 @@
                         <span class="faq-question">파란색과 노란색을 잘 구분하지 못하는 황청색각이상도 존재하나요?</span>
                     </summary>
                     <div class="faq-answer-wrap">
-                        <p class="faq-answer whitespace-pre-line">네, 파란색 원뿔세포에 결함이 있는 트리탄(Tritan) 결함, 즉 청색맹이나 청색약 등의 형태로 존재합니다. 이는 적록색각이상에 비해 발생 확률이 극히 낮으며, 유전적인 선천성보다는 노화나 망막 질환 등으로 인해 생기는 후천성인 경우가 대부분입니다. 청색약자는 주로 청색 계열의 인지 능력이 떨어지는 특징을 보입니다.</p>
+                        <p class="faq-answer whitespace-pre-line">네. 파란색과 노란색을 구분하기 어려운 제3색각이상(청색약·청색맹, 청황 계열)이 있습니다. 선천성 색각이상은 대부분 적록 계열(제1·제2색각이상)이고, 선천성 제3색각이상은 상염색체 유전으로 전체 인구의 0.005% 이하입니다. 이와 달리 후천성 색각이상은 대부분 청황 계열(제3색각이상)입니다. 청색 계열 색각이상 자체가 대부분 후천성이라는 뜻이 아니라, 후천성 색각이상 가운데 청황 유형이 많다는 뜻입니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -906,6 +932,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">네, 색상을 전혀 구별하지 못하고 오직 명암 대비로만 시각 정보를 인식하는 전색맹(Monochromacy 또는 Achromatopsia)이 이에 해당합니다. 전색맹 환자는 원뿔세포가 정상적으로 기능하지 않아 모든 대상을 무채색으로 지각합니다. 이 유형은 전체 인구 중 극소수에게만 나타나는 매우 드문 형태의 색각이상입니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -915,6 +942,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">가장 널리 알려진 방법으로 숫자가 그려진 가성동색표를 판독하는 이시하라(Ishihara) 검사가 있으며, 100년이 넘는 전통적인 역사를 가집니다. 또한, 다양한 색상 패널들을 유사한 색 순서대로 직접 배열하도록 하여 이상 유형과 심각도를 진단하는 판즈워스-먼셀 100 색조(F-M 100 Hue) 검사도 있습니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://austinpublishinggroup.com/ophthalmology-visual-sciences/fulltext/jovs-v5-id1036.php" target="_blank" rel="noopener noreferrer">색각검사 비교 논문(Austin Journal of Ophthalmology &amp; Visual Sciences)</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -924,6 +952,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">현재로서는 선천성 색각이상을 근본적으로 완치하거나 정상 시각으로 되돌릴 수 있는 의학적 치료법은 존재하지 않습니다. 다만, 색약자들은 색의 올바른 이름을 정확히 식별하지 못할 뿐이며, 대다수의 일상적인 상황은 스스로 충분히 극복하고 원활하게 해결해 낼 수 있습니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -933,6 +962,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">정보를 전달할 때 오직 색상에만 의존하여 구분하는 것을 피하고, 형태, 패턴, 기호, 텍스트 레이블 등의 시각적 단서를 병기해야 합니다. 어두운 초록과 빨강처럼 명도 차이가 나지 않는 유사색조의 사용을 피하고, 2단계 이상의 명확한 명도 대비를 설정해 주어야 합니다. 또한, 콘텐츠 간의 경계를 뚜렷하게 식별할 수 있도록 테두리(외곽선)를 추가하는 배색 방법도 권장됩니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" target="_blank" rel="noopener noreferrer">W3C WCAG 2.1 성공 기준 1.4.1 색만으로 정보를 전달하지 않기(Use of Color)</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -942,6 +972,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">모바일 지도 인터페이스에서 중요한 경로 정보나 출발 및 도착 아이콘이 주변의 배경 도로, 건물, 녹지 등의 색상과 명도가 비슷하여 구별하기 매우 힘듭니다. 특히, 출발 아이콘의 문자 정보나 도착 안내 표시가 흐릿하게 보이고 명도 차이가 분명치 않아 직관적인 길 찾기에 지장을 겪게 됩니다. 이를 해결하기 위해 파란색과 노란색을 활용해 경로 및 아이콘의 식별성을 높이는 컬러 계획이 필요합니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://www.colourblindawareness.org/colour-blindness/living-with-colour-vision-deficiency/" target="_blank" rel="noopener noreferrer">영국 Colour Blind Awareness 일상 속 색각이상 안내(Living with Colour Vision Deficiency)</a></p>
                     </div>
                 </details>
                 <details class="faq-item">
@@ -951,6 +982,7 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">네, 모든 인간은 나이가 들수록 노화 및 황반변성 등의 질환으로 인해 시력과 색상 인식에 큰 변화를 겪게 됩니다. 특히 고령자들은 파란색과 같은 단파장 대역의 색이나 복합색을 정확히 인지하는 데 어려움을 느끼기 시작합니다. 따라서 고령자의 신체 특성을 고려하여 명도를 높이고 정보의 시인성을 보장하는 컬러 유니버설 가이드라인 적용이 적극적으로 요구됩니다.</p>
+                        <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a></p>
                     </div>
                 </details>
             <!-- seo-faq:end -->
@@ -982,6 +1014,7 @@
                 <div>
                     <h2 class="text-white font-bold mb-4 uppercase tracking-widest text-xs">빠른 링크</h2>
                     <ul class="text-sm space-y-2">
+                        <li><a href="learn.html" class="hover:text-white transition-colors">색각이상 바로 알기</a></li>
                         <li><a href="media.html" class="hover:text-white transition-colors">미디어 모아보기</a></li>
                         <li><a href="privacy.html" class="hover:text-white transition-colors">개인정보 처리방침</a></li>
                         <li><a href="terms.html" class="hover:text-white transition-colors">이용 약관</a></li>
@@ -1072,7 +1105,8 @@
 
         // --- [State Management] ---
         let currentFilter = 'normal';
-        let signatureCount = 54;
+        // 검색·미리보기에 옛 서명 수가 남지 않도록, 불러오기 전에는 숫자를 넣지 않습니다.
+        let signatureCount = null;
         // GitHub Pages(프로젝트 사이트)에서는 /savecolor 같은 base path가 필요합니다.
         const SITE_BASE = (() => {
             if (!location.hostname.endsWith('github.io')) return '';
@@ -1325,7 +1359,7 @@
                 }
                 rows.push({ name, email: email || null, agreed, created_at: new Date().toISOString() });
                 writeLocal('signatures', rows);
-                signatureCount += 1;
+                signatureCount = signatureCount == null ? rows.length : signatureCount + 1;
                 updateProgress();
                 alert(`${name}님, 소중한 지지 서명 감사합니다!${STATIC_NOTICE}`);
                 return;
@@ -1359,6 +1393,7 @@
         const SIGNATURE_GOAL = 300;
 
         function updateProgress() {
+            if (signatureCount == null || Number.isNaN(Number(signatureCount))) return;
             const bar = document.getElementById('progress-bar');
             const countDisplay = document.getElementById('signature-count-display');
             const msg = document.getElementById('signature-progress-msg');
@@ -1456,6 +1491,28 @@
             });
         }
 
+        function normalizeFaqSources(sources) {
+            if (!Array.isArray(sources)) return [];
+            const out = [];
+            sources.forEach((source) => {
+                if (!source || typeof source !== 'object') return;
+                const url = String(source.url || '');
+                const title = String(source.title || '').trim();
+                if (!/^https?:\/\//i.test(url) || !title) return;
+                out.push({ title, url });
+            });
+            return out;
+        }
+
+        function faqSourcesHtml(sources) {
+            const list = normalizeFaqSources(sources);
+            if (!list.length) return '';
+            const links = list.map((source) =>
+                `<a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a>`
+            ).join('<span aria-hidden="true"> · </span>');
+            return `<p class="faq-sources"><span class="faq-sources-label">출처</span> ${links}</p>`;
+        }
+
         function renderFaqList(items) {
             const list = document.getElementById('faq-list');
             const filtered = faqCategory === '전체'
@@ -1475,26 +1532,66 @@
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">${escapeHtml(item.answer)}</p>
+                        ${faqSourcesHtml(item.sources)}
                     </div>
                 </details>
             `).join('');
+        }
+
+        async function loadStaticFaq() {
+            let fileRes = await fetch(assetUrl('data/faq.json'));
+            if (!fileRes.ok) fileRes = await fetch(assetUrl('faq.json'));
+            if (!fileRes.ok) return [];
+            const items = await fileRes.json();
+            return Array.isArray(items) ? items : [];
+        }
+
+        function patchFaqFromStatic(items, staticItems) {
+            const corrected = staticItems.find((row) => row && (row.id === 4 || String(row.question || '').includes('황청색각이상')));
+            return items.map((item) => {
+                const match = staticItems.find((row) => row && row.question === item.question);
+                const patched = Object.assign({}, item);
+                if (corrected && typeof item.answer === 'string' && item.answer.includes('후천성인 경우가 대부분')) {
+                    patched.answer = corrected.answer;
+                    if (!normalizeFaqSources(item.sources).length && normalizeFaqSources(corrected.sources).length) {
+                        patched.sources = corrected.sources;
+                    }
+                }
+                if (!normalizeFaqSources(patched.sources).length && match && normalizeFaqSources(match.sources).length) {
+                    patched.sources = match.sources;
+                }
+                return patched;
+            });
         }
 
         async function loadFaq() {
             const list = document.getElementById('faq-list');
             try {
                 let items = null;
+                let fromApi = false;
                 try {
                     if (await isApiAvailable()) {
                         const apiRes = await fetch(apiUrl('/api/faq'), { cache: 'no-store' });
-                        if (apiRes.ok) items = await apiRes.json();
+                        if (apiRes.ok) {
+                            items = await apiRes.json();
+                            fromApi = true;
+                        }
                     }
                 } catch (_) { /* GitHub Pages 등 API 없는 환경 */ }
                 if (!Array.isArray(items)) {
-                    let fileRes = await fetch(assetUrl('data/faq.json'));
-                    if (!fileRes.ok) fileRes = await fetch(assetUrl('faq.json'));
-                    if (!fileRes.ok) throw new Error('FAQ load failed');
-                    items = await fileRes.json();
+                    items = await loadStaticFaq();
+                    if (!items.length) throw new Error('FAQ load failed');
+                } else if (fromApi) {
+                    const needsPatch = items.some((item) =>
+                        !normalizeFaqSources(item && item.sources).length ||
+                        (item && typeof item.answer === 'string' && item.answer.includes('후천성인 경우가 대부분'))
+                    );
+                    if (needsPatch) {
+                        try {
+                            const staticItems = await loadStaticFaq();
+                            if (staticItems.length) items = patchFaqFromStatic(items, staticItems);
+                        } catch (_) { /* API 항목을 그대로 표시 */ }
+                    }
                 }
                 if (!Array.isArray(items) || items.length === 0) {
                     list.innerHTML = '<p class="text-center text-gray-500 py-8 text-sm">등록된 질문이 없습니다.</p>';

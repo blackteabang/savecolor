@@ -8,8 +8,8 @@
     "setup": "node setup-db.js",
     "build:pages": "node scripts/build-pages.js",
     "cf:dev": "npm run build:pages && wrangler pages dev public",
-    "cf:migrate:local": "wrangler d1 execute savecolor --local --file=./migrations/0001_init.sql && wrangler d1 execute savecolor --local --file=./migrations/0003_media.sql",
-    "cf:migrate:remote": "wrangler d1 execute savecolor --remote --file=./migrations/0001_init.sql && wrangler d1 execute savecolor --remote --file=./migrations/0003_media.sql",
+    "cf:migrate:local": "wrangler d1 execute savecolor --local --file=./migrations/0001_init.sql && wrangler d1 execute savecolor --local --file=./migrations/0003_media.sql && wrangler d1 execute savecolor --local --file=./migrations/0004_faq_sources.sql",
+    "cf:migrate:remote": "wrangler d1 execute savecolor --remote --file=./migrations/0001_init.sql && wrangler d1 execute savecolor --remote --file=./migrations/0003_media.sql && wrangler d1 execute savecolor --remote --file=./migrations/0004_faq_sources.sql",
     "cf:seed:local": "node scripts/seed-faq-sql.js > ./migrations/0002_seed_faq.sql && wrangler d1 execute savecolor --local --file=./migrations/0002_seed_faq.sql",
     "cf:seed:remote": "node scripts/seed-faq-sql.js > ./migrations/0002_seed_faq.sql && wrangler d1 execute savecolor --remote --file=./migrations/0002_seed_faq.sql",
     "cf:deploy": "npm run build:pages && wrangler pages deploy public --project-name=savecolor"
