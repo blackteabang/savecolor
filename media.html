@@ -60,11 +60,15 @@
         body { font-family: 'Pretendard', sans-serif; word-break: keep-all; overflow-wrap: break-word; }
         .media-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
         .media-filter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.75rem;
             padding: 0.55rem 1.05rem;
             border: 1.5px solid #E5E7EB;
             border-radius: 999px;
             background: #fff;
-            font-size: 0.875rem;
+            font-size: 0.9375rem;
             font-weight: 700;
             color: #6B7280;
             line-height: 1.2;
@@ -138,16 +142,23 @@
         text-decoration: none;
         flex-shrink: 0;
         margin-right: auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
     }
     .site-cta {
         flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
         background: #0055AA;
         color: #fff;
         text-decoration: none;
         font-weight: 800;
-        font-size: 0.75rem;
+        font-size: 0.9375rem;
         line-height: 1;
-        padding: 0.45rem 0.85rem;
+        padding: 0 1rem;
         border-radius: 999px;
     }
     .site-cta:hover { background: #1e40af; }
@@ -219,12 +230,14 @@
     }
     .site-drop.is-open > .site-drop-row .site-chevron { color: #0055AA; }
     .site-sub a {
-        display: block;
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
         padding: 0.55rem 0.75rem;
         border-radius: 0.55rem;
         color: #1f2937;
         text-decoration: none;
-        font-size: 0.875rem;
+        font-size: 0.9375rem;
         font-weight: 700;
         line-height: 1.35;
     }
@@ -261,15 +274,21 @@
             align-items: center;
             min-height: 2.75rem;
             padding: 0 0.15rem;
+            font-size: 0.9375rem;
         }
         .site-chevron { display: none; }
         .site-sub { padding: 0 0 0.35rem 0.85rem; }
-        .site-sub a { min-height: 2.5rem; display: flex; align-items: center; }
+        footer a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            font-size: 0.9375rem;
+        }
     }
     @media (min-width: 640px) {
         .site-header-bar { height: 4rem; padding: 0 1.5rem; }
         .site-logo { font-size: 1.5rem; }
-        .site-cta { font-size: 0.875rem; padding: 0.5rem 1.15rem; }
+        .site-cta { padding: 0 1.15rem; }
     }
     @media (min-width: 768px) {
         .site-menu-btn { display: none; }
@@ -425,7 +444,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
             <span class="text-[#FFD700] font-black text-xs sm:text-sm uppercase tracking-widest">Media</span>
             <h1 class="text-3xl sm:text-5xl font-black mt-2 break-keep">미디어 모아보기</h1>
-            <p class="text-sm sm:text-lg text-blue-100 mt-4 max-w-2xl mx-auto leading-relaxed break-keep">
+            <p class="text-base sm:text-lg text-blue-100 mt-4 max-w-2xl mx-auto leading-relaxed break-keep">
                 색각이상(색맹·색약), 적록색약·적록색맹과 다름색을 다룬 기사와 영상을 한곳에 모았습니다.
             </p>
         </div>

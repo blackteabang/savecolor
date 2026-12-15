@@ -85,16 +85,23 @@
         text-decoration: none;
         flex-shrink: 0;
         margin-right: auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
     }
     .site-cta {
         flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
         background: #0055AA;
         color: #fff;
         text-decoration: none;
         font-weight: 800;
-        font-size: 0.75rem;
+        font-size: 0.9375rem;
         line-height: 1;
-        padding: 0.45rem 0.85rem;
+        padding: 0 1rem;
         border-radius: 999px;
     }
     .site-cta:hover { background: #1e40af; }
@@ -166,12 +173,14 @@
     }
     .site-drop.is-open > .site-drop-row .site-chevron { color: #0055AA; }
     .site-sub a {
-        display: block;
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
         padding: 0.55rem 0.75rem;
         border-radius: 0.55rem;
         color: #1f2937;
         text-decoration: none;
-        font-size: 0.875rem;
+        font-size: 0.9375rem;
         font-weight: 700;
         line-height: 1.35;
     }
@@ -208,15 +217,21 @@
             align-items: center;
             min-height: 2.75rem;
             padding: 0 0.15rem;
+            font-size: 0.9375rem;
         }
         .site-chevron { display: none; }
         .site-sub { padding: 0 0 0.35rem 0.85rem; }
-        .site-sub a { min-height: 2.5rem; display: flex; align-items: center; }
+        footer a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            font-size: 0.9375rem;
+        }
     }
     @media (min-width: 640px) {
         .site-header-bar { height: 4rem; padding: 0 1.5rem; }
         .site-logo { font-size: 1.5rem; }
-        .site-cta { font-size: 0.875rem; padding: 0.5rem 1.15rem; }
+        .site-cta { padding: 0 1.15rem; }
     }
     @media (min-width: 768px) {
         .site-menu-btn { display: none; }
@@ -372,7 +387,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
             <span class="text-[#FFD700] font-black text-xs sm:text-sm uppercase tracking-widest">Visual experience</span>
             <h1 class="text-3xl sm:text-5xl font-black mt-2 break-keep">시선의 차이를 직접 확인해 보세요</h1>
-            <p class="text-sm sm:text-lg text-blue-100 mt-4 max-w-2xl mx-auto leading-relaxed break-keep">한국에는 약 150만 명의 색각이상자가 있습니다. 적색약, 녹색약, 청색약, 전색맹이 같은 장면을 어떻게 보는지 내 사진과 일상 그림으로 비교해 보세요. 이 화면은 이해를 돕는 근사이며, 모든 분의 실제 시각을 그대로 재현하지는 않습니다.</p>
+            <p class="text-base sm:text-lg text-blue-100 mt-4 max-w-2xl mx-auto leading-relaxed break-keep">한국에는 약 150만 명의 색각이상자가 있습니다. 적색약, 녹색약, 청색약, 전색맹이 같은 장면을 어떻게 보는지 내 사진과 일상 그림으로 비교해 보세요. 이 화면은 이해를 돕는 근사이며, 모든 분의 실제 시각을 그대로 재현하지는 않습니다.</p>
         </div>
     </header>
 

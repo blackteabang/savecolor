@@ -592,7 +592,7 @@
             margin-bottom: 0.55rem;
         }
         .learn-card p {
-            font-size: 0.875rem;
+            font-size: 0.9375rem;
             color: #4B5563;
             font-weight: 500;
             line-height: 1.65;
@@ -600,7 +600,7 @@
         .learn-card-more {
             margin-top: auto;
             padding-top: 0.85rem;
-            font-size: 0.8125rem;
+            font-size: 0.9375rem;
             font-weight: 800;
             color: #0055AA;
         }
@@ -622,9 +622,27 @@
                 flex-shrink: 0;
             }
             #comment-message { flex: 1 1 auto; min-width: 0; }
+            #comment-name,
+            #comment-message,
+            #signer-name,
+            #signer-email,
+            #comment-form .comment-submit-btn,
+            #sort-toggle {
+                min-height: 2.75rem;
+                font-size: 0.9375rem;
+            }
             #comment-form .comment-submit-btn {
-                padding: 0.45rem 0.75rem;
-                font-size: 0.8125rem;
+                padding: 0 0.9rem;
+            }
+            #agree {
+                width: 2.75rem;
+                height: 2.75rem;
+            }
+            label[for="agree"] {
+                min-height: 2.75rem;
+                display: flex;
+                align-items: center;
+                font-size: 0.9375rem;
             }
         }
     </style>
@@ -659,16 +677,23 @@
         text-decoration: none;
         flex-shrink: 0;
         margin-right: auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
     }
     .site-cta {
         flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
         background: #0055AA;
         color: #fff;
         text-decoration: none;
         font-weight: 800;
-        font-size: 0.75rem;
+        font-size: 0.9375rem;
         line-height: 1;
-        padding: 0.45rem 0.85rem;
+        padding: 0 1rem;
         border-radius: 999px;
     }
     .site-cta:hover { background: #1e40af; }
@@ -740,12 +765,14 @@
     }
     .site-drop.is-open > .site-drop-row .site-chevron { color: #0055AA; }
     .site-sub a {
-        display: block;
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
         padding: 0.55rem 0.75rem;
         border-radius: 0.55rem;
         color: #1f2937;
         text-decoration: none;
-        font-size: 0.875rem;
+        font-size: 0.9375rem;
         font-weight: 700;
         line-height: 1.35;
     }
@@ -782,15 +809,21 @@
             align-items: center;
             min-height: 2.75rem;
             padding: 0 0.15rem;
+            font-size: 0.9375rem;
         }
         .site-chevron { display: none; }
         .site-sub { padding: 0 0 0.35rem 0.85rem; }
-        .site-sub a { min-height: 2.5rem; display: flex; align-items: center; }
+        footer a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            font-size: 0.9375rem;
+        }
     }
     @media (min-width: 640px) {
         .site-header-bar { height: 4rem; padding: 0 1.5rem; }
         .site-logo { font-size: 1.5rem; }
-        .site-cta { font-size: 0.875rem; padding: 0.5rem 1.15rem; }
+        .site-cta { padding: 0 1.15rem; }
     }
     @media (min-width: 768px) {
         .site-menu-btn { display: none; }
@@ -1172,7 +1205,7 @@
                 </li>
             </ul>
             <div class="text-center mt-8 sm:mt-10">
-                <a href="/learn" class="inline-flex items-center justify-center bg-[#0055AA] text-white font-black text-sm sm:text-base px-6 sm:px-8 py-3 sm:py-3.5 rounded-full hover:bg-blue-800 transition-all">
+                <a href="/learn" class="inline-flex items-center justify-center min-h-11 bg-[#0055AA] text-white font-black text-base px-6 sm:px-8 py-3 sm:py-3.5 rounded-full hover:bg-blue-800 transition-all">
                     자세히 보기
                 </a>
             </div>
