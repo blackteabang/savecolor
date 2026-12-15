@@ -565,6 +565,50 @@
             .mission-title { font-size: 1.25rem; }
             .mission-desc { font-size: 0.9375rem; }
         }
+        #learn-preview ul { list-style: none; margin: 0; padding: 0; }
+        #learn-preview li { display: flex; min-width: 0; }
+        .learn-card {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            height: 100%;
+            background: #fff;
+            border: 2px solid #E5E7EB;
+            border-radius: 1.25rem;
+            padding: 1.15rem 1.2rem 1.1rem;
+            text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+        }
+        .learn-card:hover {
+            transform: translateY(-2px);
+            border-color: #0055AA;
+            box-shadow: 0 12px 28px rgba(0, 85, 170, 0.1);
+        }
+        .learn-card h3 {
+            font-size: 1.0625rem;
+            font-weight: 900;
+            color: #0055AA;
+            line-height: 1.35;
+            margin-bottom: 0.55rem;
+        }
+        .learn-card p {
+            font-size: 0.875rem;
+            color: #4B5563;
+            font-weight: 500;
+            line-height: 1.65;
+        }
+        .learn-card-more {
+            margin-top: auto;
+            padding-top: 0.85rem;
+            font-size: 0.8125rem;
+            font-weight: 800;
+            color: #0055AA;
+        }
+        @media (min-width: 640px) {
+            .learn-card { padding: 1.35rem 1.4rem 1.2rem; border-radius: 1.5rem; }
+            .learn-card h3 { font-size: 1.125rem; }
+            .learn-card p { font-size: 0.9375rem; }
+        }
         @media (max-width: 639px) {
             .hide-br-mobile br { display: none; }
             #comment-form {
@@ -587,26 +631,316 @@
 </head>
 <body class="bg-white text-gray-900">
 
-    <!-- 내비게이션 -->
-    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b-2 border-gray-100" aria-label="주요 메뉴">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-            <a href="./" class="text-xl sm:text-2xl font-black text-[#0055AA] flex items-center gap-2 shrink-0">다름색</a>
-            <a href="learn.html" class="md:hidden text-xs font-black text-[#0055AA] shrink-0">바로 알기</a>
-            <div class="hidden md:flex items-center gap-3 lg:gap-4 xl:gap-6 font-bold text-[13px] xl:text-sm min-w-0">
-                <a href="#mission" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">우리의 미션</a>
-                <a href="#insight" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">데이터 통계</a>
-                <a href="#simulation" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">시각 체험</a>
-                <a href="#guide" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">행동 지침</a>
-                <a href="#voices" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">지지 한마디</a>
-                <a href="#faq" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">오해와 진실</a>
-                <a href="learn.html" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">바로 알기</a>
-                <a href="media.html" class="hover:text-[#0055AA] transition-colors whitespace-nowrap">미디어</a>
+    <!-- site-header:start -->
+<!-- 공통 상단 메뉴. 문구를 바꿀 때는 이 파일만 수정한 뒤 node scripts/apply-site-header.js 를 실행합니다. -->
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 2px solid #f3f4f6;
+    }
+    .site-header-bar {
+        position: relative;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+        height: 3.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .site-logo {
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: #0055AA;
+        text-decoration: none;
+        flex-shrink: 0;
+        margin-right: auto;
+    }
+    .site-cta {
+        flex-shrink: 0;
+        background: #0055AA;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.75rem;
+        line-height: 1;
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+    }
+    .site-cta:hover { background: #1e40af; }
+    .site-menu-btn {
+        flex-shrink: 0;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 0;
+        border-radius: 0.75rem;
+        background: transparent;
+        color: #111827;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .site-menu-bars,
+    .site-menu-bars::before,
+    .site-menu-bars::after {
+        display: block;
+        width: 1.15rem;
+        height: 2px;
+        background: currentColor;
+        border-radius: 1px;
+        position: relative;
+    }
+    .site-menu-bars::before,
+    .site-menu-bars::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+    .site-menu-bars::before { top: -6px; }
+    .site-menu-bars::after { top: 6px; }
+    .site-header.is-open .site-menu-bars { background: transparent; }
+    .site-header.is-open .site-menu-bars::before { top: 0; transform: rotate(45deg); }
+    .site-header.is-open .site-menu-bars::after { top: 0; transform: rotate(-45deg); }
+    .site-nav { display: none; }
+    .site-link,
+    .site-drop-row > a {
+        color: #111827;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.9375rem;
+        white-space: nowrap;
+    }
+    .site-link.is-current,
+    .site-drop-row > a.is-current { color: #0055AA; }
+    .site-drop { position: relative; }
+    .site-drop-row { display: flex; align-items: center; }
+    .site-chevron {
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 0;
+        border-radius: 0.4rem;
+        background: transparent;
+        color: #4b5563;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .site-chevron span {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+    }
+    .site-drop.is-open > .site-drop-row .site-chevron { color: #0055AA; }
+    .site-sub a {
+        display: block;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.55rem;
+        color: #1f2937;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    .site-sub a:hover,
+    .site-sub a:focus-visible { background: #eef5fc; color: #0055AA; }
+    .site-sub a.is-current { color: #0055AA; }
+    .site-header a:focus-visible,
+    .site-header button:focus-visible {
+        outline: 3px solid #FFD700;
+        outline-offset: 2px;
+    }
+    .nav-anchor { height: 0; }
+    section[id],
+    h2[id],
+    .nav-anchor { scroll-margin-top: 5.25rem; }
+    @media (max-width: 767px) {
+        .site-header.is-open .site-nav {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+            background: #fff;
+            border-bottom: 2px solid #f3f4f6;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+            padding: 0.35rem 1rem 1rem;
+            max-height: calc(100dvh - 3.5rem);
+            overflow: auto;
+        }
+        .site-link,
+        .site-drop-row > a {
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding: 0 0.15rem;
+        }
+        .site-chevron { display: none; }
+        .site-sub { padding: 0 0 0.35rem 0.85rem; }
+        .site-sub a { min-height: 2.5rem; display: flex; align-items: center; }
+    }
+    @media (min-width: 640px) {
+        .site-header-bar { height: 4rem; padding: 0 1.5rem; }
+        .site-logo { font-size: 1.5rem; }
+        .site-cta { font-size: 0.875rem; padding: 0.5rem 1.15rem; }
+    }
+    @media (min-width: 768px) {
+        .site-menu-btn { display: none; }
+        .site-logo { margin-right: 0; }
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+            margin-left: auto;
+        }
+        .site-link,
+        .site-drop-row > a {
+            padding: 0.4rem 0.55rem;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+        }
+        .site-link:hover,
+        .site-drop-row > a:hover { color: #0055AA; }
+        .site-link.is-current,
+        .site-drop-row > a.is-current { box-shadow: inset 0 -2px 0 #FFD700; }
+        .site-sub {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.55rem);
+            left: 0;
+            min-width: 13rem;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.9rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            padding: 0.35rem;
+            z-index: 60;
+        }
+        .site-drop.is-open > .site-sub { display: block; }
+        .site-drop--end > .site-sub { left: auto; right: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .site-menu-bars,
+        .site-menu-bars::before,
+        .site-menu-bars::after { transition: none; }
+    }
+</style>
+<header class="site-header">
+    <div class="site-header-bar">
+        <a class="site-logo" href="/">다름색</a>
+        <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+            <div class="site-drop">
+                <div class="site-drop-row">
+                    <a href="/learn" data-nav="learn">바로 알기</a>
+                    <button type="button" class="site-chevron" aria-expanded="false" aria-controls="site-menu-learn" aria-label="바로 알기 하위 메뉴">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div id="site-menu-learn" class="site-sub">
+                    <a href="/learn" data-nav="learn">색각이상 바로 알기</a>
+                    <a href="/#mission">우리의 미션</a>
+                    <a href="/#insight">데이터 통계</a>
+                    <a href="/#faq">오해와 진실</a>
+                </div>
             </div>
-            <a href="#hero-action" class="bg-[#0055AA] text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full font-bold text-xs sm:text-sm hover:bg-blue-800 transition-all shrink-0">
-                서명하기
-            </a>
-        </div>
-    </nav>
+            <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
+            <div class="site-drop">
+                <div class="site-drop-row">
+                    <a href="/#guide">함께하기</a>
+                    <button type="button" class="site-chevron" aria-expanded="false" aria-controls="site-menu-join" aria-label="함께하기 하위 메뉴">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div id="site-menu-join" class="site-sub">
+                    <a href="/#guide">행동 지침</a>
+                    <a href="/#voices">지지 한마디</a>
+                </div>
+            </div>
+            <a class="site-link" href="/media" data-nav="media">미디어</a>
+        </nav>
+        <a class="site-cta" href="/#hero-action">서명하기</a>
+        <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+            <span class="site-menu-bars" aria-hidden="true"></span>
+        </button>
+    </div>
+</header>
+<script>
+(function () {
+    var header = document.querySelector('.site-header');
+    if (!header || header.dataset.ready === '1') return;
+    header.dataset.ready = '1';
+    var menuBtn = header.querySelector('.site-menu-btn');
+    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+    var current = '';
+    if (/\/learn$/.test(path)) current = 'learn';
+    else if (/\/media$/.test(path)) current = 'media';
+    else if (/\/simulator$/.test(path)) current = 'simulator';
+    header.querySelectorAll('[data-nav]').forEach(function (el) {
+        if (el.getAttribute('data-nav') !== current) return;
+        el.classList.add('is-current');
+        var inTopRow = el.classList.contains('site-link') || (el.parentElement && el.parentElement.classList.contains('site-drop-row'));
+        if (inTopRow) el.setAttribute('aria-current', 'page');
+    });
+
+    function setMenu(open) {
+        header.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    }
+    function closeDrops() {
+        header.querySelectorAll('.site-drop.is-open').forEach(function (drop) {
+            drop.classList.remove('is-open');
+            var btn = drop.querySelector('.site-chevron');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+    menuBtn.addEventListener('click', function () {
+        setMenu(!header.classList.contains('is-open'));
+    });
+    header.querySelectorAll('.site-chevron').forEach(function (btn) {
+        btn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var drop = btn.closest('.site-drop');
+            var willOpen = !drop.classList.contains('is-open');
+            closeDrops();
+            if (willOpen) {
+                drop.classList.add('is-open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+    header.querySelectorAll('.site-nav a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (window.matchMedia('(max-width: 767px)').matches) setMenu(false);
+            closeDrops();
+        });
+    });
+    document.addEventListener('click', function (event) {
+        if (!header.contains(event.target)) {
+            setMenu(false);
+            closeDrops();
+        }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        setMenu(false);
+        closeDrops();
+    });
+    window.addEventListener('resize', function () {
+        if (window.matchMedia('(min-width: 768px)').matches) setMenu(false);
+    });
+})();
+</script>
+<!-- site-header:end -->
 
     <main>
     <!-- [Section 1] Hero & Action (Amnesty Style) -->
@@ -782,7 +1116,7 @@
                     <div class="bg-gray-100 p-4 sm:p-6 rounded-2xl">
                         <p class="text-xs sm:text-sm text-gray-500 leading-relaxed break-keep">
                             * 남성 5.9%, 여성 0.4%는 <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" class="text-[#0055AA] underline underline-offset-2" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a>의 자료입니다. 국내 색각이상자는 약 150만 명으로 보고 있습니다.
-                            <a href="learn.html" class="text-[#0055AA] font-bold underline underline-offset-2">색각이상 바로 알기</a>
+                            <a href="/learn" class="text-[#0055AA] font-bold underline underline-offset-2">색각이상 바로 알기</a>
                         </p>
                     </div>
                 </div>
@@ -795,6 +1129,57 @@
             </div>
         </div>
     </section>
+
+    <!-- [Section 3b] Learn teaser -->
+    <section id="learn-preview" class="py-12 sm:py-16 md:py-24 bg-gray-50" aria-labelledby="learn-preview-title">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-12">
+                <span class="text-[#0055AA] font-black tracking-widest uppercase text-xs sm:text-sm">Learn</span>
+                <h2 id="learn-preview-title" class="text-2xl sm:text-4xl font-black mt-3 sm:mt-4 break-keep">색각이상 바로 알기</h2>
+                <div class="w-16 sm:w-20 h-1.5 sm:h-2 bg-[#FFD700] mx-auto mt-4 sm:mt-6"></div>
+                <p class="text-sm sm:text-base text-gray-600 mt-4 sm:mt-6 max-w-2xl mx-auto leading-relaxed break-keep">
+                    색각이상은 틀린 것이 아니라 다른 것입니다. 자주 헷갈리는 네 가지만 먼저 살펴보세요.
+                </p>
+            </div>
+            <ul class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+                <li>
+                    <a class="learn-card" href="/learn#learn-what">
+                        <h3>색각이상이란?</h3>
+                        <p class="break-keep">망막의 원뿔세포는 적색·녹색·청색 세 종류입니다. 그중 하나가 다르게 작동하거나 없으면 일부 색을 다르게 보게 되는데, 이를 색각이상이라고 합니다.</p>
+                        <span class="learn-card-more">이 부분 보기 →</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="learn-card" href="/learn#learn-types">
+                        <h3>유형</h3>
+                        <p class="break-keep">적색이 다른 제1, 녹색이 다른 제2, 청색이 다른 제3색각이상으로 나뉩니다. 가장 흔한 것은 녹색 계열이고, 청색 계열과 완전색맹은 매우 드뭅니다.</p>
+                        <span class="learn-card-more">이 부분 보기 →</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="learn-card" href="/learn#learn-acquired">
+                        <h3>선천·후천 차이</h3>
+                        <p class="break-keep">선천성 색각이상은 대부분 적록 계열입니다. 후천성 색각이상은 대부분 청황 계열(제3색각이상)이며, 청색 계열 자체가 대부분 후천성이라는 뜻은 아닙니다.</p>
+                        <span class="learn-card-more">이 부분 보기 →</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="learn-card" href="/learn#learn-word">
+                        <h3>‘색맹’ 대신 어떤 말?</h3>
+                        <p class="break-keep">대부분은 색을 아예 못 보는 것이 아니라 일부 색을 구별하기 어려울 뿐입니다. 질병관리청도 매우 드문 단색형을 빼고는 ‘색맹’ 대신 색각이상이라는 말을 권합니다.</p>
+                        <span class="learn-card-more">이 부분 보기 →</span>
+                    </a>
+                </li>
+            </ul>
+            <div class="text-center mt-8 sm:mt-10">
+                <a href="/learn" class="inline-flex items-center justify-center bg-[#0055AA] text-white font-black text-sm sm:text-base px-6 sm:px-8 py-3 sm:py-3.5 rounded-full hover:bg-blue-800 transition-all">
+                    자세히 보기
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="시각체험" class="nav-anchor"></div>
 
     <!-- [Section 4] Interactive Simulation (Empathy) -->
     <section id="simulation" class="py-12 sm:py-16 md:py-24 bg-gray-900 text-white overflow-hidden">

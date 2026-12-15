@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { applySeo } = require('./seo-fragments');
+const { applySiteHeader, pages: headerPages } = require('./apply-site-header');
 
 const root = __dirname.replace(/[\\/]scripts$/, '') || path.join(__dirname, '..');
 const out = path.join(root, 'public');
@@ -40,7 +41,9 @@ fs.mkdirSync(path.join(out, 'data'), { recursive: true });
 for (const file of files) {
   const src = path.join(root, file);
   if (fs.existsSync(src)) {
-    fs.copyFileSync(src, path.join(out, file));
+    const dest = path.join(out, file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
   }
 }
 
@@ -53,10 +56,12 @@ if (fs.existsSync(dataDir)) {
   }
 }
 
-const indexPath = path.join(out, 'index.html');
-if (fs.existsSync(indexPath)) {
-  const html = fs.readFileSync(indexPath, 'utf8');
-  fs.writeFileSync(indexPath, applySeo(html, root));
+for (const page of headerPages) {
+  const pagePath = path.join(out, page);
+  if (!fs.existsSync(pagePath)) continue;
+  const html = fs.readFileSync(pagePath, 'utf8');
+  const withHeader = applySiteHeader(html);
+  fs.writeFileSync(pagePath, page === 'index.html' ? applySeo(withHeader, root) : withHeader);
 }
 
 console.log('Built static assets into public/');
