@@ -191,7 +191,7 @@
     .site-header.is-open .site-menu-bars { background: transparent; }
     .site-header.is-open .site-menu-bars::before { top: 0; transform: rotate(45deg); }
     .site-header.is-open .site-menu-bars::after { top: 0; transform: rotate(-45deg); }
-    .site-nav { display: none; }
+    .site-nav { display: none; border-bottom: 0; }
     .site-link,
     .site-drop-row > a {
         color: #111827;
@@ -272,6 +272,7 @@
             align-items: center;
             gap: 0.15rem;
             margin-left: auto;
+            border-bottom: 0;
         }
         .site-link,
         .site-drop-row > a {
