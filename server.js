@@ -4,6 +4,7 @@ const cors = require('cors');
 const mysql = require('mysql2/promise');
 const path = require('path');
 const fs = require('fs').promises;
+const fsSync = require('fs');
 
 const app = express();
 const port = process.env.PORT || 7749;
@@ -11,6 +12,18 @@ const FAQ_PATH = path.join(__dirname, 'faq.json');
 
 app.use(cors());
 app.use(express.json({ limit: '1mb' }));
+// /learn 처럼 확장자 없는 주소도 learn.html 로 연다. Cloudflare Pages 와 같게 맞춘다.
+app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (req.path.startsWith('/api') || path.extname(req.path) || req.path === '/') return next();
+    let rel = req.path;
+    try { rel = decodeURIComponent(req.path); } catch (error) { return next(); }
+    rel = rel.replace(/^\/+/, '').replace(/\/$/, '');
+    if (!rel || rel.includes('..')) return next();
+    const file = path.join(__dirname, rel + '.html');
+    if (!file.startsWith(__dirname + path.sep) || !fsSync.existsSync(file)) return next();
+    res.sendFile(file);
+});
 app.use(express.static(path.join(__dirname)));
 
 const pool = mysql.createPool({

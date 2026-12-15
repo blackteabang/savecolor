@@ -16,12 +16,331 @@
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen">
-    <header class="bg-white border-b border-gray-200">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-            <a href="/" class="font-black text-[#0055AA] text-lg">다름색</a>
-            <a href="/" class="text-sm font-bold text-gray-500 hover:text-[#0055AA]">홈으로</a>
-        </div>
-    </header>
+    <!-- site-header:start -->
+<!-- 공통 상단 메뉴. 문구를 바꿀 때는 이 파일만 수정한 뒤 node scripts/apply-site-header.js 를 실행합니다. -->
+<style>
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 2px solid #f3f4f6;
+    }
+    .site-header-bar {
+        position: relative;
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+        height: 3.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .site-logo {
+        font-size: 1.25rem;
+        font-weight: 900;
+        color: #0055AA;
+        text-decoration: none;
+        flex-shrink: 0;
+        margin-right: auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+    .site-cta {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        background: #0055AA;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.9375rem;
+        line-height: 1;
+        padding: 0 1rem;
+        border-radius: 999px;
+    }
+    .site-cta:hover { background: #1e40af; }
+    .site-menu-btn {
+        flex-shrink: 0;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 0;
+        border-radius: 0.75rem;
+        background: transparent;
+        color: #111827;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .site-menu-bars,
+    .site-menu-bars::before,
+    .site-menu-bars::after {
+        display: block;
+        width: 1.15rem;
+        height: 2px;
+        background: currentColor;
+        border-radius: 1px;
+        position: relative;
+    }
+    .site-menu-bars::before,
+    .site-menu-bars::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+    .site-menu-bars::before { top: -6px; }
+    .site-menu-bars::after { top: 6px; }
+    .site-header.is-open .site-menu-bars { background: transparent; }
+    .site-header.is-open .site-menu-bars::before { top: 0; transform: rotate(45deg); }
+    .site-header.is-open .site-menu-bars::after { top: 0; transform: rotate(-45deg); }
+    .site-nav { display: none; }
+    .site-link,
+    .site-drop-row > a {
+        color: #111827;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 0.9375rem;
+        white-space: nowrap;
+    }
+    .site-link.is-current,
+    .site-drop-row > a.is-current { color: #0055AA; }
+    .site-drop { position: relative; }
+    .site-drop-row { display: flex; align-items: center; }
+    .site-chevron {
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 0;
+        border-radius: 0.4rem;
+        background: transparent;
+        color: #4b5563;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    .site-chevron span {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+    }
+    .site-drop.is-open > .site-drop-row .site-chevron { color: #0055AA; }
+    .site-sub a {
+        display: flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.55rem;
+        color: #1f2937;
+        text-decoration: none;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    .site-sub a:hover,
+    .site-sub a:focus-visible { background: #eef5fc; color: #0055AA; }
+    .site-sub a.is-current { color: #0055AA; }
+    .site-header a:focus-visible,
+    .site-header button:focus-visible {
+        outline: 3px solid #FFD700;
+        outline-offset: 2px;
+    }
+    .nav-anchor { height: 0; }
+    section[id],
+    h2[id],
+    .nav-anchor { scroll-margin-top: 5.25rem; }
+    @media (max-width: 767px) {
+        .site-header.is-open .site-nav {
+            display: block;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            width: 100vw;
+            transform: translateX(-50%);
+            background: #fff;
+            border-bottom: 2px solid #f3f4f6;
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+            padding: 0.35rem 1rem 1rem;
+            max-height: calc(100dvh - 3.5rem);
+            overflow: auto;
+        }
+        .site-link,
+        .site-drop-row > a {
+            display: flex;
+            align-items: center;
+            min-height: 2.75rem;
+            padding: 0 0.15rem;
+            font-size: 0.9375rem;
+        }
+        .site-chevron { display: none; }
+        .site-sub { padding: 0 0 0.35rem 0.85rem; }
+        footer a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            font-size: 0.9375rem;
+        }
+    }
+    @media (min-width: 640px) {
+        .site-header-bar { height: 4rem; padding: 0 1.5rem; }
+        .site-logo { font-size: 1.5rem; }
+        .site-cta { padding: 0 1.15rem; }
+    }
+    @media (min-width: 768px) {
+        .site-menu-btn { display: none; }
+        .site-logo { margin-right: 0; }
+        .site-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+            margin-left: auto;
+        }
+        .site-link,
+        .site-drop-row > a {
+            padding: 0.4rem 0.55rem;
+            font-size: 0.875rem;
+            border-radius: 0.5rem;
+        }
+        .site-link:hover,
+        .site-drop-row > a:hover { color: #0055AA; }
+        .site-link.is-current,
+        .site-drop-row > a.is-current { box-shadow: inset 0 -2px 0 #FFD700; }
+        .site-sub {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.55rem);
+            left: 0;
+            min-width: 13rem;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.9rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+            padding: 0.35rem;
+            z-index: 60;
+        }
+        .site-drop.is-open > .site-sub { display: block; }
+        .site-drop--end > .site-sub { left: auto; right: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .site-menu-bars,
+        .site-menu-bars::before,
+        .site-menu-bars::after { transition: none; }
+    }
+</style>
+<header class="site-header">
+    <div class="site-header-bar">
+        <a class="site-logo" href="/">다름색</a>
+        <nav id="site-nav" class="site-nav" aria-label="주요 메뉴">
+            <div class="site-drop">
+                <div class="site-drop-row">
+                    <a href="/learn" data-nav="learn">바로 알기</a>
+                    <button type="button" class="site-chevron" aria-expanded="false" aria-controls="site-menu-learn" aria-label="바로 알기 하위 메뉴">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div id="site-menu-learn" class="site-sub">
+                    <a href="/learn" data-nav="learn">색각이상 바로 알기</a>
+                    <a href="/#mission">우리의 미션</a>
+                    <a href="/#insight">데이터 통계</a>
+                    <a href="/#faq">오해와 진실</a>
+                </div>
+            </div>
+            <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
+            <div class="site-drop">
+                <div class="site-drop-row">
+                    <a href="/#guide">함께하기</a>
+                    <button type="button" class="site-chevron" aria-expanded="false" aria-controls="site-menu-join" aria-label="함께하기 하위 메뉴">
+                        <span aria-hidden="true"></span>
+                    </button>
+                </div>
+                <div id="site-menu-join" class="site-sub">
+                    <a href="/#guide">행동 지침</a>
+                    <a href="/#voices">지지 한마디</a>
+                </div>
+            </div>
+            <a class="site-link" href="/media" data-nav="media">미디어</a>
+        </nav>
+        <a class="site-cta" href="/#hero-action">서명하기</a>
+        <button type="button" class="site-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
+            <span class="site-menu-bars" aria-hidden="true"></span>
+        </button>
+    </div>
+</header>
+<script>
+(function () {
+    var header = document.querySelector('.site-header');
+    if (!header || header.dataset.ready === '1') return;
+    header.dataset.ready = '1';
+    var menuBtn = header.querySelector('.site-menu-btn');
+    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\.html$/, '');
+    if (path.length > 1 && path.endsWith('/')) path = path.slice(0, -1);
+    var current = '';
+    if (/\/learn$/.test(path)) current = 'learn';
+    else if (/\/media$/.test(path)) current = 'media';
+    else if (/\/simulator$/.test(path)) current = 'simulator';
+    header.querySelectorAll('[data-nav]').forEach(function (el) {
+        if (el.getAttribute('data-nav') !== current) return;
+        el.classList.add('is-current');
+        var inTopRow = el.classList.contains('site-link') || (el.parentElement && el.parentElement.classList.contains('site-drop-row'));
+        if (inTopRow) el.setAttribute('aria-current', 'page');
+    });
+
+    function setMenu(open) {
+        header.classList.toggle('is-open', open);
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    }
+    function closeDrops() {
+        header.querySelectorAll('.site-drop.is-open').forEach(function (drop) {
+            drop.classList.remove('is-open');
+            var btn = drop.querySelector('.site-chevron');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+    menuBtn.addEventListener('click', function () {
+        setMenu(!header.classList.contains('is-open'));
+    });
+    header.querySelectorAll('.site-chevron').forEach(function (btn) {
+        btn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            var drop = btn.closest('.site-drop');
+            var willOpen = !drop.classList.contains('is-open');
+            closeDrops();
+            if (willOpen) {
+                drop.classList.add('is-open');
+                btn.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+    header.querySelectorAll('.site-nav a').forEach(function (link) {
+        link.addEventListener('click', function () {
+            if (window.matchMedia('(max-width: 767px)').matches) setMenu(false);
+            closeDrops();
+        });
+    });
+    document.addEventListener('click', function (event) {
+        if (!header.contains(event.target)) {
+            setMenu(false);
+            closeDrops();
+        }
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        setMenu(false);
+        closeDrops();
+    });
+    window.addEventListener('resize', function () {
+        if (window.matchMedia('(min-width: 768px)').matches) setMenu(false);
+    });
+})();
+</script>
+<!-- site-header:end -->
     <main class="max-w-3xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <p class="text-[#0055AA] text-xs font-black tracking-widest uppercase">404</p>
         <h1 class="text-2xl sm:text-3xl font-black mt-2 mb-4">페이지를 찾을 수 없습니다</h1>
