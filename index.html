@@ -226,10 +226,10 @@
             width: 100%;
             margin: 0;
             padding: 0;
-            column-gap: 2px;
-            background: #E2ECF7;
+            column-gap: 0.25rem;
+            background: transparent;
             border: 0;
-            border-radius: 1rem 1rem 0 0;
+            border-radius: 0;
         }
         .guide-tab {
             position: relative;
@@ -242,9 +242,8 @@
             margin: 0;
             padding: 0 0.2rem;
             border: 0;
-            border-top: 3px solid transparent;
             border-bottom: 2px solid #8FA9C8;
-            border-radius: 0.75rem 0.75rem 0 0;
+            border-radius: 0.85rem 0.85rem 0 0;
             background: #D3E2F4;
             color: #334155;
             font-size: 13px;
@@ -258,8 +257,6 @@
             -webkit-tap-highlight-color: transparent;
             transition: color 0.15s ease, background 0.15s ease;
         }
-        .guide-tab:first-child { border-top-left-radius: 1rem; }
-        .guide-tab:last-child { border-top-right-radius: 1rem; }
         .guide-tab:hover {
             background: #C5D6EC;
             color: #1E293B;
@@ -267,7 +264,6 @@
         .guide-tab.is-active {
             z-index: 1;
             background: #F4F7FB;
-            border-top-color: #0052A5;
             border-bottom-color: #F4F7FB;
             color: #0052A5;
             font-weight: 800;
