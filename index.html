@@ -947,12 +947,12 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.9rem;
+            gap: 0.75rem;
             width: 100%;
             max-width: 36rem;
             margin: 0 auto 1.25rem;
             min-height: 4.5rem;
-            padding: 1.3rem 1.1rem 1.1rem;
+            padding: 1.15rem 1.15rem;
             border-radius: 1.35rem;
             background: #FFD700;
             color: #0055AA;
@@ -981,7 +981,6 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.7rem;
             width: 100%;
             min-width: 0;
             max-width: 100%;
@@ -997,18 +996,6 @@
             overflow-wrap: normal;
         }
         .home-cam-line { display: block; }
-        .home-cam-note {
-            display: block;
-            width: 100%;
-            max-width: 100%;
-            color: #1e3a5f;
-            font-size: 0.8125rem;
-            font-weight: 700;
-            line-height: 1.45;
-            text-align: center;
-            word-break: keep-all;
-            overflow-wrap: normal;
-        }
         @media (min-width: 640px) {
             .home-cam {
                 flex-direction: row;
@@ -1029,7 +1016,6 @@
             }
             .home-cam-copy {
                 align-items: flex-start;
-                gap: 0;
                 width: auto;
             }
             .home-cam-copy strong {
@@ -1038,7 +1024,6 @@
                 text-align: left;
             }
             .home-cam-line { display: inline; }
-            .home-cam-note { display: none; }
         }
         .home-scenes {
             display: grid;
@@ -1799,7 +1784,6 @@
                 </span>
                 <span class="home-cam-copy">
                     <strong><span class="home-cam-line">사진을 찍어서</span> <span class="home-cam-line">색약자가 보는 시선을</span> <span class="home-cam-line">확인해보세요.</span></strong>
-                    <span class="home-cam-note">카메라나 사진으로 비교하는<br>시각 체험 화면으로 이동합니다.</span>
                 </span>
             </a>
             <div id="home-scene-grid" class="home-scenes">

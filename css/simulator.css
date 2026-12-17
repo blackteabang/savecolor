@@ -723,12 +723,12 @@ button.cam-entry {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.9rem;
+    gap: 0.75rem;
     width: 100%;
     max-width: 100%;
     min-height: 4.75rem;
     margin: 0;
-    padding: 1.3rem 1.1rem 1.1rem;
+    padding: 1.15rem 1.15rem;
     border: 0;
     border-radius: 1.35rem;
     background: #FFD700;
@@ -762,7 +762,6 @@ button.cam-entry {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.7rem;
     width: 100%;
     min-width: 0;
     max-width: 100%;
@@ -780,20 +779,6 @@ button.cam-entry {
 }
 
 .cam-entry-line { display: block; }
-
-.cam-entry-note {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    color: #1e3a5f;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1.45;
-    text-align: center;
-    word-break: keep-all;
-    overflow-wrap: normal;
-}
 
 @media (min-width: 640px) {
     button.cam-entry {
@@ -818,7 +803,6 @@ button.cam-entry {
 
     .cam-entry-copy {
         align-items: flex-start;
-        gap: 0;
         width: auto;
     }
 
@@ -829,8 +813,6 @@ button.cam-entry {
     }
 
     .cam-entry-line { display: inline; }
-
-    .cam-entry-note { display: none; }
 }
 
 .back-link {
