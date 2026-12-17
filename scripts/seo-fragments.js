@@ -79,7 +79,7 @@ function jsonLdScript(items) {
       '@type': 'Organization',
       '@id': `${SITE}/#organization`,
       name: '다름색',
-      alternateName: ['다름색 설립 준비위원회', 'Dareum-saek'],
+      alternateName: ['다름색 비영리기관 설립 준비위원회'],
       url: `${SITE}/`,
       logo: {
         '@type': 'ImageObject',

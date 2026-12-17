@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>색각이상·적록색약 미디어 | 다름색</title>
-    <meta name="description" content="색각이상(색맹·색약)과 적록색약·적록색맹, 색각이상자를 다룬 기사와 영상을 모았습니다. 다름색 설립과 인식 개선 이야기를 원문과 함께 확인해 보세요.">
+    <meta name="description" content="색각이상(색맹·색약)과 적록색약·적록색맹, 색각이상자를 다룬 기사를 모았습니다. 다름색 설립과 인식 개선 이야기를 원문과 함께 확인해 보세요.">
     <meta name="keywords" content="다름색, 색각이상, 색각이상자, 색맹, 색약, 적록색약, 적록색맹, 언론 보도, savecolor">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#0055AA">
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="ko_KR">
     <meta property="og:site_name" content="다름색">
     <meta property="og:title" content="색각이상·적록색약 미디어 | 다름색">
-    <meta property="og:description" content="색각이상(색맹·색약)과 적록색약·적록색맹, 색각이상자를 다룬 기사와 영상을 모았습니다. 다름색 설립과 인식 개선 이야기를 원문과 함께 확인해 보세요.">
+    <meta property="og:description" content="색각이상(색맹·색약)과 적록색약·적록색맹, 색각이상자를 다룬 기사를 모았습니다. 다름색 설립과 인식 개선 이야기를 원문과 함께 확인해 보세요.">
     <meta property="og:url" content="https://savecolor.org/media">
     <meta property="og:image" content="https://savecolor.org/og-image.png">
     <meta property="og:image:secure_url" content="https://savecolor.org/og-image.png">
@@ -26,7 +26,7 @@
     <meta property="og:image:alt" content="다름색. 모두가 같은 색을 보지는 않지만, 같은 기회를 누리는 세상.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="색각이상·적록색약 미디어 | 다름색">
-    <meta name="twitter:description" content="색각이상(색맹·색약)과 적록색약·적록색맹, 색각이상자를 다룬 기사와 영상을 모았습니다. 다름색 설립과 인식 개선 이야기를 원문과 함께 확인해 보세요.">
+    <meta name="twitter:description" content="색각이상(색맹·색약)과 적록색약·적록색맹, 색각이상자를 다룬 기사를 모았습니다. 다름색 설립과 인식 개선 이야기를 원문과 함께 확인해 보세요.">
     <meta name="twitter:image" content="https://savecolor.org/og-image.png">
     <script type="application/ld+json">
     {
@@ -37,7 +37,7 @@
           "@id": "https://savecolor.org/media#webpage",
           "url": "https://savecolor.org/media",
           "name": "색각이상·적록색약 미디어 | 다름색",
-          "description": "색각이상(색맹·색약)과 적록색약·적록색맹, 색각이상자를 다룬 기사와 영상을 모았습니다. 다름색 설립과 인식 개선 이야기를 원문과 함께 확인해 보세요.",
+          "description": "색각이상(색맹·색약)과 적록색약·적록색맹, 색각이상자를 다룬 기사를 모았습니다. 다름색 설립과 인식 개선 이야기를 원문과 함께 확인해 보세요.",
           "inLanguage": "ko",
           "isPartOf": { "@id": "https://savecolor.org/#website" },
           "about": { "@id": "https://savecolor.org/#organization" }
@@ -65,18 +65,25 @@
             justify-content: center;
             min-height: 2.75rem;
             padding: 0.55rem 1.05rem;
-            border: 1.5px solid #E5E7EB;
+            border: 1.5px solid #374151;
             border-radius: 999px;
             background: #fff;
             font-size: 0.9375rem;
             font-weight: 700;
-            color: #6B7280;
+            color: #1F2937;
             line-height: 1.2;
             cursor: pointer;
             transition: color .15s ease, border-color .15s ease, background .15s ease;
         }
         .media-filter:hover { border-color: var(--primary); color: var(--primary); }
-        .media-filter.is-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+        .media-filter.is-active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            font-weight: 900;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
+        }
         .media-card {
             display: flex;
             flex-direction: column;
@@ -206,7 +213,27 @@
         white-space: nowrap;
     }
     .site-link.is-current,
-    .site-drop-row > a.is-current { color: #0055AA; }
+    .site-drop-row > a.is-current,
+    .site-sub a.is-current {
+        color: #003E82;
+        font-weight: 900;
+        text-decoration: underline;
+        text-underline-offset: 0.28em;
+        text-decoration-thickness: 2px;
+    }
+    .nav-kind {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 0.4rem;
+        padding: 0.05rem 0.4rem;
+        border: 1.5px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
     .site-drop { position: relative; }
     .site-drop-row { display: flex; align-items: center; }
     .site-sub a {
@@ -223,7 +250,10 @@
     }
     .site-sub a:hover,
     .site-sub a:focus-visible { background: #eef5fc; color: #0055AA; }
-    .site-sub a.is-current { color: #0055AA; }
+    .site-sub a.is-current {
+        background: #eef5fc;
+        box-shadow: inset 4px 0 0 #0055AA;
+    }
     .site-header a:focus-visible,
     .site-header button:focus-visible {
         outline: 3px solid #FFD700;
@@ -328,19 +358,17 @@
                     <a href="/learn" data-nav="learn">바로 알기</a>
                 </div>
                 <div id="site-menu-learn" class="site-sub">
-                    <a href="/learn" data-nav="learn">색각이상 바로 알기</a>
-                    <a href="/#mission">우리의 미션</a>
-                    <a href="/#insight">데이터 통계</a>
-                    <a href="/#faq">오해와 진실</a>
+                    <a href="/#mission" data-nav-kind="home">우리의 미션<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#insight" data-nav-kind="home">데이터 통계<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#faq" data-nav-kind="home">오해와 진실<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <div class="site-drop">
                 <div class="site-drop-row">
-                    <a href="/#guide">함께하기</a>
+                    <a href="/#guide" data-nav-kind="home">함께하기<span class="nav-kind">홈</span></a>
                 </div>
                 <div id="site-menu-join" class="site-sub">
-                    <a href="/#guide">행동 지침</a>
-                    <a href="/#voices">지지 한마디</a>
+                    <a href="/#voices" data-nav-kind="home">지지 한마디<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
@@ -367,9 +395,25 @@
     header.querySelectorAll('[data-nav]').forEach(function (el) {
         if (el.getAttribute('data-nav') !== current) return;
         el.classList.add('is-current');
-        var inTopRow = el.classList.contains('site-link') || (el.parentElement && el.parentElement.classList.contains('site-drop-row'));
-        if (inTopRow) el.setAttribute('aria-current', 'page');
+        el.setAttribute('aria-current', 'page');
     });
+    function markHomeSection() {
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            el.classList.remove('is-current');
+            if (el.getAttribute('aria-current') === 'location') el.removeAttribute('aria-current');
+        });
+        var onHome = path === '' || path === '/';
+        if (!onHome || !location.hash) return;
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            var href = el.getAttribute('href') || '';
+            var hashIndex = href.indexOf('#');
+            if (hashIndex < 0 || href.slice(hashIndex) !== location.hash) return;
+            el.classList.add('is-current');
+            el.setAttribute('aria-current', 'location');
+        });
+    }
+    markHomeSection();
+    window.addEventListener('hashchange', markHomeSection);
 
     function setMenu(open) {
         header.classList.toggle('is-open', open);
@@ -410,10 +454,9 @@
 
     <header class="bg-[#0055AA] py-12 sm:py-16 text-white">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <span class="text-[#FFD700] font-black text-xs sm:text-sm uppercase tracking-widest">Media</span>
-            <h1 class="text-3xl sm:text-5xl font-black mt-2 break-keep">미디어 모아보기</h1>
-            <p class="text-base sm:text-lg text-blue-100 mt-4 max-w-2xl mx-auto leading-relaxed break-keep">
-                색각이상(색맹·색약), 적록색약·적록색맹과 다름색을 다룬 기사와 영상을 한곳에 모았습니다.
+            <h1 class="text-3xl sm:text-5xl font-black break-keep">미디어 모아보기</h1>
+            <p id="media-intro" class="text-base sm:text-lg text-white mt-4 max-w-2xl mx-auto leading-relaxed break-keep">
+                색각이상(색맹·색약), 적록색약·적록색맹과 다름색을 다룬 기사를 한곳에 모았습니다.
             </p>
         </div>
     </header>
@@ -467,12 +510,44 @@
                 return m ? `${m[1]}.${m[2]}.${m[3]}` : esc(d);
             };
 
+            function presentTypes() {
+                return Object.keys(labels).filter((t) => items.some((i) => i.type === t));
+            }
+
+            function syncIntro() {
+                const intro = document.getElementById('media-intro');
+                if (!intro) return;
+                const types = presentTypes();
+                const hasVideo = types.includes('video');
+                const hasArticle = types.includes('article');
+                if (!items.length) {
+                    intro.textContent = '색각이상과 다름색을 다룬 자료를 모으는 자리입니다.';
+                } else if (hasArticle && !hasVideo && types.length === 1) {
+                    intro.textContent = '색각이상(색맹·색약), 적록색약·적록색맹과 다름색을 다룬 기사를 한곳에 모았습니다.';
+                } else if (hasVideo && !hasArticle && types.length === 1) {
+                    intro.textContent = '색각이상(색맹·색약), 적록색약·적록색맹과 다름색을 다룬 영상을 한곳에 모았습니다.';
+                } else if (hasArticle && hasVideo) {
+                    intro.textContent = '색각이상(색맹·색약), 적록색약·적록색맹과 다름색을 다룬 기사와 영상을 한곳에 모았습니다.';
+                } else {
+                    intro.textContent = '색각이상(색맹·색약), 적록색약·적록색맹과 다름색을 다룬 자료를 한곳에 모았습니다.';
+                }
+            }
+
             function renderFilters() {
-                const types = ['all'].concat(Object.keys(labels).filter((t) => items.some((i) => i.type === t)));
-                filtersEl.innerHTML = types.map((t) => {
+                const types = presentTypes();
+                if (types.length <= 1) {
+                    filtersEl.hidden = true;
+                    filtersEl.innerHTML = '';
+                    current = 'all';
+                    return;
+                }
+                filtersEl.hidden = false;
+                const tabs = ['all'].concat(types);
+                filtersEl.innerHTML = tabs.map((t) => {
                     const label = t === 'all' ? '전체' : labels[t];
                     const n = t === 'all' ? items.length : items.filter((i) => i.type === t).length;
-                    return `<button type="button" role="tab" class="media-filter${t === current ? ' is-active' : ''}" data-type="${esc(t)}" aria-selected="${t === current}">${esc(label)} ${n}</button>`;
+                    const active = t === current;
+                    return `<button type="button" role="tab" class="media-filter${active ? ' is-active' : ''}" data-type="${esc(t)}" aria-selected="${active}">${esc(label)} ${n}</button>`;
                 }).join('');
             }
 
@@ -493,7 +568,7 @@
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="media-badge">${esc(labels[i.type] || '기타')}</span>
                                 <span class="text-xs font-bold text-gray-700">${esc(i.outlet)}</span>
-                                <span class="text-xs text-gray-400">${formatDate(i.date)}</span>
+                                <span class="text-sm text-[#1F2937]">${formatDate(i.date)}</span>
                             </div>
                             <h2 class="text-base sm:text-lg font-black leading-snug break-keep">${esc(i.title)}</h2>
                             <p class="text-sm text-gray-600 leading-relaxed break-keep">${esc(i.summary)}</p>
@@ -514,10 +589,12 @@
                 renderGrid();
             });
 
-            countEl.textContent = '불러오는 중...';
+            countEl.textContent = '불러오는 중';
             window.loadMediaItems().then((list) => {
                 items = list.slice().sort((a, b) =>
                     String(b.date).localeCompare(String(a.date)) || (Number(b.id) || 0) - (Number(a.id) || 0));
+                if (current !== 'all' && !items.some((i) => i.type === current)) current = 'all';
+                syncIntro();
                 renderFilters();
                 renderGrid();
             });

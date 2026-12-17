@@ -172,7 +172,10 @@
         ctx.closePath();
     }
 
+    let drawCompact = false;
+
     function text(ctx, str, x, y, opt) {
+        if (drawCompact) return;
         const o = opt || {};
         ctx.save();
         ctx.fillStyle = o.color || '#111827';
@@ -265,6 +268,7 @@
     }
 
     function pill(ctx, str, x, y, opt) {
+        if (drawCompact) return;
         const o = opt || {};
         const size = o.size || 24;
         ctx.save();
@@ -494,16 +498,16 @@
         ctx.strokeStyle = '#e5e7eb';
         ctx.lineWidth = 2;
         ctx.font = '600 18px Pretendard, "Noto Sans KR", sans-serif';
-        ctx.fillStyle = '#6b7280';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-        for (let g = 0; g <= 4; g++) {
+            ctx.fillStyle = '#374151';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            for (let g = 0; g <= 4; g++) {
             const y = baseY - (plotH * g) / 4;
             ctx.beginPath();
             ctx.moveTo(96, y);
             ctx.lineTo(w - 48, y);
             ctx.stroke();
-            ctx.fillText(String(g * 25), 84, y);
+            if (!drawCompact) ctx.fillText(String(g * 25), 84, y);
         }
         months.forEach(function (month, i) {
             const x = 150 + i * 250;
@@ -819,6 +823,8 @@
             const hero = document.querySelector('h1');
             if (hero) hero.textContent = title;
             document.title = title === HUB_TITLE ? '시각 체험 | 다름색' : title + ' | 시각 체험 | 다름색';
+            const heading = document.getElementById('viewer-title');
+            if (heading) heading.hidden = true;
         }
 
         function setCameraChrome(on) {
@@ -847,7 +853,9 @@
             document.getElementById('viewer').hidden = false;
             const heading = document.getElementById('viewer-title');
             heading.textContent = title;
-            heading.hidden = !!camera;
+            heading.hidden = true;
+            const viewer = document.getElementById('viewer');
+            if (viewer) viewer.setAttribute('aria-labelledby', 'page-title');
             setCameraChrome(!!camera);
             setPageTitle(title);
         }
@@ -917,11 +925,17 @@
                 scene.draw(ctx, SCENE_W, SCENE_H);
                 const thumb = document.querySelector('canvas[data-thumb="' + scene.id + '"]');
                 if (!thumb) return;
+                const compact = document.createElement('canvas');
+                compact.width = SCENE_W;
+                compact.height = SCENE_H;
+                drawCompact = true;
+                try { scene.draw(compact.getContext('2d'), SCENE_W, SCENE_H); }
+                finally { drawCompact = false; }
                 const tctx = thumb.getContext('2d');
                 tctx.imageSmoothingEnabled = true;
                 try { tctx.imageSmoothingQuality = 'high'; } catch (err) {}
                 tctx.clearRect(0, 0, thumb.width, thumb.height);
-                tctx.drawImage(scene.canvas, 0, 0, thumb.width, thumb.height);
+                tctx.drawImage(compact, 0, 0, thumb.width, thumb.height);
             });
         }
 
@@ -1509,7 +1523,9 @@
                 const src = document.createElement('canvas');
                 src.width = SCENE_W;
                 src.height = SCENE_H;
-                scene.draw(src.getContext('2d'), SCENE_W, SCENE_H);
+                drawCompact = true;
+                try { scene.draw(src.getContext('2d'), SCENE_W, SCENE_H); }
+                finally { drawCompact = false; }
                 const ctx = thumb.getContext('2d');
                 ctx.imageSmoothingEnabled = true;
                 try { ctx.imageSmoothingQuality = 'high'; } catch (err) {}

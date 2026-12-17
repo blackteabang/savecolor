@@ -84,15 +84,32 @@
             margin-top: 1.15rem;
             padding-top: 0.85rem;
             border-top: 1px solid #E5E7EB;
-            font-size: 0.8125rem;
+            font-size: 0.875rem;
             line-height: 1.6;
-            color: #6B7280;
+            color: #1F2937;
         }
         .learn-sources-label {
             display: inline-block;
             margin-right: 0.35rem;
             font-weight: 800;
-            color: #4B5563;
+            color: #111827;
+        }
+        .learn-toc {
+            background: #fff;
+            border: 1.5px solid #374151;
+            border-radius: 1.25rem;
+            padding: 1rem 1.1rem 0.85rem;
+        }
+        .learn-toc h2 { font-size: 1rem; font-weight: 900; margin-bottom: 0.55rem; }
+        .learn-toc ol { margin: 0; padding-left: 1.2rem; }
+        .learn-toc a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.25rem;
+            color: #0055AA;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 2px;
         }
         .learn-sources a {
             color: var(--primary);
@@ -201,7 +218,27 @@
         white-space: nowrap;
     }
     .site-link.is-current,
-    .site-drop-row > a.is-current { color: #0055AA; }
+    .site-drop-row > a.is-current,
+    .site-sub a.is-current {
+        color: #003E82;
+        font-weight: 900;
+        text-decoration: underline;
+        text-underline-offset: 0.28em;
+        text-decoration-thickness: 2px;
+    }
+    .nav-kind {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 0.4rem;
+        padding: 0.05rem 0.4rem;
+        border: 1.5px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
     .site-drop { position: relative; }
     .site-drop-row { display: flex; align-items: center; }
     .site-sub a {
@@ -218,7 +255,10 @@
     }
     .site-sub a:hover,
     .site-sub a:focus-visible { background: #eef5fc; color: #0055AA; }
-    .site-sub a.is-current { color: #0055AA; }
+    .site-sub a.is-current {
+        background: #eef5fc;
+        box-shadow: inset 4px 0 0 #0055AA;
+    }
     .site-header a:focus-visible,
     .site-header button:focus-visible {
         outline: 3px solid #FFD700;
@@ -323,19 +363,17 @@
                     <a href="/learn" data-nav="learn">바로 알기</a>
                 </div>
                 <div id="site-menu-learn" class="site-sub">
-                    <a href="/learn" data-nav="learn">색각이상 바로 알기</a>
-                    <a href="/#mission">우리의 미션</a>
-                    <a href="/#insight">데이터 통계</a>
-                    <a href="/#faq">오해와 진실</a>
+                    <a href="/#mission" data-nav-kind="home">우리의 미션<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#insight" data-nav-kind="home">데이터 통계<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#faq" data-nav-kind="home">오해와 진실<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <div class="site-drop">
                 <div class="site-drop-row">
-                    <a href="/#guide">함께하기</a>
+                    <a href="/#guide" data-nav-kind="home">함께하기<span class="nav-kind">홈</span></a>
                 </div>
                 <div id="site-menu-join" class="site-sub">
-                    <a href="/#guide">행동 지침</a>
-                    <a href="/#voices">지지 한마디</a>
+                    <a href="/#voices" data-nav-kind="home">지지 한마디<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
@@ -362,9 +400,25 @@
     header.querySelectorAll('[data-nav]').forEach(function (el) {
         if (el.getAttribute('data-nav') !== current) return;
         el.classList.add('is-current');
-        var inTopRow = el.classList.contains('site-link') || (el.parentElement && el.parentElement.classList.contains('site-drop-row'));
-        if (inTopRow) el.setAttribute('aria-current', 'page');
+        el.setAttribute('aria-current', 'page');
     });
+    function markHomeSection() {
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            el.classList.remove('is-current');
+            if (el.getAttribute('aria-current') === 'location') el.removeAttribute('aria-current');
+        });
+        var onHome = path === '' || path === '/';
+        if (!onHome || !location.hash) return;
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            var href = el.getAttribute('href') || '';
+            var hashIndex = href.indexOf('#');
+            if (hashIndex < 0 || href.slice(hashIndex) !== location.hash) return;
+            el.classList.add('is-current');
+            el.setAttribute('aria-current', 'location');
+        });
+    }
+    markHomeSection();
+    window.addEventListener('hashchange', markHomeSection);
 
     function setMenu(open) {
         header.classList.toggle('is-open', open);
@@ -405,8 +459,7 @@
 
     <header class="bg-[#0055AA] py-12 sm:py-16 text-white">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <span class="text-[#FFD700] font-black text-xs sm:text-sm uppercase tracking-widest">Learn</span>
-            <h1 class="text-3xl sm:text-5xl font-black mt-2 break-keep">색각이상 바로 알기</h1>
+            <h1 class="text-3xl sm:text-5xl font-black break-keep">색각이상 바로 알기</h1>
             <p class="text-base sm:text-lg text-blue-100 mt-4 leading-relaxed break-keep">
                 색각이상은 색을 틀린 방식으로 보는 것이 아니라, 일부 색을 다르게 구분하는 감각입니다. 질병관리청과 미국 국립안연구소의 자료를 바탕으로, 자주 헷갈리는 점만 골라 정리했습니다.
             </p>
@@ -415,6 +468,19 @@
 
     <main class="bg-gray-50 py-10 sm:py-14">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-5">
+
+            <nav class="learn-toc" aria-label="이 페이지의 차례">
+                <h2>차례</h2>
+                <ol>
+                    <li><a href="#learn-what">색각이상이란?</a></li>
+                    <li><a href="#learn-types">유형</a></li>
+                    <li><a href="#learn-acquired">선천·후천 차이</a></li>
+                    <li><a href="#learn-how-common">얼마나 흔한가요?</a></li>
+                    <li><a href="#learn-genetics">왜 남성에게 더 많을까요?</a></li>
+                    <li><a href="#learn-word">색맹 대신 어떤 말?</a></li>
+                    <li><a href="#learn-care">치료법은 있나요?</a></li>
+                </ol>
+            </nav>
 
             <section class="learn-section" aria-labelledby="learn-what">
                 <h2 id="learn-what">색각이상, 정확히 무엇일까요?</h2>
@@ -473,10 +539,10 @@
             <section class="learn-section" aria-labelledby="learn-genetics">
                 <h2 id="learn-genetics">왜 남성에게 더 많을까요?</h2>
                 <p>
-                    적록 계열 색각이상 유전자는 X염색체에 있습니다. 남성은 X염색체가 하나라 유전자의 영향을 그대로 받습니다. 여성은 X염색체가 두 개라, 하나가 달라도 다른 쪽이 보완하는 경우가 많아 대개 보인자가 됩니다.
+                    적록 계열 색각이상과 관련된 유전자는 X염색체에 있습니다. 남성은 X염색체가 하나라, 그 유전자의 영향을 그대로 받는 경우가 많습니다. 여성은 X염색체가 두 개입니다. 한쪽 X염색체에 변이가 있어도 다른 쪽 X염색체가 그 기능을 보완하는 경우가 많아, 대개 색각이상을 나타내지 않는 보인자가 됩니다.
                 </p>
                 <p>
-                    아버지가 색각이상이어도 아들은 모두 정상이고, 딸은 모두 보인자가 됩니다. 아들의 적록 색각이상은 어머니 쪽의 영향을 받습니다.
+                    아들은 어머니의 X염색체 하나를 받습니다. 그래서 아버지의 적록 색각이상이 아들에게 그대로 이어지지는 않습니다. 아버지는 자신의 X염색체를 딸에게 넘기므로, 어머니가 같은 계열의 변이를 물려주지 않는 한 딸은 대개 보인자가 됩니다. 이 설명은 적록 계열의 X염색체 유전에 대한 일반적인 정리이며, 사람마다 다를 수 있습니다.
                 </p>
                 <p class="learn-sources">
                     <span class="learn-sources-label">출처</span>
