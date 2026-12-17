@@ -58,14 +58,19 @@ function faqSourcesHtml(sources) {
   return `\n                        <p class="faq-sources"><span class="faq-sources-label">출처</span> ${links}</p>`;
 }
 
+function faqChevronHtml() {
+  return '<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>';
+}
+
 function faqListHtml(items) {
   if (!items.length) {
-    return '                <p class="text-center text-gray-500 py-8 text-sm">등록된 질문이 없습니다.</p>';
+    return '                <p class="faq-empty col-span-full text-center text-gray-500 py-8 text-sm">등록된 질문이 없습니다.</p>';
   }
-  return items.map((item) => `                <details class="faq-item">
-                    <summary>
+  return items.map((item) => `                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">${escapeHtml(item.question)}</span>
+                        ${faqChevronHtml()}
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">${escapeHtml(item.answer)}</p>${faqSourcesHtml(item.sources)}

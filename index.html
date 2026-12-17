@@ -551,8 +551,9 @@
         .faq-cats {
             display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 0.45rem 0.5rem;
-            max-height: calc(2 * 2.15rem + 0.45rem);
+            max-height: calc(2 * 2.75rem + 0.5rem + 4px);
             overflow: hidden;
             margin-bottom: 1.5rem;
         }
@@ -560,14 +561,15 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            height: 2.15rem;
-            padding: 0 0.85rem;
+            min-height: 2.75rem;
+            height: auto;
+            padding: 0.35rem 0.85rem;
             border-radius: 0.55rem;
             background: #F3F4F6;
             color: #4B5563;
             font-size: 0.8125rem;
             font-weight: 700;
-            line-height: 1;
+            line-height: 1.2;
             white-space: nowrap;
             border: none;
             cursor: pointer;
@@ -577,56 +579,97 @@
         .faq-cat.is-active {
             background: var(--primary);
             color: #ffffff;
+            font-weight: 900;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 0.18em;
+        }
+        .faq-cat.is-active:hover {
+            background: #00498F;
+            color: #ffffff;
         }
         .faq-list-title {
             font-size: 1rem;
             font-weight: 800;
             color: #374151;
-            margin-bottom: 0.75rem;
+            margin: 0.25rem 0 1rem;
+            text-align: center;
         }
-        .faq-list { display: flex; flex-direction: column; gap: 0.25rem; }
+        .faq-list {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1rem;
+            align-items: start;
+        }
+        .faq-list > .faq-empty { grid-column: 1 / -1; }
         .faq-item {
-            border-radius: 0.75rem;
+            min-width: 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
             overflow: hidden;
+        }
+        .faq-item[open] {
+            border-color: #0055AA;
+            box-shadow: 0 8px 22px rgba(0, 85, 170, 0.12);
         }
         .faq-item summary {
             display: flex;
             align-items: flex-start;
-            gap: 0.7rem;
-            padding: 0.85rem 0.9rem;
+            gap: 0.75rem;
+            min-height: 2.75rem;
+            padding: 0.95rem 1rem;
             cursor: pointer;
             list-style: none;
-            border-radius: 0.75rem;
+            background: transparent;
             transition: background 0.15s ease;
         }
         .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::marker { content: ""; }
         .faq-item summary:hover,
-        .faq-item[open] summary { background: #F3F4F6; }
+        .faq-item[open] summary { background: #F4F8FC; }
+        .faq-item summary:focus-visible {
+            outline: 3px solid var(--secondary);
+            outline-offset: -3px;
+        }
         .faq-q {
             flex-shrink: 0;
-            width: 1.35rem;
-            height: 1.35rem;
-            margin-top: 0.1rem;
-            border-radius: 0.35rem;
-            background: #E5E7EB;
-            color: #6B7280;
-            font-size: 0.7rem;
-            font-weight: 800;
+            width: 1.75rem;
+            height: 1.75rem;
+            margin-top: 0.05rem;
+            border-radius: 0.5rem;
+            background: #E7F1FB;
+            color: #0055AA;
+            font-size: 0.8rem;
+            font-weight: 900;
             display: inline-flex;
             align-items: center;
             justify-content: center;
         }
+        .faq-chevron {
+            flex-shrink: 0;
+            width: 1.25rem;
+            height: 1.25rem;
+            margin-top: 0.22rem;
+            color: #0055AA;
+            display: inline-flex;
+            transition: transform 0.15s ease;
+        }
+        .faq-chevron svg { width: 1.25rem; height: 1.25rem; display: block; }
+        .faq-item[open] .faq-chevron { transform: rotate(180deg); }
         .faq-question {
             flex: 1;
             min-width: 0;
             font-size: 0.9375rem;
-            font-weight: 600;
+            font-weight: 700;
             color: #1F2937;
             line-height: 1.45;
             word-break: keep-all;
+            overflow-wrap: anywhere;
         }
         .faq-answer-wrap {
-            padding: 0 0.9rem 0.95rem 3rem;
+            padding: 0 2.55rem 1rem 3.5rem;
         }
         .faq-answer {
             font-size: 0.875rem;
@@ -650,27 +693,33 @@
             color: var(--primary);
             text-decoration: underline;
             text-underline-offset: 2px;
-            word-break: break-all;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
         }
         @media (min-width: 640px) {
             .faq-cats {
                 gap: 0.5rem 0.6rem;
-                max-height: calc(2 * 2.35rem + 0.5rem);
+                max-height: calc(2 * 2.75rem + 0.6rem + 4px);
                 margin-bottom: 1.75rem;
             }
             .faq-cat {
-                height: 2.35rem;
-                padding: 0 1rem;
+                padding: 0.4rem 1rem;
                 font-size: 0.875rem;
                 border-radius: 0.65rem;
             }
-            .faq-list-title { font-size: 1.125rem; margin-bottom: 1rem; }
-            .faq-item summary { padding: 1rem 1.1rem; gap: 0.85rem; }
-            .faq-q { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+            .faq-list-title { font-size: 1.125rem; margin-bottom: 1.15rem; }
+            .faq-item summary { padding: 1.05rem 1.1rem; gap: 0.85rem; }
+            .faq-q { width: 1.85rem; height: 1.85rem; font-size: 0.85rem; }
             .faq-question { font-size: 1rem; }
-            .faq-answer-wrap { padding: 0 1.1rem 1.1rem 3.45rem; }
+            .faq-answer-wrap { padding: 0 2.85rem 1.15rem 3.8rem; }
             .faq-answer { font-size: 0.9375rem; }
             .faq-sources { font-size: 0.8125rem; }
+        }
+        @media (min-width: 768px) {
+            .faq-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .faq-chevron { transition: none; }
         }
         .comment-avatar {
             width: 2rem;
@@ -1733,102 +1782,112 @@
             <!-- seo-faq-cats:end -->
             </div>
             <h3 class="faq-list-title">질문 TOP</h3>
-            <div id="faq-list" class="faq-list">
+            <div id="faq-list" class="faq-list grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             <!-- seo-faq:start -->
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">색각이상(색맹 또는 색약)이란 무엇이며 얼마나 흔한가요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">색각이상이란 망막 내 원뿔세포의 기능 이상으로 색을 정상적으로 구분하지 못하는 감각 상태를 뜻합니다. 전 세계적으로 남성 인구의 약 8%, 여성 인구의 약 0.5%가 다양한 유형의 색각이상을 가지고 있습니다. 국내 인구 중에서도 남성의 5.9%, 여성의 0.4%에 달하는 약 150만 명이 이에 해당합니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">색각이상이 여성보다 남성에게 더 많이 발생하는 이유는 무엇인가요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">가장 흔한 형태의 색각이상 유전자는 성별을 결정하는 X 염색체에 연관되어 유전되기 때문입니다. 여성은 두 개의 X 염색체를 가지고 있어 하나의 염색체에 이상이 있어도 다른 정상 염색체가 이를 보완하므로 주로 보인자가 됩니다. 반면 남성은 단 하나의 X 염색체만 가지고 있어 유전자 이상이 있을 때 색각이상이 그대로 나타나게 됩니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">적록색약은 구체적으로 어떤 유형으로 나뉘며 어떤 특징을 보이나요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">적록색약은 크게 적색약(P형, L원추세포 이상)과 녹색약(D형, M원추세포 이상)으로 나뉩니다. 이들은 정상 시각자와 달리 빨간색과 초록색을 명확히 구분하지 못하며, 특정 빨강과 초록을 서로 혼동하거나 갈색 계열로 인지하기도 합니다. 또한 적색약의 경우 붉은색 계열이 정상 시각보다 더 어둡게 보이는 경향을 나타냅니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a><span aria-hidden="true"> · </span><a href="https://cudo.jp/?page_id=84" target="_blank" rel="noopener noreferrer">일본 컬러유니버설디자인기구(CUDO) 호칭 제안</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">파란색과 노란색을 잘 구분하지 못하는 황청색각이상도 존재하나요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">네. 파란색과 노란색을 구분하기 어려운 제3색각이상(청색약·청색맹, 청황 계열)이 있습니다. 선천성 색각이상은 대부분 적록 계열(제1·제2색각이상)이고, 선천성 제3색각이상은 상염색체 유전으로 전체 인구의 0.005% 이하입니다. 이와 달리 후천성 색각이상은 대부분 청황 계열(제3색각이상)입니다. 청색 계열 색각이상 자체가 대부분 후천성이라는 뜻이 아니라, 후천성 색각이상 가운데 청황 유형이 많다는 뜻입니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">색을 아예 보지 못하고 흑백으로만 세상을 인지하는 경우도 있나요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">네, 색상을 전혀 구별하지 못하고 오직 명암 대비로만 시각 정보를 인식하는 전색맹(Monochromacy 또는 Achromatopsia)이 이에 해당합니다. 전색맹 환자는 원뿔세포가 정상적으로 기능하지 않아 모든 대상을 무채색으로 지각합니다. 이 유형은 전체 인구 중 극소수에게만 나타나는 매우 드문 형태의 색각이상입니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">내가 색각이상인지 진단할 수 있는 검사 방법에는 무엇이 있나요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">가장 널리 알려진 방법으로 숫자가 그려진 가성동색표를 판독하는 이시하라(Ishihara) 검사가 있으며, 100년이 넘는 전통적인 역사를 가집니다. 또한, 다양한 색상 패널들을 유사한 색 순서대로 직접 배열하도록 하여 이상 유형과 심각도를 진단하는 판즈워스-먼셀 100 색조(F-M 100 Hue) 검사도 있습니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://austinpublishinggroup.com/ophthalmology-visual-sciences/fulltext/jovs-v5-id1036.php" target="_blank" rel="noopener noreferrer">색각검사 비교 논문(Austin Journal of Ophthalmology &amp; Visual Sciences)</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">색각이상을 의학적으로 치료하거나 완치할 수 있는 방법이 있나요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">현재로서는 선천성 색각이상을 근본적으로 완치하거나 정상 시각으로 되돌릴 수 있는 의학적 치료법은 존재하지 않습니다. 다만, 색약자들은 색의 올바른 이름을 정확히 식별하지 못할 뿐이며, 대다수의 일상적인 상황은 스스로 충분히 극복하고 원활하게 해결해 낼 수 있습니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a><span aria-hidden="true"> · </span><a href="https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness" target="_blank" rel="noopener noreferrer">미국 국립안연구소(NEI) 색각이상 안내</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">모바일 앱이나 웹사이트를 설계할 때 색각이상자를 배려하려면 어떻게 디자인해야 하나요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">정보를 전달할 때 오직 색상에만 의존하여 구분하는 것을 피하고, 형태, 패턴, 기호, 텍스트 레이블 등의 시각적 단서를 병기해야 합니다. 어두운 초록과 빨강처럼 명도 차이가 나지 않는 유사색조의 사용을 피하고, 2단계 이상의 명확한 명도 대비를 설정해 주어야 합니다. 또한, 콘텐츠 간의 경계를 뚜렷하게 식별할 수 있도록 테두리(외곽선)를 추가하는 배색 방법도 권장됩니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html" target="_blank" rel="noopener noreferrer">W3C WCAG 2.1 성공 기준 1.4.1 색만으로 정보를 전달하지 않기(Use of Color)</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">스마트폰 지도나 내비게이션 앱에서 색각이상자가 느끼는 대표적인 불편함은 무엇인가요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">모바일 지도 인터페이스에서 중요한 경로 정보나 출발 및 도착 아이콘이 주변의 배경 도로, 건물, 녹지 등의 색상과 명도가 비슷하여 구별하기 매우 힘듭니다. 특히, 출발 아이콘의 문자 정보나 도착 안내 표시가 흐릿하게 보이고 명도 차이가 분명치 않아 직관적인 길 찾기에 지장을 겪게 됩니다. 이를 해결하기 위해 파란색과 노란색을 활용해 경로 및 아이콘의 식별성을 높이는 컬러 계획이 필요합니다.</p>
                         <p class="faq-sources"><span class="faq-sources-label">출처</span> <a href="https://www.colourblindawareness.org/colour-blindness/living-with-colour-vision-deficiency/" target="_blank" rel="noopener noreferrer">영국 Colour Blind Awareness 일상 속 색각이상 안내(Living with Colour Vision Deficiency)</a></p>
                     </div>
                 </details>
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">초고령화 사회로 진입함에 따라 고령층을 위한 색채 유니버설 디자인도 필요한가요?</span>
+                        <span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">네, 모든 인간은 나이가 들수록 노화 및 황반변성 등의 질환으로 인해 시력과 색상 인식에 큰 변화를 겪게 됩니다. 특히 고령자들은 파란색과 같은 단파장 대역의 색이나 복합색을 정확히 인지하는 데 어려움을 느끼기 시작합니다. 따라서 고령자의 신체 특성을 고려하여 명도를 높이고 정보의 시인성을 보장하는 컬러 유니버설 가이드라인 적용이 적극적으로 요구됩니다.</p>
@@ -2340,6 +2399,21 @@
             return `<p class="faq-sources"><span class="faq-sources-label">출처</span> ${links}</p>`;
         }
 
+        const faqChevronHtml = '<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7.5 10 12.5 15 7.5"/></svg></span>';
+
+        function bindFaqAccordion(list) {
+            if (!list) return;
+            list.querySelectorAll('details.faq-item').forEach((item) => {
+                if (item.dataset.bound === '1') return;
+                item.dataset.bound = '1';
+                const summary = item.querySelector('summary');
+                if (!summary) return;
+                const sync = () => summary.setAttribute('aria-expanded', item.open ? 'true' : 'false');
+                sync();
+                item.addEventListener('toggle', sync);
+            });
+        }
+
         function renderFaqList(items) {
             const list = document.getElementById('faq-list');
             const filtered = faqCategory === '전체'
@@ -2347,15 +2421,16 @@
                 : items.filter((item) => item.category === faqCategory);
 
             if (!filtered.length) {
-                list.innerHTML = '<p class="text-center text-gray-500 py-8 text-sm">해당 카테고리의 질문이 없습니다.</p>';
+                list.innerHTML = '<p class="faq-empty col-span-full text-center text-gray-500 py-8 text-sm">해당 카테고리의 질문이 없습니다.</p>';
                 return;
             }
 
             list.innerHTML = filtered.map((item) => `
-                <details class="faq-item">
-                    <summary>
+                <details class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <summary aria-expanded="false">
                         <span class="faq-q" aria-hidden="true">Q</span>
                         <span class="faq-question">${escapeHtml(item.question)}</span>
+                        ${faqChevronHtml}
                     </summary>
                     <div class="faq-answer-wrap">
                         <p class="faq-answer whitespace-pre-line">${escapeHtml(item.answer)}</p>
@@ -2363,6 +2438,7 @@
                     </div>
                 </details>
             `).join('');
+            bindFaqAccordion(list);
         }
 
         async function loadStaticFaq() {
@@ -2421,7 +2497,7 @@
                     }
                 }
                 if (!Array.isArray(items) || items.length === 0) {
-                    list.innerHTML = '<p class="text-center text-gray-500 py-8 text-sm">등록된 질문이 없습니다.</p>';
+                    list.innerHTML = '<p class="faq-empty col-span-full text-center text-gray-500 py-8 text-sm">등록된 질문이 없습니다.</p>';
                     return;
                 }
                 faqCache = items;
@@ -2430,7 +2506,7 @@
                 renderFaqList(items);
             } catch (error) {
                 console.error('Failed to load FAQ:', error);
-                list.innerHTML = '<p class="text-center text-red-500 py-8 text-sm">질문을 불러오지 못했습니다.</p>';
+                list.innerHTML = '<p class="faq-empty col-span-full text-center text-red-500 py-8 text-sm">질문을 불러오지 못했습니다.</p>';
             }
         }
 
@@ -2751,6 +2827,7 @@
             setTimeout(updateProgress, 500); // Animation delay
             isApiAvailable(); // 무료 호스팅 서버를 미리 깨워 둡니다.
             fetchSignatureCount().then(() => updateProgress());
+            bindFaqAccordion(document.getElementById('faq-list'));
             loadFaq();
             loadComments();
             updateCommentCount();
