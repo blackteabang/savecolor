@@ -89,7 +89,27 @@
         white-space: nowrap;
     }
     .site-link.is-current,
-    .site-drop-row > a.is-current { color: #0055AA; }
+    .site-drop-row > a.is-current,
+    .site-sub a.is-current {
+        color: #003E82;
+        font-weight: 900;
+        text-decoration: underline;
+        text-underline-offset: 0.28em;
+        text-decoration-thickness: 2px;
+    }
+    .nav-kind {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 0.4rem;
+        padding: 0.05rem 0.4rem;
+        border: 1.5px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
     .site-drop { position: relative; }
     .site-drop-row { display: flex; align-items: center; }
     .site-sub a {
@@ -106,7 +126,10 @@
     }
     .site-sub a:hover,
     .site-sub a:focus-visible { background: #eef5fc; color: #0055AA; }
-    .site-sub a.is-current { color: #0055AA; }
+    .site-sub a.is-current {
+        background: #eef5fc;
+        box-shadow: inset 4px 0 0 #0055AA;
+    }
     .site-header a:focus-visible,
     .site-header button:focus-visible {
         outline: 3px solid #FFD700;
@@ -211,19 +234,17 @@
                     <a href="/learn" data-nav="learn">바로 알기</a>
                 </div>
                 <div id="site-menu-learn" class="site-sub">
-                    <a href="/learn" data-nav="learn">색각이상 바로 알기</a>
-                    <a href="/#mission">우리의 미션</a>
-                    <a href="/#insight">데이터 통계</a>
-                    <a href="/#faq">오해와 진실</a>
+                    <a href="/#mission" data-nav-kind="home">우리의 미션<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#insight" data-nav-kind="home">데이터 통계<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#faq" data-nav-kind="home">오해와 진실<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <div class="site-drop">
                 <div class="site-drop-row">
-                    <a href="/#guide">함께하기</a>
+                    <a href="/#guide" data-nav-kind="home">함께하기<span class="nav-kind">홈</span></a>
                 </div>
                 <div id="site-menu-join" class="site-sub">
-                    <a href="/#guide">행동 지침</a>
-                    <a href="/#voices">지지 한마디</a>
+                    <a href="/#voices" data-nav-kind="home">지지 한마디<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
@@ -250,9 +271,25 @@
     header.querySelectorAll('[data-nav]').forEach(function (el) {
         if (el.getAttribute('data-nav') !== current) return;
         el.classList.add('is-current');
-        var inTopRow = el.classList.contains('site-link') || (el.parentElement && el.parentElement.classList.contains('site-drop-row'));
-        if (inTopRow) el.setAttribute('aria-current', 'page');
+        el.setAttribute('aria-current', 'page');
     });
+    function markHomeSection() {
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            el.classList.remove('is-current');
+            if (el.getAttribute('aria-current') === 'location') el.removeAttribute('aria-current');
+        });
+        var onHome = path === '' || path === '/';
+        if (!onHome || !location.hash) return;
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            var href = el.getAttribute('href') || '';
+            var hashIndex = href.indexOf('#');
+            if (hashIndex < 0 || href.slice(hashIndex) !== location.hash) return;
+            el.classList.add('is-current');
+            el.setAttribute('aria-current', 'location');
+        });
+    }
+    markHomeSection();
+    window.addEventListener('hashchange', markHomeSection);
 
     function setMenu(open) {
         header.classList.toggle('is-open', open);

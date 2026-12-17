@@ -42,8 +42,7 @@
       "@id": "https://savecolor.org/#organization",
       "name": "다름색",
       "alternateName": [
-        "다름색 설립 준비위원회",
-        "Dareum-saek"
+        "다름색 비영리기관 설립 준비위원회"
       ],
       "url": "https://savecolor.org/",
       "logo": {
@@ -228,12 +227,12 @@
         }
         .guide-tab {
             padding: 0.6rem 1.05rem;
-            border: 1.5px solid #E5E7EB;
+            border: 1.5px solid #374151;
             border-radius: 999px;
             background: #ffffff;
             font-size: 0.875rem;
             font-weight: 700;
-            color: #6B7280;
+            color: #1F2937;
             line-height: 1.2;
             white-space: nowrap;
             cursor: pointer;
@@ -247,7 +246,102 @@
             background: var(--primary);
             border-color: var(--primary);
             color: #ffffff;
+            font-weight: 900;
+            text-decoration: underline;
+            text-underline-offset: 0.2em;
         }
+        input::placeholder,
+        textarea::placeholder {
+            color: #374151;
+            opacity: 1;
+        }
+        .sign-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            border: 2px solid #374151;
+            background: #fff;
+            color: #111827;
+            font-size: 1rem;
+        }
+        .sign-input:focus { border-color: #0055AA; outline: 3px solid #FFD700; outline-offset: 2px; }
+        .field-label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 800;
+            color: #111827;
+        }
+        .field-tag {
+            display: inline-flex;
+            align-items: center;
+            min-height: 1.35rem;
+            padding: 0 0.4rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .field-tag-req { background: #0055AA; color: #fff; }
+        .field-tag-opt { background: #fff; color: #1F2937; border: 1.5px solid #374151; }
+        .consent-row { display: flex; align-items: flex-start; gap: 0.75rem; }
+        .consent-row input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; accent-color: #0055AA; flex-shrink: 0; }
+        .consent-row label { font-size: 0.9375rem; line-height: 1.55; color: #1F2937; font-weight: 600; }
+        .sign-brief {
+            margin-top: 1rem;
+            padding: 0.9rem 1rem;
+            border-radius: 0.9rem;
+            background: #F8FAFC;
+            border: 1.5px solid #374151;
+            color: #1F2937;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+        .sign-brief h3 { font-size: 0.95rem; font-weight: 900; color: #0055AA; margin-bottom: 0.35rem; }
+        .sign-brief dt { font-weight: 900; }
+        .sign-brief dd { margin: 0 0 0.45rem; }
+        .sign-brief a { color: #0055AA; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+        .hero-secondary {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-top: 1.25rem;
+        }
+        .hero-secondary a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.75rem;
+            padding: 0.65rem 1.1rem;
+            border-radius: 999px;
+            border: 2px solid #fff;
+            color: #fff;
+            font-weight: 800;
+            text-decoration: none;
+            background: transparent;
+        }
+        .hero-secondary a:hover { background: rgba(255, 255, 255, 0.12); }
+        @media (min-width: 768px) {
+            .hero-secondary { flex-direction: row; }
+        }
+        .count-loading { color: #fff; font-weight: 800; font-size: 1rem; }
+        .guide-item { display: flex; align-items: flex-start; gap: 0.7rem; }
+        .guide-status {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            min-height: 1.5rem;
+            padding: 0 0.45rem;
+            border-radius: 999px;
+            border: 1.5px solid #374151;
+            background: #fff;
+            color: #111827;
+            font-size: 0.75rem;
+            font-weight: 900;
+        }
+        .guide-link { color: #0055AA; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
         @media (min-width: 640px) {
             .guide-tabs { gap: 0.75rem; }
             .guide-tab { padding: 0.7rem 1.5rem; font-size: 1rem; }
@@ -349,15 +443,15 @@
         }
         .faq-sources {
             margin-top: 0.75rem;
-            font-size: 0.75rem;
+            font-size: 0.8125rem;
             line-height: 1.55;
-            color: #6B7280;
+            color: #1F2937;
             word-break: keep-all;
         }
         .faq-sources-label {
             font-weight: 800;
             margin-right: 0.35rem;
-            color: #4B5563;
+            color: #111827;
         }
         .faq-sources a {
             color: var(--primary);
@@ -484,10 +578,19 @@
             min-width: min(17rem, calc(100vw - 2rem));
             z-index: 20;
         }
-        .sort-option { display: block; width: 100%; text-align: left; padding: 0.6rem 1.25rem; }
-        .sort-option:hover, .sort-option.is-active { background: #f2f2f2; }
+        .sort-option { display: block; width: 100%; text-align: left; padding: 0.6rem 1.25rem; border-left: 4px solid transparent; }
+        .sort-option:hover { background: #f2f2f2; }
+        .sort-option.is-active {
+            background: #f2f2f2;
+            border-left-color: #0055AA;
+            text-decoration: underline;
+            text-underline-offset: 0.15em;
+        }
         .sort-option .sort-title { font-size: 0.875rem; font-weight: 700; color: #0f0f0f; }
-        .sort-option .sort-desc { font-size: 0.75rem; color: #606060; line-height: 1.35; }
+        .sort-option.is-active .sort-title { font-weight: 900; }
+        .sort-option .sort-state { display: none; font-size: 0.75rem; font-weight: 900; color: #111827; }
+        .sort-option.is-active .sort-state { display: inline; }
+        .sort-option .sort-desc { font-size: 0.8125rem; color: #374151; line-height: 1.35; }
         @media (min-width: 640px) {
             .comment-avatar { width: 2.25rem; height: 2.25rem; font-size: 0.9rem; }
             .comment-item { gap: 0.75rem; padding: 0.55rem 0; }
@@ -618,13 +721,31 @@
             display: block;
             pointer-events: none;
         }
-        .home-scene span {
-            display: flex;
-            align-items: center;
-            min-height: 2.75rem;
-            padding: 0.35rem 0.3rem 0.15rem;
-            font-weight: 800;
+        .home-scene-name {
+            display: block;
+            padding: 0.45rem 0.3rem 0;
+            font-weight: 900;
             font-size: 0.9375rem;
+            color: #111827;
+        }
+        .home-scene-note {
+            display: block;
+            padding: 0.15rem 0.3rem 0;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            line-height: 1.45;
+            color: #1F2937;
+        }
+        .home-scene-cta {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.25rem;
+            margin: 0.2rem 0.3rem 0.25rem;
+            font-weight: 900;
+            font-size: 0.875rem;
+            color: #0055AA;
+            text-decoration: underline;
+            text-underline-offset: 0.18em;
         }
         @media (min-width: 768px) {
             .home-scenes { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -698,15 +819,16 @@
             #comment-form .comment-submit-btn {
                 padding: 0 0.9rem;
             }
-            #agree {
-                width: 2.75rem;
-                height: 2.75rem;
+            .consent-row input {
+                width: 1.35rem;
+                height: 1.35rem;
             }
-            label[for="agree"] {
+            .consent-row label {
                 min-height: 2.75rem;
                 display: flex;
                 align-items: center;
-                font-size: 0.9375rem;
+                flex-wrap: wrap;
+                gap: 0.35rem;
             }
         }
     </style>
@@ -805,7 +927,27 @@
         white-space: nowrap;
     }
     .site-link.is-current,
-    .site-drop-row > a.is-current { color: #0055AA; }
+    .site-drop-row > a.is-current,
+    .site-sub a.is-current {
+        color: #003E82;
+        font-weight: 900;
+        text-decoration: underline;
+        text-underline-offset: 0.28em;
+        text-decoration-thickness: 2px;
+    }
+    .nav-kind {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 0.4rem;
+        padding: 0.05rem 0.4rem;
+        border: 1.5px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
     .site-drop { position: relative; }
     .site-drop-row { display: flex; align-items: center; }
     .site-sub a {
@@ -822,7 +964,10 @@
     }
     .site-sub a:hover,
     .site-sub a:focus-visible { background: #eef5fc; color: #0055AA; }
-    .site-sub a.is-current { color: #0055AA; }
+    .site-sub a.is-current {
+        background: #eef5fc;
+        box-shadow: inset 4px 0 0 #0055AA;
+    }
     .site-header a:focus-visible,
     .site-header button:focus-visible {
         outline: 3px solid #FFD700;
@@ -927,19 +1072,17 @@
                     <a href="/learn" data-nav="learn">바로 알기</a>
                 </div>
                 <div id="site-menu-learn" class="site-sub">
-                    <a href="/learn" data-nav="learn">색각이상 바로 알기</a>
-                    <a href="/#mission">우리의 미션</a>
-                    <a href="/#insight">데이터 통계</a>
-                    <a href="/#faq">오해와 진실</a>
+                    <a href="/#mission" data-nav-kind="home">우리의 미션<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#insight" data-nav-kind="home">데이터 통계<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#faq" data-nav-kind="home">오해와 진실<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <div class="site-drop">
                 <div class="site-drop-row">
-                    <a href="/#guide">함께하기</a>
+                    <a href="/#guide" data-nav-kind="home">함께하기<span class="nav-kind">홈</span></a>
                 </div>
                 <div id="site-menu-join" class="site-sub">
-                    <a href="/#guide">행동 지침</a>
-                    <a href="/#voices">지지 한마디</a>
+                    <a href="/#voices" data-nav-kind="home">지지 한마디<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
@@ -966,9 +1109,25 @@
     header.querySelectorAll('[data-nav]').forEach(function (el) {
         if (el.getAttribute('data-nav') !== current) return;
         el.classList.add('is-current');
-        var inTopRow = el.classList.contains('site-link') || (el.parentElement && el.parentElement.classList.contains('site-drop-row'));
-        if (inTopRow) el.setAttribute('aria-current', 'page');
+        el.setAttribute('aria-current', 'page');
     });
+    function markHomeSection() {
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            el.classList.remove('is-current');
+            if (el.getAttribute('aria-current') === 'location') el.removeAttribute('aria-current');
+        });
+        var onHome = path === '' || path === '/';
+        if (!onHome || !location.hash) return;
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            var href = el.getAttribute('href') || '';
+            var hashIndex = href.indexOf('#');
+            if (hashIndex < 0 || href.slice(hashIndex) !== location.hash) return;
+            el.classList.add('is-current');
+            el.setAttribute('aria-current', 'location');
+        });
+    }
+    markHomeSection();
+    window.addEventListener('hashchange', markHomeSection);
 
     function setMenu(open) {
         header.classList.toggle('is-open', open);
@@ -1016,43 +1175,81 @@
                     모두가 <span class="text-[#FFD700]">같은 색</span>을 보지는 않지만,<br>
                     <span class="underline decoration-[#FFD700] decoration-2 sm:decoration-4 underline-offset-4 sm:underline-offset-8">같은 기회</span>를 누리는 세상
                 </h1>
-                <p class="text-base sm:text-lg md:text-xl text-blue-100 font-medium mb-6 sm:mb-8 leading-relaxed break-keep">
+                <p class="text-base sm:text-lg md:text-xl text-white font-medium mb-6 sm:mb-8 leading-relaxed break-keep">
                     한국에만 약 150만 명의 색각이상자가 있습니다. 색맹·색약, 특히 적록색약과 적록색맹을 가진 사람들은 여전히 지도 보기, 주식시세창 보기, 직업 선택, 일상의 정보에서 보이지 않는 장벽에 부딪힙니다. 다름색과 함께 그 장벽을 허물어 주세요.
                 </p>
-                <div class="bg-blue-900/40 p-4 sm:p-6 rounded-2xl border border-blue-400/30">
+                <div class="bg-blue-900/40 p-4 sm:p-6 rounded-2xl border border-white/40">
                     <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-1 sm:gap-0 mb-3">
-                        <span class="text-xs sm:text-sm font-bold uppercase tracking-widest text-blue-200">설립 지지 서명 현황</span>
-                        <span id="signature-count-display" class="text-xl sm:text-2xl font-black text-[#FFD700]">집계 중</span>
+                        <span class="text-xs sm:text-sm font-bold text-white">설립 지지 서명 현황</span>
+                        <span id="signature-count-display" class="count-loading" aria-live="polite" aria-busy="true">불러오는 중</span>
                     </div>
-                    <div class="w-full bg-blue-800 rounded-full h-3 sm:h-4 overflow-hidden">
+                    <div class="w-full bg-blue-800 rounded-full h-3 sm:h-4 overflow-hidden" aria-hidden="true">
                         <div id="progress-bar" class="progress-bar-fill h-full w-[0%]"></div>
                     </div>
-                    <p id="signature-progress-msg" class="text-xs text-blue-200 mt-3 font-medium leading-relaxed break-keep">서명 현황을 확인하고 있습니다.</p>
+                    <p id="signature-progress-msg" class="text-sm text-white mt-3 font-medium leading-relaxed break-keep">서명 현황을 확인하고 있습니다.</p>
                 </div>
             </div>
 
-            <!-- 서명 폼 -->
+            <!-- 서명 폼. 섹션 순서를 유지하고, 이 폼을 첫 행동으로 둡니다. -->
             <div class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-2xl z-10">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#0055AA] mb-4 sm:mb-6 text-center">지금 지지에 동참하세요</h2>
                 <div class="space-y-3 sm:space-y-4">
                     <div>
-                        <label for="signer-name" class="block text-sm font-bold text-gray-700 mb-1">성함 / 닉네임</label>
-                        <input type="text" id="signer-name" placeholder="홍길동" class="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#0055AA] transition-all text-base">
+                        <label for="signer-name" class="field-label">성함 / 닉네임 <span class="field-tag field-tag-req">필수</span></label>
+                        <input type="text" id="signer-name" name="name" required aria-required="true" autocomplete="name" placeholder="홍길동" class="sign-input">
                     </div>
                     <div>
-                        <label for="signer-email" class="block text-sm font-bold text-gray-700 mb-1">이메일 주소</label>
-                        <input type="email" id="signer-email" placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#0055AA] transition-all text-base">
+                        <label for="signer-email" class="field-label">이메일 주소 <span class="field-tag field-tag-opt">선택</span></label>
+                        <input type="email" id="signer-email" name="email" aria-required="false" autocomplete="email" placeholder="example@email.com" class="sign-input">
                     </div>
-                    <div class="flex items-start gap-3 py-2">
-                        <input type="checkbox" id="agree" class="mt-1 w-5 h-5 accent-[#0055AA] shrink-0">
-                        <label for="agree" class="text-xs text-gray-500 leading-relaxed break-keep">
-                            개인정보 수집 및 이용에 동의하며, 다름색 비영리기관 설립 준비위원회의 소식을 받아보는 것에 동의합니다.
+                    <div class="consent-row">
+                        <input type="checkbox" id="agree-privacy" name="agree-privacy" required aria-required="true">
+                        <label for="agree-privacy">
+                            <span class="field-tag field-tag-req">필수</span>
+                            개인정보 수집·이용에 동의합니다. 성함은 필수이고 이메일은 선택입니다.
+                            <a href="/privacy" class="text-[#0055AA] font-black underline underline-offset-2">개인정보 처리방침</a>
                         </label>
                     </div>
-                    <button onclick="handleSignature()" class="w-full bg-[#FFD700] text-[#0055AA] font-black text-base sm:text-lg py-3.5 sm:py-4 rounded-xl shadow-lg hover:bg-yellow-400 transition-all transform active:scale-95">
+                    <div class="consent-row">
+                        <input type="checkbox" id="agree-news" name="agree-news" aria-required="false">
+                        <label for="agree-news">
+                            <span class="field-tag field-tag-opt">선택</span>
+                            다름색 비영리기관 설립 준비위원회의 소식을 받겠습니다. 동의하지 않아도 서명할 수 있습니다.
+                        </label>
+                    </div>
+                    <button type="button" onclick="handleSignature()" class="w-full bg-[#FFD700] text-[#0055AA] font-black text-base sm:text-lg py-3.5 sm:py-4 rounded-xl shadow-lg hover:bg-yellow-400 transition-all transform active:scale-95">
                         지지 서명하기
                     </button>
                 </div>
+                <aside class="sign-brief" aria-label="서명 안내">
+                    <h3>서명 안내</h3>
+                    <dl>
+                        <div>
+                            <dt>왜 첫 150명인가요</dt>
+                            <dd>약 150만 명의 색약인(색각이상자)을 상징하는 시작의 숫자, 첫 150명입니다.</dd>
+                        </div>
+                        <div>
+                            <dt>언제까지 모으나</dt>
+                            <dd>마감일은 따로 없습니다. 첫 150명이 모일 때까지 서명을 받습니다.</dd>
+                        </div>
+                        <div>
+                            <dt>첫 150명이 모이면</dt>
+                            <dd>비영리단체를 설립하고, 색약인의 권리 옹호 활동을 본격적으로 시작할 계획입니다.</dd>
+                        </div>
+                        <div>
+                            <dt>서명 정보는</dt>
+                            <dd>개인정보 처리방침에 적힌 범위만 씁니다. 설립 취지에 대한 지지 확인과 집계에 쓰고, 소식은 수신에 동의한 경우에만 안내합니다. <a href="/privacy">개인정보 처리방침</a></dd>
+                        </div>
+                        <div>
+                            <dt>운영</dt>
+                            <dd>다름색 비영리기관 설립 준비위원회</dd>
+                        </div>
+                    </dl>
+                </aside>
+            </div>
+            <div class="hero-secondary md:col-span-2 relative z-10">
+                <a href="/simulator">시각 체험하기</a>
+                <a href="/learn">먼저 알아보기</a>
             </div>
         </div>
         <!-- Decorative Canvas Pattern -->
@@ -1063,8 +1260,7 @@
     <section id="voices" class="py-12 sm:py-16 md:py-24 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-8 sm:mb-12">
-                <span class="text-[#0055AA] font-black text-xs sm:text-sm uppercase tracking-widest">Support Voices</span>
-                <h2 class="text-2xl sm:text-4xl font-black mt-2">지지 한마디</h2>
+                <h2 class="text-2xl sm:text-4xl font-black">지지 한마디</h2>
                 <div class="w-16 sm:w-20 h-1.5 sm:h-2 bg-[#FFD700] mx-auto mt-4 sm:mt-6"></div>
                 <p class="text-sm sm:text-base text-gray-600 mt-4 sm:mt-6 max-w-2xl mx-auto leading-relaxed break-keep">
                     다름색을 응원하는 한 줄을 남겨 주세요. 짧지만 큰 힘이 됩니다.
@@ -1072,19 +1268,22 @@
             </div>
 
             <div class="flex items-center gap-4 sm:gap-6 mb-4 sm:mb-6">
-                <p id="comment-total" class="text-lg sm:text-xl font-black">댓글 0개</p>
+                <p id="comment-total" class="text-lg sm:text-xl font-black" aria-live="polite" aria-busy="true">불러오는 중</p>
                 <div class="relative">
-                    <button type="button" id="sort-toggle" onclick="toggleSortMenu()"
-                        class="flex items-center gap-2 text-sm font-bold text-gray-800 hover:text-black">
-                        <span aria-hidden="true">☰</span> 정렬 기준
+                    <button type="button" id="sort-toggle" onclick="toggleSortMenu()" aria-haspopup="menu" aria-expanded="false"
+                        class="flex items-center gap-2 text-sm font-black text-gray-900 hover:text-black">
+                        <span aria-hidden="true">☰</span>
+                        정렬: <span id="sort-current">인기순</span>
                     </button>
-                    <div id="sort-menu" class="sort-menu hidden">
-                        <button type="button" class="sort-option is-active" data-sort="popular" onclick="setCommentSort('popular')">
-                            <span class="sort-title block">인기순</span>
+                    <div id="sort-menu" class="sort-menu hidden" role="menu" aria-label="댓글 정렬">
+                        <button type="button" class="sort-option is-active" role="menuitemradio" aria-checked="true" data-sort="popular" onclick="setCommentSort('popular')">
+                            <span class="sort-title">인기순</span>
+                            <span class="sort-state">선택됨</span>
                             <span class="sort-desc block">공감이 많은 한마디 먼저 표시</span>
                         </button>
-                        <button type="button" class="sort-option" data-sort="recent" onclick="setCommentSort('recent')">
-                            <span class="sort-title block">최신순</span>
+                        <button type="button" class="sort-option" role="menuitemradio" aria-checked="false" data-sort="recent" onclick="setCommentSort('recent')">
+                            <span class="sort-title">최신순</span>
+                            <span class="sort-state">선택됨</span>
                             <span class="sort-desc block">가장 최근에 남긴 한마디 먼저 표시</span>
                         </button>
                     </div>
@@ -1101,7 +1300,7 @@
                 </button>
             </form>
 
-            <div id="comment-empty" class="py-6 text-center text-gray-400 text-sm hidden">아직 지지 한마디가 없습니다. 첫 응원을 남겨 주세요.</div>
+            <div id="comment-empty" class="py-6 text-center text-[#374151] text-sm hidden">아직 지지 한마디가 없습니다. 첫 응원을 남겨 주세요.</div>
             <div id="popular-comment" class="hidden"></div>
             <div id="comment-scroll" class="comment-scroll hidden"></div>
         </div>
@@ -1111,8 +1310,7 @@
     <section id="press" class="hidden py-12 sm:py-16 md:py-20 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-8 sm:mb-12">
-                <span class="text-[#0055AA] font-black text-xs sm:text-sm uppercase tracking-widest">In the News</span>
-                <h2 class="text-2xl sm:text-4xl font-black mt-2 break-keep">언론이 주목한 색각이상</h2>
+                <h2 class="text-2xl sm:text-4xl font-black break-keep">언론이 주목한 색각이상</h2>
                 <div class="w-16 sm:w-20 h-1.5 sm:h-2 bg-[#FFD700] mx-auto mt-4 sm:mt-6"></div>
             </div>
             <div id="press-list" class="grid md:grid-cols-2 gap-5 sm:gap-8"></div>
@@ -1128,8 +1326,7 @@
     <section id="mission" class="py-12 sm:py-16 md:py-24 bg-gray-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-10 sm:mb-16">
-                <span class="text-[#0055AA] font-black tracking-widest uppercase text-xs sm:text-sm">Our Mission</span>
-                <h2 class="text-2xl sm:text-4xl font-black mt-3 sm:mt-4 break-keep">다름색의 3대 핵심 목표</h2>
+                <h2 class="text-2xl sm:text-4xl font-black break-keep">다름색의 3대 핵심 목표</h2>
                 <div class="w-16 sm:w-20 h-1.5 sm:h-2 bg-[#FFD700] mx-auto mt-4 sm:mt-6"></div>
             </div>
             
@@ -1173,13 +1370,13 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
                 <div class="md:w-1/2 w-full">
-                    <span class="text-[#0055AA] font-black tracking-widest uppercase text-xs sm:text-sm">Data Insights</span>
+                    <p class="text-[#0055AA] font-black text-sm">숫자로 보는 색각이상</p>
                     <h2 class="text-2xl sm:text-4xl font-black mt-3 sm:mt-4 mb-5 sm:mb-8 leading-snug break-keep">침묵 속에 가려진<br>대한민국의 시선들</h2>
                     <p class="text-gray-700 text-base sm:text-lg mb-5 sm:mb-6 leading-relaxed break-keep">
                         한국 남성의 <strong>약 5.9%</strong>, 여성의 약 0.4%가 색각이상(색맹·색약)을 가지고 있습니다. 대부분은 적록색약·적록색맹입니다. 이는 결코 적은 숫자가 아닙니다. 우리 곁의 많은 사람들이 매일 신호등을 의심하고, 지하철 노선도 앞에서 망설입니다.
                     </p>
                     <div class="bg-gray-100 p-4 sm:p-6 rounded-2xl">
-                        <p class="text-xs sm:text-sm text-gray-500 leading-relaxed break-keep">
+                        <p class="text-sm text-[#1F2937] leading-relaxed break-keep">
                             * 남성 5.9%, 여성 0.4%는 <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=1469" class="text-[#0055AA] underline underline-offset-2" target="_blank" rel="noopener noreferrer">질병관리청 국가건강정보포털 ‘색각이상(색맹)’</a>의 자료입니다. 국내 색각이상자는 약 150만 명으로 보고 있습니다.
                             <a href="/learn" class="text-[#0055AA] font-bold underline underline-offset-2">색각이상 바로 알기</a>
                         </p>
@@ -1189,7 +1386,7 @@
                     <div class="chart-container">
                         <canvas id="prevalenceChart" role="img" aria-label="한국 인구 1,000명당 색각이상 추정 인원. 남성 전체 59명(5.9%), 남성 적록 54명(5.4%), 여성 전체 4명(0.4%), 여성 적록 3.5명(0.35%)."></canvas>
                     </div>
-                    <p class="text-center text-xs sm:text-sm font-bold text-gray-400 mt-3 sm:mt-4 break-keep">한국 내 인구 1,000명당 색각이상자 비율 (추정)</p>
+                    <p class="text-center text-sm font-bold text-[#1F2937] mt-3 sm:mt-4 break-keep">한국 내 인구 1,000명당 색각이상자 비율 (추정)</p>
                 </div>
             </div>
         </div>
@@ -1199,8 +1396,7 @@
     <section id="learn-preview" class="py-12 sm:py-16 md:py-24 bg-gray-50" aria-labelledby="learn-preview-title">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-8 sm:mb-12">
-                <span class="text-[#0055AA] font-black tracking-widest uppercase text-xs sm:text-sm">Learn</span>
-                <h2 id="learn-preview-title" class="text-2xl sm:text-4xl font-black mt-3 sm:mt-4 break-keep">색각이상 바로 알기</h2>
+                <h2 id="learn-preview-title" class="text-2xl sm:text-4xl font-black break-keep">색각이상 바로 알기</h2>
                 <div class="w-16 sm:w-20 h-1.5 sm:h-2 bg-[#FFD700] mx-auto mt-4 sm:mt-6"></div>
                 <p class="text-sm sm:text-base text-gray-600 mt-4 sm:mt-6 max-w-2xl mx-auto leading-relaxed break-keep">
                     색각이상은 틀린 것이 아니라 다른 것입니다. 자주 헷갈리는 네 가지만 먼저 살펴보세요.
@@ -1264,27 +1460,39 @@
             <div id="home-scene-grid" class="home-scenes">
                 <a class="home-scene" href="/simulator?scene=traffic">
                     <canvas data-thumb="traffic" width="480" height="300" aria-hidden="true"></canvas>
-                    <span>신호등</span>
+                    <span class="home-scene-name">신호등</span>
+                    <span class="home-scene-note">왼쪽은 빨간 불, 오른쪽은 초록 불. 보행등은 서 있음과 걷는 중.</span>
+                    <span class="home-scene-cta">체험하기</span>
                 </a>
                 <a class="home-scene" href="/simulator?scene=subway">
                     <canvas data-thumb="subway" width="480" height="300" aria-hidden="true"></canvas>
-                    <span>지하철 노선도</span>
+                    <span class="home-scene-name">지하철 노선도</span>
+                    <span class="home-scene-note">1호선부터 5호선. 역 이름은 하늘, 시청, 강변, 시장, 공원.</span>
+                    <span class="home-scene-cta">체험하기</span>
                 </a>
                 <a class="home-scene" href="/simulator?scene=meat">
                     <canvas data-thumb="meat" width="480" height="300" aria-hidden="true"></canvas>
-                    <span>구운 고기</span>
+                    <span class="home-scene-name">구운 고기</span>
+                    <span class="home-scene-note">A는 덜 익은 고기, B는 익은 고기.</span>
+                    <span class="home-scene-cta">체험하기</span>
                 </a>
                 <a class="home-scene" href="/simulator?scene=charger">
                     <canvas data-thumb="charger" width="480" height="300" aria-hidden="true"></canvas>
-                    <span>충전기 불</span>
+                    <span class="home-scene-name">충전기 불</span>
+                    <span class="home-scene-note">왼쪽은 충전 중(빨간 불), 오른쪽은 충전 완료(초록 불).</span>
+                    <span class="home-scene-cta">체험하기</span>
                 </a>
                 <a class="home-scene" href="/simulator?scene=sheet">
                     <canvas data-thumb="sheet" width="480" height="300" aria-hidden="true"></canvas>
-                    <span>빨간 숫자</span>
+                    <span class="home-scene-name">빨간 숫자</span>
+                    <span class="home-scene-note">빨간 글씨는 지출, 초록 글씨는 수입.</span>
+                    <span class="home-scene-cta">체험하기</span>
                 </a>
                 <a class="home-scene" href="/simulator?scene=chart">
                     <canvas data-thumb="chart" width="480" height="300" aria-hidden="true"></canvas>
-                    <span>막대그래프</span>
+                    <span class="home-scene-name">막대그래프</span>
+                    <span class="home-scene-note">빨간 막대는 비용, 초록 막대는 매출.</span>
+                    <span class="home-scene-cta">체험하기</span>
                 </a>
             </div>
         </div>
@@ -1294,8 +1502,7 @@
     <section id="guide" class="py-12 sm:py-16 md:py-24 bg-white">
         <div class="max-w-4xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-8 sm:mb-12">
-                <span class="text-[#0055AA] font-black text-xs sm:text-sm uppercase">How to Help</span>
-                <h2 class="text-2xl sm:text-4xl font-black mt-2 break-keep">함께 만드는 변화의 방법</h2>
+                <h2 class="text-2xl sm:text-4xl font-black break-keep">함께 만드는 변화의 방법</h2>
             </div>
 
             <!-- Tab Buttons -->
@@ -1446,43 +1653,44 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-950 text-gray-400 py-12 sm:py-16 border-t-4 border-[#0055AA]">
+    <footer class="bg-gray-950 text-gray-200 py-12 sm:py-16 border-t-4 border-[#0055AA]">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="mb-10 sm:mb-12 max-w-4xl">
                 <div class="text-xl sm:text-2xl font-black text-white mb-4">다름색</div>
+                <h2 class="text-white font-bold mb-3 text-base">운영</h2>
                 <p class="text-sm sm:text-base leading-relaxed mb-3 break-keep">
-                    본 웹사이트는 색각이상자(색맹·색약, 적록색약·적록색맹)의 인권 개선과 사회적 인식 제고를 목표로 하는 비영리단체 설립을 준비하기 위한 임시 페이지입니다.
+                    다름색 비영리기관 설립 준비위원회가 이 웹사이트를 운영합니다. 색각이상자(색맹·색약, 적록색약·적록색맹)가 일상, 교육, 취업에서 겪는 정보 접근의 차별을 줄이고, 포용적인 시각 환경을 만들고자 합니다.
                 </p>
                 <p class="text-sm sm:text-base leading-relaxed break-keep">
-                    우리는 색각이상자들이 일상, 교육, 취업 등 사회 전반에서 겪는 정보 접근성의 차별과 제약을 해소하고, 모두에게 평등하고 포용적인 시각 환경을 조성하고자 합니다. 현재 정식 단체 출범을 위한 사전 준비 및 기초 자료 조사 단계를 진행하고 있습니다.
+                    서명은 약 150만 명의 색약인(색각이상자)을 상징하는 시작의 숫자, 첫 150명을 모으는 일입니다. 마감일은 없으며, 함께할 첫 150명이 모이면 비영리단체를 설립하고 색약인의 권리 옹호 활동을 본격적으로 시작할 계획입니다. 서명 정보는 설립 취지에 대한 지지 확인과 집계에 쓰고, 소식은 수신에 동의한 경우에만 안내합니다.
                 </p>
+                <!-- operator-slot:inquiry-scope 문의에 답하는 범위. 확인 전에는 화면에 넣지 않습니다. -->
+                <!-- operator-slot:response-time 답변에 걸리는 시간. 확인 전에는 화면에 넣지 않습니다. -->
             </div>
             <div class="grid md:grid-cols-2 gap-8 sm:gap-12">
                 <div>
-                    <h2 class="text-white font-bold mb-4 uppercase tracking-widest text-xs">연락처 및 문의</h2>
-                    <p class="text-sm mb-2">대표 이메일: diffredgreen@gmail.com</p>
-                    <p class="text-sm mb-2">전화번호: 준비중</p>
-                    <p class="text-sm">주소: 준비중</p>
+                    <h2 class="text-white font-bold mb-4 text-sm">문의</h2>
+                    <p class="text-sm sm:text-base">이메일: <a href="mailto:diffredgreen@gmail.com" class="text-white underline underline-offset-2">diffredgreen@gmail.com</a></p>
                 </div>
                 <div>
-                    <h2 class="text-white font-bold mb-4 uppercase tracking-widest text-xs">빠른 링크</h2>
-                    <ul class="text-sm space-y-2">
-                        <li><a href="learn.html" class="hover:text-white transition-colors">색각이상 바로 알기</a></li>
-                        <li><a href="media.html" class="hover:text-white transition-colors">미디어 모아보기</a></li>
-                        <li><a href="privacy.html" class="hover:text-white transition-colors">개인정보 처리방침</a></li>
-                        <li><a href="terms.html" class="hover:text-white transition-colors">이용 약관</a></li>
-                        <li><a href="#" class="hover:text-white transition-colors">서명 참여 내역 확인</a></li>
+                    <h2 class="text-white font-bold mb-4 text-sm">바로 가기</h2>
+                    <ul class="text-sm sm:text-base space-y-2">
+                        <li><a href="/learn" class="hover:text-white transition-colors">색각이상 바로 알기</a></li>
+                        <li><a href="/media" class="hover:text-white transition-colors">미디어 모아보기</a></li>
+                        <li><a href="/simulator" class="hover:text-white transition-colors">시각 체험</a></li>
+                        <li><a href="/privacy" class="hover:text-white transition-colors">개인정보 처리방침</a></li>
+                        <li><a href="/terms" class="hover:text-white transition-colors">이용 약관</a></li>
                     </ul>
                 </div>
             </div>
         </div>
-        <div class="max-w-6xl mx-auto px-6 mt-16 pt-8 border-t border-gray-800 text-center text-xs">
-            &copy; 2026 Dareum-saek Foundation Prep Committee. All rights reserved.
+        <div class="max-w-6xl mx-auto px-6 mt-16 pt-8 border-t border-gray-800 text-center text-sm text-gray-200">
+            &copy; 2026 다름색 비영리기관 설립 준비위원회
         </div>
     </footer>
 
     <script src="media-data.js"></script>
-    <script src="js/simulator.js?v=4"></script>
+    <script src="js/simulator.js?v=11"></script>
     <script>
         // --- [Press: 메인 화면 언론 보도] ---
         // 관리자 > 미디어 관리에서 "메인 노출"로 선택한 항목만 표시합니다. (없으면 섹션 숨김)
@@ -1520,7 +1728,7 @@
                         <span class="absolute left-3 top-3 bg-[#FFD700] text-[#0055AA] text-xs font-black px-3 py-1 rounded-full">${esc(i.outlet)}</span>
                     </div>
                     <div class="p-5 sm:p-6 flex flex-col gap-2 flex-1">
-                        <span class="text-xs text-gray-400 font-bold">${date}${i.reporter ? ' · ' + esc(i.reporter) : ''}</span>
+                        <span class="text-sm text-[#1F2937] font-bold">${date}${i.reporter ? ' · ' + esc(i.reporter) : ''}</span>
                         <h3 class="text-lg sm:text-xl font-black leading-snug break-keep group-hover:text-[#0055AA] transition-colors">${esc(i.title)}</h3>
                         <p class="text-sm text-gray-600 leading-relaxed break-keep">${esc(i.summary)}</p>
                         <span class="mt-auto pt-2 text-sm font-black text-[#0055AA]">${i.type === 'video' ? '영상 보기' : '원문 보기'} →</span>
@@ -1534,25 +1742,25 @@
             '당사자': {
                 title: '시선의 주체로 당당하게 서기',
                 items: [
-                    '유용한 보조 도구 리스트: Color Blind Pal, EnChroma 안경 정보 제공',
-                    '권리 침해 대응 매뉴얼: 채용 제한 시 법률적 대응 방법 안내',
-                    '경험 공유 커뮤니티: 나만의 일상 노하우(신호등 구분, 옷 코디 등) 공유'
+                    { title: '유용한 보조 도구 리스트', detail: '색 구분을 돕는 도구 안내', status: '준비 중' },
+                    { title: '권리 침해 대응 매뉴얼', detail: '채용 제한을 만났을 때의 대응 안내', status: '준비 중' },
+                    { title: '경험 공유 커뮤니티', detail: '일상에서 색을 구분하는 방법 나누기', status: '준비 중' }
                 ]
             },
             '일반인': {
                 title: '이해를 넘어 지지자로',
                 items: [
-                    '인클루시브 에티켓: 일상에서 색상으로만 설명하지 않기 (예: "저기 빨간 건물" -> "저기 높은 벽돌 건물")',
-                    '서명 캠페인 공유: SNS를 통해 다름색의 설립 취지 널리 알리기',
-                    '유니버설 디자인 제안: 내 주변 공공 시설의 불편한 색상 표기 제보하기'
+                    { title: '색만으로 설명하지 않기', detail: '“저기 빨간 건물” 대신 “저기 높은 벽돌 건물”처럼 형태와 위치를 함께 말합니다.' },
+                    { title: '서명 캠페인 알리기', detail: '다름색의 설립 취지를 주변에 알립니다.', href: '/#hero-action', linkLabel: '서명하러 가기' },
+                    { title: '주변 표기 살펴보기', detail: '공공 시설의 색만으로 된 안내를 눈에 담아 둡니다.', status: '제보 창구 준비 중' }
                 ]
             },
             '기업': {
                 title: '모두를 위한 디자인 표준 수립',
                 items: [
-                    '웹 접근성 가이드라인: WCAG 2.1 기준 고대비 및 패턴 적용 지원',
-                    '채용 기준 컨설팅: 직무와 무관한 색각 제한 규정 개선 상담',
-                    '인클루시브 교육 자료: 학교 및 직장 내 인식 개선 교육 콘텐츠 다운로드'
+                    { title: '웹 접근성 기준', detail: '색만으로 정보를 구분하지 않도록 하는 WCAG 2.1 설명입니다.', href: 'https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html', linkLabel: '기준 문서 보기', external: true },
+                    { title: '채용 기준 상담', detail: '직무와 무관한 색각 제한 규정을 살펴보는 상담', status: '준비 중' },
+                    { title: '인식 개선 교육 자료', detail: '학교와 직장에서 쓸 교육 콘텐츠', status: '준비 중' }
                 ]
             }
         };
@@ -1729,21 +1937,32 @@
             
             contentDiv.innerHTML = `
                 <h3 class="text-lg sm:text-2xl font-black text-[#0055AA] mb-4 sm:mb-6 leading-snug">${content.title}</h3>
-                <ul class="space-y-3 sm:space-y-4">
-                    ${content.items.map(item => `
-                        <li class="flex items-start gap-2.5 sm:gap-3 text-sm sm:text-base text-gray-700 font-medium leading-relaxed">
-                            <span class="text-[#FFD700] text-lg sm:text-xl shrink-0">✔</span>
-                            <span>${item}</span>
-                        </li>
-                    `).join('')}
+                <ul class="space-y-4">
+                    ${content.items.map((item) => {
+                        const status = item.status
+                            ? `<span class="guide-status">${escapeHtml(item.status)}</span>`
+                            : '';
+                        const link = item.href
+                            ? `<a class="guide-link" href="${escapeHtml(item.href)}"${item.external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(item.linkLabel || '바로 가기')}</a>`
+                            : '';
+                        return `
+                        <li class="guide-item text-sm sm:text-base text-[#1F2937] font-medium leading-relaxed">
+                            <div>
+                                <p class="font-black text-[#111827]">${escapeHtml(item.title)} ${status}</p>
+                                <p class="mt-1">${escapeHtml(item.detail)}</p>
+                                ${link ? `<p class="mt-1">${link}</p>` : ''}
+                            </div>
+                        </li>`;
+                    }).join('')}
                 </ul>
             `;
         }
 
         async function handleSignature() {
-            const name = document.getElementById('signer-name').value;
-            const email = document.getElementById('signer-email').value;
-            const agreed = document.getElementById('agree').checked;
+            const name = document.getElementById('signer-name').value.trim();
+            const email = document.getElementById('signer-email').value.trim();
+            const agreed = document.getElementById('agree-privacy').checked;
+            const newsConsent = document.getElementById('agree-news').checked;
 
             if(!name) { alert('성함을 입력해주세요.'); return; }
             if(!agreed) { alert('개인정보 수집 및 이용에 동의해주세요.'); return; }
@@ -1754,7 +1973,7 @@
                     alert('이미 서명에 참여한 이메일입니다.');
                     return;
                 }
-                rows.push({ name, email: email || null, agreed, created_at: new Date().toISOString() });
+                rows.push({ name, email: email || null, agreed: true, newsConsent, created_at: new Date().toISOString() });
                 writeLocal('signatures', rows);
                 signatureCount = signatureCount == null ? rows.length : signatureCount + 1;
                 updateProgress();
@@ -1766,7 +1985,7 @@
                 const response = await fetch(apiUrl('/api/signatures'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email, agreed })
+                    body: JSON.stringify({ name, email, agreed: true, newsConsent })
                 });
 
                 const data = await response.json();
@@ -1787,7 +2006,7 @@
             }
         }
 
-        const SIGNATURE_GOAL = 300;
+        const SIGNATURE_GOAL = 150;
 
         function updateProgress() {
             if (signatureCount == null || Number.isNaN(Number(signatureCount))) return;
@@ -1799,13 +2018,16 @@
 
             if (bar) bar.style.width = `${percent}%`;
             if (countDisplay) {
+                countDisplay.classList.remove('count-loading');
+                countDisplay.classList.add('text-xl', 'sm:text-2xl', 'font-black', 'text-[#FFD700]');
+                countDisplay.removeAttribute('aria-busy');
                 countDisplay.textContent = `${signatureCount.toLocaleString()} / ${SIGNATURE_GOAL.toLocaleString()}`;
             }
             if (msg) {
                 if (remain === 0) {
-                    msg.textContent = '목표 300명 달성! 함께해 주신 모든 분들께 감사드립니다.';
+                    msg.textContent = '첫 150명이 모였습니다. 함께해 주신 모든 분들께 감사드립니다.';
                 } else {
-                    msg.textContent = `현재 ${Math.floor(percent)}% 달성! 비영리기관 설립을 위해 ${remain.toLocaleString()}명의 서명이 더 필요합니다.`;
+                    msg.textContent = `첫 150명까지 ${remain.toLocaleString()}명의 서명이 더 필요합니다.`;
                 }
             }
         }
@@ -1832,7 +2054,7 @@
                     const response = await fetch(apiUrl('/api/signatures/count'), { cache: 'no-store' });
                     if (response.ok) {
                         const data = await response.json();
-                        if (data.count) {
+                        if (typeof data.count === 'number') {
                             signatureCount = data.count;
                             updateProgress();
                             return;
@@ -1856,6 +2078,15 @@
                 updateProgress();
             } catch (error) {
                 console.error('Failed to fetch count from JSON:', error);
+            }
+            if (signatureCount == null) {
+                const countDisplay = document.getElementById('signature-count-display');
+                const msg = document.getElementById('signature-progress-msg');
+                if (countDisplay) {
+                    countDisplay.removeAttribute('aria-busy');
+                    countDisplay.textContent = '집계를 불러오지 못했습니다';
+                }
+                if (msg) msg.textContent = '잠시 후 다시 확인해 주세요.';
             }
         }
 
@@ -2025,12 +2256,12 @@
         function formatCommentTime(iso) {
             const date = new Date(iso);
             if (Number.isNaN(date.getTime())) return '';
-            const diffSec = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
-            if (diffSec < 60) return '방금 전';
-            if (diffSec < 3600) return `${Math.floor(diffSec / 60)}분 전`;
-            if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}시간 전`;
-            if (diffSec < 2592000) return `${Math.floor(diffSec / 86400)}일 전`;
-            return date.toLocaleDateString('ko-KR', { year: 'numeric', month: 'short', day: 'numeric' });
+            return new Intl.DateTimeFormat('ko-KR', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                timeZone: 'Asia/Seoul'
+            }).format(date);
         }
 
         const LIKED_STORAGE_KEY = 'dareum_liked_comments';
@@ -2045,15 +2276,22 @@
         }
 
         function toggleSortMenu() {
-            document.getElementById('sort-menu').classList.toggle('hidden');
+            const menu = document.getElementById('sort-menu');
+            const open = menu.classList.toggle('hidden') === false;
+            document.getElementById('sort-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
         }
 
         function setCommentSort(sort) {
             commentSort = sort;
+            const label = sort === 'recent' ? '최신순' : '인기순';
+            document.getElementById('sort-current').textContent = label;
             document.querySelectorAll('.sort-option').forEach((btn) => {
-                btn.classList.toggle('is-active', btn.dataset.sort === sort);
+                const active = btn.dataset.sort === sort;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-checked', active ? 'true' : 'false');
             });
             document.getElementById('sort-menu').classList.add('hidden');
+            document.getElementById('sort-toggle').setAttribute('aria-expanded', 'false');
             renderComments(commentCache);
         }
 
@@ -2144,7 +2382,9 @@
             const empty = document.getElementById('comment-empty');
             const listWrap = document.getElementById('comment-scroll');
 
-            document.getElementById('comment-total').textContent = `댓글 ${items.length}개`;
+            const total = document.getElementById('comment-total');
+            total.removeAttribute('aria-busy');
+            total.textContent = `댓글 ${items.length}개`;
 
             if (!items.length) {
                 popularWrap.classList.add('hidden');
@@ -2241,10 +2481,13 @@
                 renderComments(items);
             } catch (error) {
                 console.error('Failed to load comments:', error);
+                const total = document.getElementById('comment-total');
+                total.removeAttribute('aria-busy');
+                total.textContent = '댓글을 불러오지 못했습니다';
                 const empty = document.getElementById('comment-empty');
                 empty.classList.remove('hidden');
                 empty.textContent = '지지 한마디를 불러오지 못했습니다.';
-                empty.classList.add('text-red-500');
+                empty.classList.add('text-[#0055AA]');
             }
         }
 

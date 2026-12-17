@@ -148,7 +148,27 @@
         white-space: nowrap;
     }
     .site-link.is-current,
-    .site-drop-row > a.is-current { color: #0055AA; }
+    .site-drop-row > a.is-current,
+    .site-sub a.is-current {
+        color: #003E82;
+        font-weight: 900;
+        text-decoration: underline;
+        text-underline-offset: 0.28em;
+        text-decoration-thickness: 2px;
+    }
+    .nav-kind {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 0.4rem;
+        padding: 0.05rem 0.4rem;
+        border: 1.5px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.6875rem;
+        font-weight: 800;
+        line-height: 1.4;
+        letter-spacing: 0;
+        vertical-align: middle;
+    }
     .site-drop { position: relative; }
     .site-drop-row { display: flex; align-items: center; }
     .site-sub a {
@@ -165,7 +185,10 @@
     }
     .site-sub a:hover,
     .site-sub a:focus-visible { background: #eef5fc; color: #0055AA; }
-    .site-sub a.is-current { color: #0055AA; }
+    .site-sub a.is-current {
+        background: #eef5fc;
+        box-shadow: inset 4px 0 0 #0055AA;
+    }
     .site-header a:focus-visible,
     .site-header button:focus-visible {
         outline: 3px solid #FFD700;
@@ -270,19 +293,17 @@
                     <a href="/learn" data-nav="learn">바로 알기</a>
                 </div>
                 <div id="site-menu-learn" class="site-sub">
-                    <a href="/learn" data-nav="learn">색각이상 바로 알기</a>
-                    <a href="/#mission">우리의 미션</a>
-                    <a href="/#insight">데이터 통계</a>
-                    <a href="/#faq">오해와 진실</a>
+                    <a href="/#mission" data-nav-kind="home">우리의 미션<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#insight" data-nav-kind="home">데이터 통계<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#faq" data-nav-kind="home">오해와 진실<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <div class="site-drop">
                 <div class="site-drop-row">
-                    <a href="/#guide">함께하기</a>
+                    <a href="/#guide" data-nav-kind="home">함께하기<span class="nav-kind">홈</span></a>
                 </div>
                 <div id="site-menu-join" class="site-sub">
-                    <a href="/#guide">행동 지침</a>
-                    <a href="/#voices">지지 한마디</a>
+                    <a href="/#voices" data-nav-kind="home">지지 한마디<span class="nav-kind">홈 섹션</span></a>
                 </div>
             </div>
             <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
@@ -309,9 +330,25 @@
     header.querySelectorAll('[data-nav]').forEach(function (el) {
         if (el.getAttribute('data-nav') !== current) return;
         el.classList.add('is-current');
-        var inTopRow = el.classList.contains('site-link') || (el.parentElement && el.parentElement.classList.contains('site-drop-row'));
-        if (inTopRow) el.setAttribute('aria-current', 'page');
+        el.setAttribute('aria-current', 'page');
     });
+    function markHomeSection() {
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            el.classList.remove('is-current');
+            if (el.getAttribute('aria-current') === 'location') el.removeAttribute('aria-current');
+        });
+        var onHome = path === '' || path === '/';
+        if (!onHome || !location.hash) return;
+        header.querySelectorAll('[data-nav-kind="home"]').forEach(function (el) {
+            var href = el.getAttribute('href') || '';
+            var hashIndex = href.indexOf('#');
+            if (hashIndex < 0 || href.slice(hashIndex) !== location.hash) return;
+            el.classList.add('is-current');
+            el.setAttribute('aria-current', 'location');
+        });
+    }
+    markHomeSection();
+    window.addEventListener('hashchange', markHomeSection);
 
     function setMenu(open) {
         header.classList.toggle('is-open', open);
@@ -351,13 +388,13 @@
 <!-- site-header:end -->
 
     <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <p class="text-[#0055AA] text-xs font-black tracking-widest uppercase">Legal</p>
+        <p class="text-[#0055AA] text-sm font-black">안내</p>
         <h1 class="text-2xl sm:text-3xl font-black mt-2 mb-2">이용약관</h1>
         <p class="text-sm text-gray-500 mb-8">시행일: 2026년 8월 12일</p>
 
         <div class="doc bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 shadow-sm">
             <p>
-                본 약관은 다름색 설립 준비위원회(이하 “다름색”)가 운영하는 웹사이트 및 관련 서비스
+                본 약관은 다름색 비영리기관 설립 준비위원회(이하 “다름색”)가 운영하는 웹사이트 및 관련 서비스
                 (지지 서명, 지지 한마디, FAQ 등)의 이용 조건과 절차를 규정합니다.
             </p>
 
@@ -409,15 +446,16 @@
 
             <h2>7. 개인정보 보호</h2>
             <p>
+                지지 서명은 개인정보 수집·이용 동의(필수)가 있어야 접수됩니다.
+                소식 수신 동의는 선택이며, 동의하지 않아도 서명은 완료됩니다.
                 개인정보의 수집·이용·보관·파기 등에 관한 사항은
                 <a href="privacy.html" class="text-[#0055AA] font-bold underline">개인정보 처리방침</a>에 따릅니다.
             </p>
 
             <h2>8. 문의</h2>
             <ul>
-                <li>운영 주체: 다름색 설립 준비위원회</li>
-                <li>대표 이메일: diffredgreen@gmail.com</li>
-                <li>전화번호/주소: 준비중</li>
+                <li>운영 주체: 다름색 비영리기관 설립 준비위원회</li>
+                <li>이메일: diffredgreen@gmail.com</li>
             </ul>
 
             <h2>9. 준거법</h2>

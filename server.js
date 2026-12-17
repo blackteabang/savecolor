@@ -55,6 +55,7 @@ async function ensureSchema() {
             name VARCHAR(255) NOT NULL,
             email VARCHAR(255),
             agreed BOOLEAN DEFAULT TRUE,
+            news_consent TINYINT NULL,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     `);
@@ -69,6 +70,11 @@ async function ensureSchema() {
     `);
     try {
         await pool.query('ALTER TABLE support_comments ADD COLUMN likes INT NOT NULL DEFAULT 0');
+    } catch (error) {
+        if (error.code !== 'ER_DUP_FIELDNAME') throw error;
+    }
+    try {
+        await pool.query('ALTER TABLE signatures ADD COLUMN news_consent TINYINT NULL');
     } catch (error) {
         if (error.code !== 'ER_DUP_FIELDNAME') throw error;
     }
@@ -136,7 +142,7 @@ app.get('/api/signatures', async (req, res) => {
     if (!requireAdmin(req, res)) return;
     try {
         const [rows] = await pool.query(
-            'SELECT id, name, email, created_at FROM signatures ORDER BY created_at DESC'
+            'SELECT id, name, email, agreed, news_consent, created_at FROM signatures ORDER BY created_at DESC'
         );
         res.set('Cache-Control', 'no-store');
         res.json(rows);
@@ -161,13 +167,17 @@ app.delete('/api/signatures/:id', async (req, res) => {
 });
 
 app.post('/api/signatures', async (req, res) => {
-    const { name, email, agreed } = req.body || {};
+    const { name, email, agreed, newsConsent } = req.body || {};
     if (!name || typeof name !== 'string' || !name.trim()) {
-        return res.status(400).json({ error: 'Name is required' });
+        return res.status(400).json({ error: '성함을 입력해주세요.' });
+    }
+    if (agreed !== true) {
+        return res.status(400).json({ error: '개인정보 수집·이용 동의가 필요합니다.' });
     }
 
     try {
         const trimmedEmail = typeof email === 'string' && email.trim() ? email.trim() : null;
+        const news = newsConsent === true ? 1 : 0;
         if (trimmedEmail) {
             const [existing] = await pool.query('SELECT id FROM signatures WHERE email = ?', [trimmedEmail]);
             if (existing.length > 0) {
@@ -175,10 +185,18 @@ app.post('/api/signatures', async (req, res) => {
             }
         }
 
-        await pool.query(
-            'INSERT INTO signatures (name, email, agreed) VALUES (?, ?, ?)',
-            [name.trim(), trimmedEmail, agreed === true]
-        );
+        try {
+            await pool.query(
+                'INSERT INTO signatures (name, email, agreed, news_consent) VALUES (?, ?, ?, ?)',
+                [name.trim(), trimmedEmail, true, news]
+            );
+        } catch (error) {
+            if (error.code !== 'ER_BAD_FIELD_ERROR') throw error;
+            await pool.query(
+                'INSERT INTO signatures (name, email, agreed) VALUES (?, ?, ?)',
+                [name.trim(), trimmedEmail, true]
+            );
+        }
 
         const [rows] = await pool.query('SELECT COUNT(*) as count FROM signatures');
         const count = BASE_SIGNATURES + (rows[0].count || 0);

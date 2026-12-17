@@ -23,9 +23,16 @@ async function setup() {
                 name VARCHAR(255) NOT NULL,
                 email VARCHAR(255),
                 agreed BOOLEAN DEFAULT TRUE,
+                news_consent TINYINT NULL,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         `);
+        try {
+            await connection.query('ALTER TABLE signatures ADD COLUMN news_consent TINYINT NULL');
+        } catch (error) {
+            const message = String(error && error.message || error);
+            if (!/duplicate column/i.test(message)) throw error;
+        }
 
         console.log('Creating support_comments table...');
         await connection.query(`

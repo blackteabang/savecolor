@@ -331,8 +331,12 @@ input[type="range"] {
     position: absolute;
     width: 1px;
     height: 1px;
+    padding: 0;
+    margin: -1px;
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .file-input:focus + label {
@@ -529,10 +533,31 @@ a.scene:hover { text-decoration: none; border-color: var(--primary); }
 .scene-name {
     display: flex;
     align-items: center;
-    min-height: 2.75rem;
-    padding: 0.45rem 0.3rem 0.25rem;
-    font-weight: 800;
+    min-height: 2.25rem;
+    padding: 0.45rem 0.3rem 0;
+    font-weight: 900;
     font-size: 0.9375rem;
+}
+
+.scene-note {
+    display: block;
+    padding: 0.1rem 0.3rem 0;
+    color: #1F2937;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.scene-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    margin: 0.15rem 0.3rem 0.2rem;
+    color: var(--primary);
+    font-weight: 900;
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
 }
 
 .scene[aria-pressed="true"] {
@@ -611,7 +636,18 @@ a.scene:hover { text-decoration: none; border-color: var(--primary); }
 
 .join p { color: #dbeafe; margin: 0.4rem 0 0; }
 
-.join-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.join-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; align-items: center; }
+
+.join-primary { min-width: 11rem; font-size: 1.05rem; }
+
+.btn-quiet {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.75);
+    font-weight: 700;
+}
+
+.btn-quiet:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 
 .share-status { min-height: 1.3em; font-weight: 800; margin: 0.7rem 0 0; }
 
