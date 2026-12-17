@@ -720,26 +720,30 @@ button.cam-entry {
     -webkit-appearance: none;
     appearance: none;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 0.9rem;
+    justify-content: center;
+    gap: 0.75rem;
     width: 100%;
+    max-width: 100%;
     min-height: 4.75rem;
     margin: 0;
-    padding: 0.9rem 1rem;
+    padding: 1.15rem 1.15rem;
     border: 0;
-    border-radius: 1.15rem;
+    border-radius: 1.35rem;
     background: #FFD700;
     background-color: #FFD700;
     color: #0055AA;
-    text-align: left;
+    text-align: center;
     cursor: pointer;
     font: inherit;
+    box-sizing: border-box;
 }
 
 .cam-entry-icon {
     flex: 0 0 auto;
-    width: 3rem;
-    height: 3rem;
+    width: 3.75rem;
+    height: 3.75rem;
     border-radius: 999px;
     background: #0055AA;
     color: #FFD700;
@@ -748,10 +752,67 @@ button.cam-entry {
     justify-content: center;
 }
 
+.cam-entry-icon svg {
+    width: 1.85rem;
+    height: 1.85rem;
+    display: block;
+}
+
+.cam-entry-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
 .cam-entry-title {
+    display: block;
+    width: 100%;
     font-weight: 900;
-    font-size: 1.05rem;
+    font-size: 1.2rem;
     line-height: 1.35;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: normal;
+}
+
+.cam-entry-line { display: block; }
+
+@media (min-width: 640px) {
+    button.cam-entry {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.9rem;
+        padding: 0.9rem 1rem;
+        border-radius: 1.15rem;
+        text-align: left;
+    }
+
+    .cam-entry-icon {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .cam-entry-icon svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    .cam-entry-copy {
+        align-items: flex-start;
+        width: auto;
+    }
+
+    .cam-entry-title {
+        font-size: 1.05rem;
+        line-height: 1.35;
+        text-align: left;
+    }
+
+    .cam-entry-line { display: inline; }
 }
 
 .back-link {
