@@ -354,6 +354,13 @@
             white-space: nowrap;
         }
         .hero-secondary a:hover { background: rgba(255, 255, 255, 0.12); }
+        @media (min-width: 768px) {
+            .hero-secondary {
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
         .count-loading { color: #fff; font-weight: 800; font-size: 1rem; }
         .guide-item { display: flex; align-items: flex-start; gap: 0.7rem; }
         .guide-status {
@@ -962,19 +969,6 @@
         text-underline-offset: 0.28em;
         text-decoration-thickness: 2px;
     }
-    .nav-kind {
-        display: inline-flex;
-        align-items: center;
-        margin-left: 0.4rem;
-        padding: 0.05rem 0.4rem;
-        border: 1.5px solid currentColor;
-        border-radius: 999px;
-        font-size: 0.6875rem;
-        font-weight: 800;
-        line-height: 1.4;
-        letter-spacing: 0;
-        vertical-align: middle;
-    }
     .site-drop { position: relative; }
     .site-drop-row { display: flex; align-items: center; }
     .site-sub a {
@@ -1099,17 +1093,17 @@
                     <a href="/learn" data-nav="learn">바로 알기</a>
                 </div>
                 <div id="site-menu-learn" class="site-sub">
-                    <a href="/#mission" data-nav-kind="home">우리의 미션<span class="nav-kind">홈 섹션</span></a>
-                    <a href="/#insight" data-nav-kind="home">데이터 통계<span class="nav-kind">홈 섹션</span></a>
-                    <a href="/#faq" data-nav-kind="home">오해와 진실<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#mission" data-nav-kind="home">우리의 미션</a>
+                    <a href="/#insight" data-nav-kind="home">데이터 통계</a>
+                    <a href="/#faq" data-nav-kind="home">오해와 진실</a>
                 </div>
             </div>
             <div class="site-drop">
                 <div class="site-drop-row">
-                    <a href="/#guide" data-nav-kind="home">함께하기<span class="nav-kind">홈</span></a>
+                    <a href="/#guide" data-nav-kind="home">함께하기</a>
                 </div>
                 <div id="site-menu-join" class="site-sub">
-                    <a href="/#voices" data-nav-kind="home">지지 한마디<span class="nav-kind">홈 섹션</span></a>
+                    <a href="/#voices" data-nav-kind="home">지지 한마디</a>
                 </div>
             </div>
             <a class="site-link" href="/simulator" data-nav="simulator">시각 체험</a>
@@ -1196,7 +1190,7 @@
     <main>
     <!-- [Section 1] Hero & Action (Amnesty Style) -->
     <section id="hero-action" class="relative bg-[#0055AA] py-12 sm:py-16 md:py-20 overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-8 md:gap-12 items-center md:items-end">
             <div class="text-white z-10">
                 <h1 class="text-[1.75rem] leading-snug sm:text-4xl md:text-6xl font-black sm:leading-tight mb-4 sm:mb-6 break-keep">
                     모두가 <span class="text-[#FFD700]">같은 색</span>을 보지는 않지만,<br>
@@ -1218,7 +1212,8 @@
                 </div>
             </div>
 
-            <!-- 서명 폼 -->
+            <!-- 데스크톱에서는 서명 폼과 보조 버튼을 오른쪽 열로 묶고, 좁은 화면에서는 기존 순서대로 쌓인다. -->
+            <div class="contents md:flex md:min-w-0 md:flex-col md:z-10">
             <div class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-2xl z-10">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#0055AA] mb-4 sm:mb-6 text-center">지금 지지에 동참하세요</h2>
                 <div class="space-y-3 sm:space-y-4">
@@ -1244,6 +1239,7 @@
             <div class="hero-secondary md:col-span-2 relative z-10">
                 <a href="/simulator">시각 체험하기</a>
                 <a href="/learn">먼저 알아보기</a>
+            </div>
             </div>
         </div>
         <!-- Decorative Canvas Pattern -->
