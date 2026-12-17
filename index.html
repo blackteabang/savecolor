@@ -250,6 +250,85 @@
             text-decoration: underline;
             text-underline-offset: 0.2em;
         }
+        .sign-guide-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 2.75rem;
+            margin-top: 0.85rem;
+            padding: 0 0.95rem;
+            border-radius: 999px;
+            border: 1.5px solid #fff;
+            background: transparent;
+            color: #fff;
+            font-size: 0.875rem;
+            font-weight: 800;
+            line-height: 1.2;
+            cursor: pointer;
+        }
+        .sign-guide-btn:hover { background: rgba(255, 255, 255, 0.14); }
+        #sign-guide {
+            width: min(32rem, calc(100vw - 1.5rem));
+            max-height: min(85dvh, 40rem);
+            margin: auto;
+            padding: 0;
+            border: 0;
+            border-radius: 1.15rem;
+            background: #fff;
+            color: #111827;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+        }
+        #sign-guide::backdrop { background: rgba(17, 24, 39, 0.62); }
+        .sign-guide-panel {
+            max-height: min(85dvh, 40rem);
+            overflow: auto;
+            padding: 1rem 1rem 1.2rem;
+        }
+        .sign-guide-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.35rem;
+        }
+        .sign-guide-head h2 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #0055AA;
+        }
+        .sign-guide-close {
+            flex-shrink: 0;
+            min-width: 2.75rem;
+            min-height: 2.75rem;
+            border-radius: 999px;
+            border: 2px solid #1F2937;
+            background: #fff;
+            color: #111827;
+            font-size: 1.15rem;
+            font-weight: 800;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .sign-guide-close:hover { background: #F3F4F6; }
+        .sign-guide-list { margin: 0; }
+        .sign-guide-list dt {
+            margin-top: 0.85rem;
+            font-weight: 900;
+            color: #111827;
+        }
+        .sign-guide-list dd {
+            margin: 0.2rem 0 0;
+            color: #1F2937;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+        .sign-guide-list a {
+            color: #0055AA;
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
         .hero-secondary {
             display: flex;
             flex-direction: column;
@@ -1133,6 +1212,7 @@
                         <div id="progress-bar" class="progress-bar-fill h-full w-[0%]"></div>
                     </div>
                     <p id="signature-progress-msg" class="text-sm text-white mt-3 font-medium leading-relaxed break-keep">서명 현황을 확인하고 있습니다.</p>
+                    <button type="button" class="sign-guide-btn" id="sign-guide-open" aria-haspopup="dialog" aria-controls="sign-guide">서명 안내</button>
                 </div>
             </div>
 
@@ -1167,6 +1247,51 @@
         <!-- Decorative Canvas Pattern -->
         <canvas id="hero-pattern" class="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none" aria-hidden="true"></canvas>
     </section>
+
+    <dialog id="sign-guide" aria-labelledby="sign-guide-title">
+        <div class="sign-guide-panel">
+            <div class="sign-guide-head">
+                <h2 id="sign-guide-title">서명 안내</h2>
+                <button type="button" class="sign-guide-close" id="sign-guide-close" aria-label="서명 안내 닫기">×</button>
+            </div>
+            <dl class="sign-guide-list">
+                <dt>왜 첫 150명인가요</dt>
+                <dd>약 150만 명의 색약인(색각이상자)을 상징하는 시작의 숫자, 첫 150명입니다.</dd>
+                <dt>언제까지 모으나요</dt>
+                <dd>마감일은 따로 없습니다. 첫 150명이 모일 때까지 서명을 받습니다.</dd>
+                <dt>첫 150명이 모이면</dt>
+                <dd>비영리단체를 설립하고, 색약인의 권리 옹호 활동을 본격적으로 시작할 계획입니다.</dd>
+                <dt>서명 정보는</dt>
+                <dd>개인정보 처리방침에 적힌 범위 안에서 사용합니다. <a href="/privacy">개인정보 처리방침</a></dd>
+                <dt>운영</dt>
+                <dd>다름색 비영리기관 설립 준비위원회</dd>
+            </dl>
+        </div>
+    </dialog>
+    <script>
+        (function () {
+            var dialog = document.getElementById('sign-guide');
+            var openBtn = document.getElementById('sign-guide-open');
+            var closeBtn = document.getElementById('sign-guide-close');
+            if (!dialog || !openBtn || !closeBtn) return;
+            function openGuide() {
+                if (typeof dialog.showModal === 'function') dialog.showModal();
+                else dialog.setAttribute('open', '');
+            }
+            function closeGuide() {
+                if (typeof dialog.close === 'function' && dialog.open) dialog.close();
+                else dialog.removeAttribute('open');
+            }
+            openBtn.addEventListener('click', openGuide);
+            closeBtn.addEventListener('click', closeGuide);
+            dialog.addEventListener('click', function (event) {
+                if (event.target === dialog) closeGuide();
+            });
+            dialog.addEventListener('close', function () {
+                if (openBtn && typeof openBtn.focus === 'function') openBtn.focus();
+            });
+        })();
+    </script>
 
     <!-- [Section 2] Support Comments -->
     <section id="voices" class="py-12 sm:py-16 md:py-24 bg-white">
