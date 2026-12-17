@@ -944,23 +944,27 @@
         }
         .home-cam {
             display: flex;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 0.9rem;
             width: 100%;
             max-width: 36rem;
             margin: 0 auto 1.25rem;
             min-height: 4.5rem;
-            padding: 0.85rem 1rem;
-            border-radius: 1.15rem;
+            padding: 1.3rem 1.1rem 1.1rem;
+            border-radius: 1.35rem;
             background: #FFD700;
             color: #0055AA;
+            text-align: center;
             text-decoration: none;
+            box-sizing: border-box;
         }
         .home-cam:hover { text-decoration: none; filter: brightness(0.97); }
         .home-cam-icon {
             flex: 0 0 auto;
-            width: 3rem;
-            height: 3rem;
+            width: 3.75rem;
+            height: 3.75rem;
             border-radius: 999px;
             background: #0055AA;
             color: #FFD700;
@@ -968,8 +972,74 @@
             align-items: center;
             justify-content: center;
         }
-        .home-cam-copy { display: flex; flex-direction: column; min-width: 0; }
-        .home-cam-copy strong { font-size: 1.05rem; font-weight: 900; line-height: 1.35; }
+        .home-cam-icon svg {
+            width: 1.85rem;
+            height: 1.85rem;
+            display: block;
+        }
+        .home-cam-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+        }
+        .home-cam-copy strong {
+            display: block;
+            width: 100%;
+            font-size: 1.2rem;
+            font-weight: 900;
+            line-height: 1.35;
+            text-align: center;
+            word-break: keep-all;
+            overflow-wrap: normal;
+        }
+        .home-cam-line { display: block; }
+        .home-cam-note {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            color: #1e3a5f;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            line-height: 1.45;
+            text-align: center;
+            word-break: keep-all;
+            overflow-wrap: normal;
+        }
+        @media (min-width: 640px) {
+            .home-cam {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 0.9rem;
+                padding: 0.85rem 1rem;
+                border-radius: 1.15rem;
+                text-align: left;
+            }
+            .home-cam-icon {
+                width: 3rem;
+                height: 3rem;
+            }
+            .home-cam-icon svg {
+                width: 26px;
+                height: 26px;
+            }
+            .home-cam-copy {
+                align-items: flex-start;
+                gap: 0;
+                width: auto;
+            }
+            .home-cam-copy strong {
+                font-size: 1.05rem;
+                line-height: 1.35;
+                text-align: left;
+            }
+            .home-cam-line { display: inline; }
+            .home-cam-note { display: none; }
+        }
         .home-scenes {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1728,7 +1798,8 @@
                     <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M9.2 4.5 7.9 6.4H5.2A2.2 2.2 0 0 0 3 8.6v8.7c0 1.2 1 2.2 2.2 2.2h13.6a2.2 2.2 0 0 0 2.2-2.2V8.6a2.2 2.2 0 0 0-2.2-2.2h-2.7L14.8 4.5H9.2Zm2.8 12.1a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"/></svg>
                 </span>
                 <span class="home-cam-copy">
-                    <strong>사진을 찍어서 색약자가 보는 시선을 확인해보세요.</strong>
+                    <strong><span class="home-cam-line">사진을 찍어서</span> <span class="home-cam-line">색약자가 보는 시선을</span> <span class="home-cam-line">확인해보세요.</span></strong>
+                    <span class="home-cam-note">카메라나 사진으로 비교하는<br>시각 체험 화면으로 이동합니다.</span>
                 </span>
             </a>
             <div id="home-scene-grid" class="home-scenes">

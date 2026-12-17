@@ -53,31 +53,35 @@
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css">
-    <link rel="stylesheet" href="css/simulator.css?v=9">
+    <link rel="stylesheet" href="css/simulator.css?v=10">
     <style>
         button.cam-entry {
             -webkit-appearance: none;
             appearance: none;
             display: flex;
+            flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 0.9rem;
             width: 100%;
+            max-width: 100%;
             min-height: 4.75rem;
             margin: 0;
-            padding: 0.9rem 1rem;
+            padding: 1.3rem 1.1rem 1.1rem;
             border: 0;
-            border-radius: 1.15rem;
+            border-radius: 1.35rem;
             background: #FFD700;
             background-color: #FFD700;
             color: #0055AA;
-            text-align: left;
+            text-align: center;
             cursor: pointer;
             font: inherit;
+            box-sizing: border-box;
         }
         .cam-entry-icon {
             flex: 0 0 auto;
-            width: 3rem;
-            height: 3rem;
+            width: 3.75rem;
+            height: 3.75rem;
             border-radius: 999px;
             background: #0055AA;
             color: #FFD700;
@@ -85,10 +89,74 @@
             align-items: center;
             justify-content: center;
         }
+        .cam-entry-icon svg {
+            width: 1.85rem;
+            height: 1.85rem;
+            display: block;
+        }
+        .cam-entry-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.7rem;
+            width: 100%;
+            min-width: 0;
+            max-width: 100%;
+        }
         .cam-entry-title {
+            display: block;
+            width: 100%;
             font-weight: 900;
-            font-size: 1.05rem;
+            font-size: 1.2rem;
             line-height: 1.35;
+            text-align: center;
+            word-break: keep-all;
+            overflow-wrap: normal;
+        }
+        .cam-entry-line { display: block; }
+        .cam-entry-note {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            color: #1e3a5f;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            line-height: 1.45;
+            text-align: center;
+            word-break: keep-all;
+            overflow-wrap: normal;
+        }
+        @media (min-width: 640px) {
+            button.cam-entry {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 0.9rem;
+                padding: 0.9rem 1rem;
+                border-radius: 1.15rem;
+                text-align: left;
+            }
+            .cam-entry-icon {
+                width: 3rem;
+                height: 3rem;
+            }
+            .cam-entry-icon svg {
+                width: 26px;
+                height: 26px;
+            }
+            .cam-entry-copy {
+                align-items: flex-start;
+                gap: 0;
+                width: auto;
+            }
+            .cam-entry-title {
+                font-size: 1.05rem;
+                line-height: 1.35;
+                text-align: left;
+            }
+            .cam-entry-line { display: inline; }
+            .cam-entry-note { display: none; }
         }
     </style>
 </head>
@@ -428,7 +496,10 @@
                     <span class="cam-entry-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M9.2 4.5 7.9 6.4H5.2A2.2 2.2 0 0 0 3 8.6v8.7c0 1.2 1 2.2 2.2 2.2h13.6a2.2 2.2 0 0 0 2.2-2.2V8.6a2.2 2.2 0 0 0-2.2-2.2h-2.7L14.8 4.5H9.2Zm2.8 12.1a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"/></svg>
                     </span>
-                    <span class="cam-entry-title">사진을 찍어서 색약자가 보는 시선을 확인해보세요.</span>
+                    <span class="cam-entry-copy">
+                        <span class="cam-entry-title"><span class="cam-entry-line">사진을 찍어서</span> <span class="cam-entry-line">색약자가 보는 시선을</span> <span class="cam-entry-line">확인해보세요.</span></span>
+                        <span class="cam-entry-note">카메라를 켜거나 사진을 고르면,<br>이 기기에서 바로 비교합니다.</span>
+                    </span>
                 </button>
             </div>
         </section>
@@ -487,7 +558,10 @@
                     <span class="cam-entry-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" width="26" height="26"><path fill="currentColor" d="M9.2 4.5 7.9 6.4H5.2A2.2 2.2 0 0 0 3 8.6v8.7c0 1.2 1 2.2 2.2 2.2h13.6a2.2 2.2 0 0 0 2.2-2.2V8.6a2.2 2.2 0 0 0-2.2-2.2h-2.7L14.8 4.5H9.2Zm2.8 12.1a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2Z"/></svg>
                     </span>
-                    <span class="cam-entry-title">사진을 찍어서 색약자가 보는 시선을 확인해보세요.</span>
+                    <span class="cam-entry-copy">
+                        <span class="cam-entry-title"><span class="cam-entry-line">사진을 찍어서</span> <span class="cam-entry-line">색약자가 보는 시선을</span> <span class="cam-entry-line">확인해보세요.</span></span>
+                        <span class="cam-entry-note">카메라를 켜거나 사진을 고르면,<br>이 기기에서 바로 비교합니다.</span>
+                    </span>
                 </button>
                 <input id="file-camera" class="file-input" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
                 <div id="preview" hidden>
