@@ -220,63 +220,71 @@
             background: linear-gradient(90deg, #FFD700, #FFA500);
         }
         .guide-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.35rem;
-            width: min(100%, 46rem);
-            margin: 0 auto;
-            padding: 0.35rem;
-            background: #F4F7FB;
-            border: 1px solid #E4EAF2;
-            border-radius: 1.25rem;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid #e2e8f0;
+            border-radius: 0;
+            gap: 0;
         }
         .guide-tab {
-            display: inline-flex;
+            position: relative;
+            display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.45rem;
-            min-height: 2.75rem;
-            padding: 0.45rem 0.95rem;
-            border: 2px solid transparent;
-            border-radius: 999px;
+            min-width: 0;
+            height: 44px;
+            margin: 0;
+            padding: 0 0.2rem;
+            border: 0;
+            border-radius: 0.7rem 0.7rem 0 0;
             background: transparent;
-            font-size: 0.875rem;
-            font-weight: 700;
-            color: #1F2937;
-            line-height: 1.2;
+            color: #374151;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1;
+            letter-spacing: -0.01em;
             white-space: nowrap;
             cursor: pointer;
             box-shadow: none;
-            transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
-        }
-        .guide-tab-check {
-            display: none;
-            width: 0.42rem;
-            height: 0.72rem;
-            border-right: 2.5px solid currentColor;
-            border-bottom: 2.5px solid currentColor;
-            transform: rotate(45deg) translateY(-0.08rem);
-            flex-shrink: 0;
+            text-decoration: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: color 0.15s ease, background 0.15s ease;
         }
         .guide-tab:hover {
-            background: #ffffff;
-            color: var(--primary);
+            background: rgba(239, 246, 255, 0.45);
+            color: #0052A5;
         }
         .guide-tab.is-active {
-            background: var(--primary);
-            border-color: #003E82;
-            color: #ffffff;
-            font-weight: 900;
-            text-decoration: underline;
-            text-decoration-thickness: 2px;
-            text-underline-offset: 0.22em;
-            box-shadow: 0 8px 18px rgba(0, 85, 170, 0.28);
+            background: rgba(239, 246, 255, 0.6);
+            color: #0052A5;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: none;
         }
-        .guide-tab.is-active .guide-tab-check { display: inline-block; }
+        .guide-tab.is-active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 3px;
+            background: #0052A5;
+            border-radius: 2px 2px 0 0;
+        }
         .guide-tab.is-active:hover {
-            background: #00498F;
-            color: #ffffff;
+            background: rgba(239, 246, 255, 0.6);
+            color: #0052A5;
+        }
+        button.guide-tab:focus { outline: none; }
+        button.guide-tab:focus-visible {
+            outline: 3px solid var(--secondary);
+            outline-offset: -3px;
+            z-index: 1;
         }
         .sign-guide-btn {
             display: inline-flex;
@@ -391,11 +399,11 @@
         }
         .count-loading { color: #fff; font-weight: 800; font-size: 1rem; }
         .guide-panel {
-            background: #ffffff;
-            border: 1px solid #D9E3EE;
-            border-radius: 1.25rem;
-            box-shadow: 0 18px 44px rgba(15, 45, 85, 0.08);
-            padding: 0.95rem 0.85rem 1rem;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 1rem 0 0;
         }
         .guide-panel-title {
             display: flex;
@@ -428,24 +436,21 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 0.28rem;
+            gap: 0.4rem;
             width: 100%;
             height: 100%;
-            padding: 0.72rem 0.8rem 0.75rem;
-            border: 1px solid #E3EAF3;
-            border-radius: 0.9rem;
-            background: #F7FAFD;
+            padding: 1.05rem 1.1rem 1.1rem;
+            border: 0;
+            border-radius: 1rem;
+            background: #F8FAFC;
             color: inherit;
             text-decoration: none;
         }
         .guide-card--link {
-            transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+            transition: background 0.15s ease;
         }
         .guide-card--link:hover {
-            border-color: #0055AA;
-            background: #ffffff;
-            box-shadow: 0 12px 26px rgba(0, 85, 170, 0.12);
-            transform: translateY(-2px);
+            background: #F1F5F9;
         }
         .guide-card-icon {
             align-items: center;
@@ -514,16 +519,30 @@
             transition: transform 0.15s ease;
         }
         .guide-card--link:hover .guide-card-action svg { transform: translateX(3px); }
-        @media (min-width: 640px) {
-            .guide-tab { padding: 0.55rem 1.15rem; font-size: 0.95rem; }
+        @media (min-width: 390px) {
+            .guide-tab {
+                padding: 0 0.35rem;
+                font-size: 0.875rem;
+                letter-spacing: 0;
+            }
         }
         @media (min-width: 768px) {
-            .guide-panel { padding: 1.75rem 1.6rem 1.5rem; border-radius: 1.75rem; }
+            .guide-tabs {
+                display: flex;
+                justify-content: center;
+            }
+            .guide-tab {
+                flex: 0 0 auto;
+                height: 48px;
+                padding: 0 1.15rem;
+                font-size: 0.9375rem;
+            }
+            .guide-panel { padding: 1.35rem 0 0; }
             .guide-panel-title { font-size: 1.5rem; margin-bottom: 1.35rem; }
             .guide-card {
-                gap: 0.55rem;
-                padding: 1.05rem 1rem 1.1rem;
-                border-radius: 1.05rem;
+                gap: 0.65rem;
+                padding: 1.25rem 1.2rem 1.3rem;
+                border-radius: 1rem;
             }
             .guide-card-title { font-size: 1rem; line-height: 1.4; }
             .guide-card-detail { font-size: 0.875rem; line-height: 1.6; }
@@ -535,9 +554,9 @@
             }
         }
         @media (prefers-reduced-motion: reduce) {
+            .guide-tab,
             .guide-card--link,
             .guide-card-action svg { transition: none; }
-            .guide-card--link:hover { transform: none; }
         }
         /* Focus state for accessibility */
         a:focus, button:focus, input:focus {
@@ -1761,10 +1780,10 @@
                 <div class="w-16 sm:w-20 h-1.5 sm:h-2 bg-[#FFD700] mx-auto mt-4 sm:mt-6"></div>
             </div>
 
-            <div class="guide-tabs mb-6 sm:mb-8" role="tablist" aria-label="대상별 참여 방법">
-                <button type="button" onclick="showTab('당사자')" id="tab-당사자" class="tab-btn guide-tab is-active" role="tab" aria-selected="true" aria-controls="tab-content"><span class="guide-tab-check" aria-hidden="true"></span>당사자를 위해</button>
-                <button type="button" onclick="showTab('일반인')" id="tab-일반인" class="tab-btn guide-tab" role="tab" aria-selected="false" aria-controls="tab-content"><span class="guide-tab-check" aria-hidden="true"></span>일반인을 위해</button>
-                <button type="button" onclick="showTab('기업')" id="tab-기업" class="tab-btn guide-tab" role="tab" aria-selected="false" aria-controls="tab-content"><span class="guide-tab-check" aria-hidden="true"></span>기업/교육자를 위해</button>
+            <div class="guide-tabs" role="tablist" aria-label="대상별 참여 방법">
+                <button type="button" onclick="showTab('당사자')" id="tab-당사자" class="tab-btn guide-tab is-active" role="tab" aria-selected="true" aria-controls="tab-content">당사자를 위해</button>
+                <button type="button" onclick="showTab('일반인')" id="tab-일반인" class="tab-btn guide-tab" role="tab" aria-selected="false" aria-controls="tab-content">일반인을 위해</button>
+                <button type="button" onclick="showTab('기업')" id="tab-기업" class="tab-btn guide-tab" role="tab" aria-selected="false" aria-controls="tab-content">기업/교육자를 위해</button>
             </div>
 
             <div id="tab-content" class="guide-panel" role="tabpanel" aria-labelledby="tab-당사자"></div>
@@ -2207,7 +2226,7 @@
             
             contentDiv.innerHTML = `
                 <h3 class="guide-panel-title">${escapeHtml(content.title)}</h3>
-                <ul class="guide-grid grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-4">
+                <ul class="guide-grid grid grid-cols-1 md:grid-cols-3 gap-4">
                     ${content.items.map((item) => {
                         const status = item.status
                             ? `<sup class="guide-status">${escapeHtml(item.status)}</sup>`
