@@ -222,30 +222,33 @@
         .guide-tabs {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: stretch;
             width: 100%;
             margin: 0;
             padding: 0;
-            background: transparent;
+            column-gap: 2px;
+            background: #E2ECF7;
             border: 0;
-            border-bottom: 1px solid #e2e8f0;
-            border-radius: 0;
-            gap: 0;
+            border-radius: 1rem 1rem 0 0;
         }
         .guide-tab {
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
+            box-sizing: border-box;
             min-width: 0;
             height: 44px;
             margin: 0;
             padding: 0 0.2rem;
             border: 0;
-            border-radius: 0.7rem 0.7rem 0 0;
-            background: transparent;
-            color: #374151;
+            border-top: 3px solid transparent;
+            border-bottom: 2px solid #8FA9C8;
+            border-radius: 0.75rem 0.75rem 0 0;
+            background: #D3E2F4;
+            color: #334155;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             line-height: 1;
             letter-spacing: -0.01em;
             white-space: nowrap;
@@ -255,29 +258,24 @@
             -webkit-tap-highlight-color: transparent;
             transition: color 0.15s ease, background 0.15s ease;
         }
+        .guide-tab:first-child { border-top-left-radius: 1rem; }
+        .guide-tab:last-child { border-top-right-radius: 1rem; }
         .guide-tab:hover {
-            background: rgba(239, 246, 255, 0.45);
-            color: #0052A5;
+            background: #C5D6EC;
+            color: #1E293B;
         }
         .guide-tab.is-active {
-            background: rgba(239, 246, 255, 0.6);
+            z-index: 1;
+            background: #F4F7FB;
+            border-top-color: #0052A5;
+            border-bottom-color: #F4F7FB;
             color: #0052A5;
             font-weight: 800;
             text-decoration: none;
-            box-shadow: none;
-        }
-        .guide-tab.is-active::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -1px;
-            height: 3px;
-            background: #0052A5;
-            border-radius: 2px 2px 0 0;
+            box-shadow: 0 2px 0 #F4F7FB;
         }
         .guide-tab.is-active:hover {
-            background: rgba(239, 246, 255, 0.6);
+            background: #F4F7FB;
             color: #0052A5;
         }
         button.guide-tab:focus { outline: none; }
@@ -399,29 +397,19 @@
         }
         .count-loading { color: #fff; font-weight: 800; font-size: 1rem; }
         .guide-panel {
-            background: transparent;
+            background: #F4F7FB;
             border: 0;
-            border-radius: 0;
+            border-radius: 0 0 1rem 1rem;
             box-shadow: none;
-            padding: 1rem 0 0;
+            padding: 1.25rem 0.75rem;
         }
         .guide-panel-title {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 0.45rem;
-            margin: 0 0 0.8rem;
+            display: block;
+            margin: 0 0 0.85rem;
             color: #0055AA;
             font-size: 1.1rem;
             font-weight: 900;
             line-height: 1.35;
-        }
-        .guide-panel-title::after {
-            content: "";
-            width: 2.5rem;
-            height: 0.28rem;
-            border-radius: 999px;
-            background: #FFD700;
         }
         .guide-grid {
             list-style: none;
@@ -442,15 +430,17 @@
             padding: 1.05rem 1.1rem 1.1rem;
             border: 0;
             border-radius: 1rem;
-            background: #F8FAFC;
+            background: #ffffff;
             color: inherit;
             text-decoration: none;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
         }
         .guide-card--link {
-            transition: background 0.15s ease;
+            transition: box-shadow 0.15s ease;
         }
         .guide-card--link:hover {
-            background: #F1F5F9;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
         }
         .guide-card-icon {
             align-items: center;
@@ -521,23 +511,25 @@
         .guide-card--link:hover .guide-card-action svg { transform: translateX(3px); }
         @media (min-width: 390px) {
             .guide-tab {
-                padding: 0 0.35rem;
+                padding: 0 0.15rem;
                 font-size: 0.875rem;
-                letter-spacing: 0;
+                letter-spacing: -0.02em;
             }
+        }
+        @media (min-width: 640px) {
+            .guide-panel { padding: 1.75rem 1.5rem; }
         }
         @media (min-width: 768px) {
             .guide-tabs {
-                display: flex;
-                justify-content: center;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
             }
             .guide-tab {
-                flex: 0 0 auto;
                 height: 48px;
-                padding: 0 1.15rem;
-                font-size: 0.9375rem;
+                padding: 0 1rem;
+                font-size: 1rem;
+                letter-spacing: 0;
             }
-            .guide-panel { padding: 1.35rem 0 0; }
             .guide-panel-title { font-size: 1.5rem; margin-bottom: 1.35rem; }
             .guide-card {
                 gap: 0.65rem;
