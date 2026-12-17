@@ -250,59 +250,6 @@
             text-decoration: underline;
             text-underline-offset: 0.2em;
         }
-        input::placeholder,
-        textarea::placeholder {
-            color: #374151;
-            opacity: 1;
-        }
-        .sign-input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 0.75rem;
-            border: 2px solid #374151;
-            background: #fff;
-            color: #111827;
-            font-size: 1rem;
-        }
-        .sign-input:focus { border-color: #0055AA; outline: 3px solid #FFD700; outline-offset: 2px; }
-        .field-label {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            margin-bottom: 0.25rem;
-            font-size: 0.875rem;
-            font-weight: 800;
-            color: #111827;
-        }
-        .field-tag {
-            display: inline-flex;
-            align-items: center;
-            min-height: 1.35rem;
-            padding: 0 0.4rem;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 900;
-            line-height: 1;
-        }
-        .field-tag-req { background: #0055AA; color: #fff; }
-        .field-tag-opt { background: #fff; color: #1F2937; border: 1.5px solid #374151; }
-        .consent-row { display: flex; align-items: flex-start; gap: 0.75rem; }
-        .consent-row input { width: 1.25rem; height: 1.25rem; margin-top: 0.2rem; accent-color: #0055AA; flex-shrink: 0; }
-        .consent-row label { font-size: 0.9375rem; line-height: 1.55; color: #1F2937; font-weight: 600; }
-        .sign-brief {
-            margin-top: 1rem;
-            padding: 0.9rem 1rem;
-            border-radius: 0.9rem;
-            background: #F8FAFC;
-            border: 1.5px solid #374151;
-            color: #1F2937;
-            font-size: 0.875rem;
-            line-height: 1.6;
-        }
-        .sign-brief h3 { font-size: 0.95rem; font-weight: 900; color: #0055AA; margin-bottom: 0.35rem; }
-        .sign-brief dt { font-weight: 900; }
-        .sign-brief dd { margin: 0 0 0.45rem; }
-        .sign-brief a { color: #0055AA; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
         .hero-secondary {
             display: flex;
             flex-direction: column;
@@ -819,16 +766,15 @@
             #comment-form .comment-submit-btn {
                 padding: 0 0.9rem;
             }
-            .consent-row input {
-                width: 1.35rem;
-                height: 1.35rem;
+            #agree {
+                width: 2.75rem;
+                height: 2.75rem;
             }
-            .consent-row label {
+            label[for="agree"] {
                 min-height: 2.75rem;
                 display: flex;
                 align-items: center;
-                flex-wrap: wrap;
-                gap: 0.35rem;
+                font-size: 0.9375rem;
             }
         }
     </style>
@@ -1190,62 +1136,28 @@
                 </div>
             </div>
 
-            <!-- 서명 폼. 섹션 순서를 유지하고, 이 폼을 첫 행동으로 둡니다. -->
+            <!-- 서명 폼 -->
             <div class="bg-white p-5 sm:p-8 rounded-2xl sm:rounded-3xl shadow-2xl z-10">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-[#0055AA] mb-4 sm:mb-6 text-center">지금 지지에 동참하세요</h2>
                 <div class="space-y-3 sm:space-y-4">
                     <div>
-                        <label for="signer-name" class="field-label">성함 / 닉네임 <span class="field-tag field-tag-req">필수</span></label>
-                        <input type="text" id="signer-name" name="name" required aria-required="true" autocomplete="name" placeholder="홍길동" class="sign-input">
+                        <label for="signer-name" class="block text-sm font-bold text-gray-700 mb-1">성함 / 닉네임</label>
+                        <input type="text" id="signer-name" placeholder="홍길동" class="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#0055AA] transition-all text-base">
                     </div>
                     <div>
-                        <label for="signer-email" class="field-label">이메일 주소 <span class="field-tag field-tag-opt">선택</span></label>
-                        <input type="email" id="signer-email" name="email" aria-required="false" autocomplete="email" placeholder="example@email.com" class="sign-input">
+                        <label for="signer-email" class="block text-sm font-bold text-gray-700 mb-1">이메일 주소</label>
+                        <input type="email" id="signer-email" placeholder="example@email.com" class="w-full px-4 py-3 rounded-xl border-2 border-gray-100 focus:border-[#0055AA] transition-all text-base">
                     </div>
-                    <div class="consent-row">
-                        <input type="checkbox" id="agree-privacy" name="agree-privacy" required aria-required="true">
-                        <label for="agree-privacy">
-                            <span class="field-tag field-tag-req">필수</span>
-                            개인정보 수집·이용에 동의합니다. 성함은 필수이고 이메일은 선택입니다.
-                            <a href="/privacy" class="text-[#0055AA] font-black underline underline-offset-2">개인정보 처리방침</a>
+                    <div class="flex items-start gap-3 py-2">
+                        <input type="checkbox" id="agree" class="mt-1 w-5 h-5 accent-[#0055AA] shrink-0">
+                        <label for="agree" class="text-xs text-gray-500 leading-relaxed break-keep">
+                            개인정보 수집 및 이용에 동의하며, 다름색 비영리기관 설립 준비위원회의 소식을 받아보는 것에 동의합니다.
                         </label>
                     </div>
-                    <div class="consent-row">
-                        <input type="checkbox" id="agree-news" name="agree-news" aria-required="false">
-                        <label for="agree-news">
-                            <span class="field-tag field-tag-opt">선택</span>
-                            다름색 비영리기관 설립 준비위원회의 소식을 받겠습니다. 동의하지 않아도 서명할 수 있습니다.
-                        </label>
-                    </div>
-                    <button type="button" onclick="handleSignature()" class="w-full bg-[#FFD700] text-[#0055AA] font-black text-base sm:text-lg py-3.5 sm:py-4 rounded-xl shadow-lg hover:bg-yellow-400 transition-all transform active:scale-95">
+                    <button onclick="handleSignature()" class="w-full bg-[#FFD700] text-[#0055AA] font-black text-base sm:text-lg py-3.5 sm:py-4 rounded-xl shadow-lg hover:bg-yellow-400 transition-all transform active:scale-95">
                         지지 서명하기
                     </button>
                 </div>
-                <aside class="sign-brief" aria-label="서명 안내">
-                    <h3>서명 안내</h3>
-                    <dl>
-                        <div>
-                            <dt>왜 첫 150명인가요</dt>
-                            <dd>약 150만 명의 색약인(색각이상자)을 상징하는 시작의 숫자, 첫 150명입니다.</dd>
-                        </div>
-                        <div>
-                            <dt>언제까지 모으나</dt>
-                            <dd>마감일은 따로 없습니다. 첫 150명이 모일 때까지 서명을 받습니다.</dd>
-                        </div>
-                        <div>
-                            <dt>첫 150명이 모이면</dt>
-                            <dd>비영리단체를 설립하고, 색약인의 권리 옹호 활동을 본격적으로 시작할 계획입니다.</dd>
-                        </div>
-                        <div>
-                            <dt>서명 정보는</dt>
-                            <dd>개인정보 처리방침에 적힌 범위만 씁니다. 설립 취지에 대한 지지 확인과 집계에 쓰고, 소식은 수신에 동의한 경우에만 안내합니다. <a href="/privacy">개인정보 처리방침</a></dd>
-                        </div>
-                        <div>
-                            <dt>운영</dt>
-                            <dd>다름색 비영리기관 설립 준비위원회</dd>
-                        </div>
-                    </dl>
-                </aside>
             </div>
             <div class="hero-secondary md:col-span-2 relative z-10">
                 <a href="/simulator">시각 체험하기</a>
@@ -1658,7 +1570,7 @@
             <div class="mb-10 sm:mb-12 max-w-4xl">
                 <div class="text-xl sm:text-2xl font-black text-white mb-4">다름색</div>
                 <p class="text-sm sm:text-base leading-relaxed break-keep">
-                    다름색 비영리기관 설립 준비위원회. 서명은 약 150만 명의 색약인(색각이상자)을 상징하는 시작의 숫자, 첫 150명을 모으는 일입니다. 함께할 첫 150명이 모이면 비영리단체를 설립하고 색약인의 권리 옹호 활동을 본격적으로 시작할 계획입니다. 서명 정보는 설립 취지에 대한 지지 확인과 집계에 쓰고, 소식은 수신에 동의한 경우에만 안내합니다.
+                    다름색 비영리기관 설립 준비위원회. 서명은 약 150만 명의 색약인(색각이상자)을 상징하는 시작의 숫자, 첫 150명을 모으는 일입니다. 함께할 첫 150명이 모이면 비영리단체를 설립하고 색약인의 권리 옹호 활동을 본격적으로 시작할 계획입니다. 서명 정보는 개인정보 처리방침에 적힌 대로 설립 취지 지지 확인과 집계, 문의 응대와 관련 소식 안내에 씁니다.
                 </p>
             </div>
             <div class="grid md:grid-cols-2 gap-8 sm:gap-12">
@@ -1953,10 +1865,9 @@
         }
 
         async function handleSignature() {
-            const name = document.getElementById('signer-name').value.trim();
-            const email = document.getElementById('signer-email').value.trim();
-            const agreed = document.getElementById('agree-privacy').checked;
-            const newsConsent = document.getElementById('agree-news').checked;
+            const name = document.getElementById('signer-name').value;
+            const email = document.getElementById('signer-email').value;
+            const agreed = document.getElementById('agree').checked;
 
             if(!name) { alert('성함을 입력해주세요.'); return; }
             if(!agreed) { alert('개인정보 수집 및 이용에 동의해주세요.'); return; }
@@ -1967,7 +1878,7 @@
                     alert('이미 서명에 참여한 이메일입니다.');
                     return;
                 }
-                rows.push({ name, email: email || null, agreed: true, newsConsent, created_at: new Date().toISOString() });
+                rows.push({ name, email: email || null, agreed, created_at: new Date().toISOString() });
                 writeLocal('signatures', rows);
                 signatureCount = signatureCount == null ? rows.length : signatureCount + 1;
                 updateProgress();
@@ -1979,7 +1890,7 @@
                 const response = await fetch(apiUrl('/api/signatures'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, email, agreed: true, newsConsent })
+                    body: JSON.stringify({ name, email, agreed })
                 });
 
                 const data = await response.json();

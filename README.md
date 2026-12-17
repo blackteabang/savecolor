@@ -30,12 +30,6 @@ npm run cf:migrate:remote
 npm run cf:seed:remote
 ```
 
-서명 동의 분리(개인정보 수집·이용은 필수, 소식 수신은 선택)를 쓰려면 배포 전에 아래를 한 번만 적용합니다. 기존 서명의 `news_consent`는 비워 두며, 예전 한 칸 동의는 `agreed`에 그대로 남습니다. 이미 컬럼이 있으면 "duplicate column name"으로 실패하므로 다시 실행하지 않습니다.
-
-```bash
-npx wrangler d1 execute savecolor --remote --file=./migrations/0005_signature_news_consent.sql
-```
-
 이미 시드된 D1의 FAQ에 출처를 넣고 4번(청황) 답변을 고치려면, 전체를 다시 시드하지 말고 아래만 적용합니다. 질문을 관리자에서 고친 행은 출처를 덮어쓰지 않고, 옛 문장 “후천성인 경우가 대부분”이 남은 답변만 바꿉니다. 서명 데이터는 건드리지 않습니다.
 
 ```bash

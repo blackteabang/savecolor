@@ -94,13 +94,12 @@
                                 <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">ID</th>
                                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">이름/닉네임</th>
                                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">이메일</th>
-                                <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">소식 수신</th>
                                 <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">서명 일시</th>
                                 <th scope="col" class="px-3 py-3.5 text-right text-sm font-semibold text-gray-900">관리</th>
                             </tr>
                         </thead>
                         <tbody id="signature-table-body" class="divide-y divide-gray-200 bg-white">
-                            <tr><td colspan="6" class="py-4 text-center text-sm text-gray-500">데이터를 불러오는 중입니다...</td></tr>
+                            <tr><td colspan="5" class="py-4 text-center text-sm text-gray-500">데이터를 불러오는 중입니다...</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -412,21 +411,15 @@
                 tbody.innerHTML = '';
 
                 if (data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-center text-sm text-gray-500">아직 서명한 사람이 없습니다.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-sm text-gray-500">아직 서명한 사람이 없습니다.</td></tr>';
                 } else {
                     data.forEach((sig) => {
                         const date = new Date(sig.created_at).toLocaleString('ko-KR');
-                        const news = sig.news_consent === 1 || sig.news_consent === true
-                            ? '동의'
-                            : sig.news_consent === 0 || sig.news_consent === false
-                                ? '미동의'
-                                : '이전 묶음 동의';
                         const tr = document.createElement('tr');
                         tr.innerHTML = `
                             <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">${sig.id}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-700"></td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500"></td>
-                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-700">${news}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">${date}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-right">
                                 <button type="button" data-id="${sig.id}" class="text-red-500 hover:text-red-700 font-bold delete-sig-btn">삭제</button>
@@ -445,7 +438,7 @@
             } catch (error) {
                 console.error('Error:', error);
                 document.getElementById('signature-table-body').innerHTML =
-                    '<tr><td colspan="6" class="py-4 text-center text-sm text-red-500">데이터를 불러오는데 실패했습니다.</td></tr>';
+                    '<tr><td colspan="5" class="py-4 text-center text-sm text-red-500">데이터를 불러오는데 실패했습니다.</td></tr>';
             }
         }
 

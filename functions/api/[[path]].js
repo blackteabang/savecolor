@@ -39,38 +39,6 @@ function baseSignatures(env) {
   return Number(getEnv(env, 'BASE_SIGNATURES', '50')) || 50;
 }
 
-function isMissingNewsColumn(error) {
-  return /no such column:\s*news_consent/i.test(String(error && (error.message || error)));
-}
-
-async function readSignatures(env) {
-  try {
-    const { results } = await env.DB.prepare(
-      'SELECT id, name, email, agreed, news_consent, created_at FROM signatures ORDER BY datetime(created_at) DESC'
-    ).all();
-    return results || [];
-  } catch (error) {
-    if (!isMissingNewsColumn(error)) throw error;
-    const { results } = await env.DB.prepare(
-      'SELECT id, name, email, agreed, created_at FROM signatures ORDER BY datetime(created_at) DESC'
-    ).all();
-    return (results || []).map((row) => ({ ...row, news_consent: null }));
-  }
-}
-
-async function insertSignature(env, name, email, agreed, newsConsent) {
-  try {
-    await env.DB.prepare(
-      'INSERT INTO signatures (name, email, agreed, news_consent) VALUES (?, ?, ?, ?)'
-    ).bind(name, email, agreed, newsConsent).run();
-  } catch (error) {
-    if (!isMissingNewsColumn(error)) throw error;
-    await env.DB.prepare(
-      'INSERT INTO signatures (name, email, agreed) VALUES (?, ?, ?)'
-    ).bind(name, email, agreed).run();
-  }
-}
-
 // ---------- Media (press / video / etc) ----------
 const MEDIA_TYPES = ['article', 'video', 'etc'];
 const MEDIA_LIMITS = { outlet: 50, title: 200, summary: 500, reporter: 50, url: 1000, image: 1000 };
@@ -262,7 +230,10 @@ export async function onRequest(context) {
     // GET /api/signatures (admin)
     if (route === 'signatures' && method === 'GET') {
       if (!requireAdmin(request, env)) return json({ error: 'Unauthorized' }, 401);
-      return json(await readSignatures(env));
+      const { results } = await env.DB.prepare(
+        'SELECT id, name, email, created_at FROM signatures ORDER BY datetime(created_at) DESC'
+      ).all();
+      return json(results || []);
     }
 
     // POST /api/signatures
@@ -271,16 +242,16 @@ export async function onRequest(context) {
       const name = typeof body.name === 'string' ? body.name.trim() : '';
       const email = typeof body.email === 'string' && body.email.trim() ? body.email.trim() : null;
       const agreed = body.agreed === true ? 1 : 0;
-      const newsConsent = body.newsConsent === true ? 1 : 0;
-      if (!name) return json({ error: '성함을 입력해주세요.' }, 400);
-      if (!agreed) return json({ error: '개인정보 수집·이용 동의가 필요합니다.' }, 400);
+      if (!name) return json({ error: 'Name is required' }, 400);
 
       if (email) {
         const existing = await env.DB.prepare('SELECT id FROM signatures WHERE email = ?').bind(email).first();
         if (existing) return json({ error: '이미 서명에 참여한 이메일입니다.' }, 409);
       }
 
-      await insertSignature(env, name, email, agreed, newsConsent);
+      await env.DB.prepare(
+        'INSERT INTO signatures (name, email, agreed) VALUES (?, ?, ?)'
+      ).bind(name, email, agreed).run();
 
       const row = await env.DB.prepare('SELECT COUNT(*) AS count FROM signatures').first();
       return json(

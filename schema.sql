@@ -6,7 +6,6 @@ CREATE TABLE IF NOT EXISTS signatures (
     name VARCHAR(255) NOT NULL,
     email VARCHAR(255),
     agreed BOOLEAN DEFAULT TRUE,
-    news_consent TINYINT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
