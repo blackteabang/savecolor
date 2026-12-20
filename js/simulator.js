@@ -212,115 +212,144 @@
         ctx.restore();
     }
 
-    function drawLamp(ctx, x, y, color, on) {
-        if (on) {
-            const glow = ctx.createRadialGradient(x, y, 8, x, y, 78);
-            glow.addColorStop(0, color);
-            glow.addColorStop(1, 'rgba(0,0,0,0)');
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(x, y, 78, 0, Math.PI * 2);
-            ctx.fill();
-        }
+    function drawParkedCar(ctx, x, y, w, h, body) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(15,23,42,0.35)';
         ctx.beginPath();
-        ctx.arc(x, y, 40, 0, Math.PI * 2);
-        ctx.fillStyle = on ? color : '#1f2937';
+        ctx.ellipse(x + w / 2, y + h * 0.92, w * 0.4, h * 0.08, 0, 0, Math.PI * 2);
+        ctx.fill();
+        rr(ctx, x + w * 0.16, y, w * 0.68, h * 0.46, 18);
+        ctx.fillStyle = body;
+        ctx.fill();
+        rr(ctx, x, y + h * 0.3, w, h * 0.52, 20);
+        ctx.fillStyle = body;
+        ctx.fill();
+        rr(ctx, x + w * 0.22, y + h * 0.08, w * 0.56, h * 0.28, 12);
+        ctx.fillStyle = '#dbeafe';
+        ctx.fill();
+        ctx.fillStyle = '#93c5fd';
+        ctx.fillRect(x + w * 0.48, y + h * 0.1, 5, h * 0.24);
+        ctx.fillStyle = '#111827';
+        ctx.beginPath();
+        ctx.arc(x + w * 0.22, y + h * 0.8, h * 0.13, 0, Math.PI * 2);
+        ctx.arc(x + w * 0.78, y + h * 0.8, h * 0.13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(x + w * 0.12, y + h * 0.52, 7, 0, Math.PI * 2);
+        ctx.arc(x + w * 0.88, y + h * 0.52, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function drawParkingLed(ctx, x, y, vacant) {
+        const core = vacant ? '#22C55E' : '#EF4444';
+        const deep = vacant ? '#16A34A' : '#DC2626';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(x - 5, 78, 10, y - 108);
+        rr(ctx, x - 42, y - 34, 84, 68, 16);
+        ctx.fillStyle = '#020617';
+        ctx.fill();
+        const glow = ctx.createRadialGradient(x, y, 8, x, y, 78);
+        glow.addColorStop(0, core);
+        glow.addColorStop(0.4, vacant ? 'rgba(34,197,94,0.5)' : 'rgba(239,68,68,0.5)');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(x, y, 78, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(x, y, 22, 0, Math.PI * 2);
+        ctx.fillStyle = core;
         ctx.fill();
         ctx.lineWidth = 4;
-        ctx.strokeStyle = '#0f172a';
+        ctx.strokeStyle = deep;
         ctx.stroke();
-    }
-
-    function drawPerson(ctx, x, y, color, walking) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.fillStyle = color;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 8;
-        ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.arc(0, 0, 14, 0, Math.PI * 2);
+        ctx.arc(x - 7, y - 7, 6, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
         ctx.fill();
-        ctx.beginPath();
-        if (walking) {
-            ctx.moveTo(0, 16);
-            ctx.lineTo(8, 48);
-            ctx.moveTo(0, 24);
-            ctx.lineTo(-24, 40);
-            ctx.moveTo(2, 24);
-            ctx.lineTo(26, 16);
-            ctx.moveTo(8, 48);
-            ctx.lineTo(-12, 80);
-            ctx.moveTo(8, 48);
-            ctx.lineTo(28, 74);
-        } else {
-            ctx.moveTo(0, 16);
-            ctx.lineTo(0, 52);
-            ctx.moveTo(-22, 32);
-            ctx.lineTo(22, 32);
-            ctx.moveTo(0, 52);
-            ctx.lineTo(-16, 86);
-            ctx.moveTo(0, 52);
-            ctx.lineTo(16, 86);
-        }
-        ctx.stroke();
-        ctx.restore();
     }
 
-    function pill(ctx, str, x, y, opt) {
-        if (drawCompact) return;
-        const o = opt || {};
-        const size = o.size || 24;
-        ctx.save();
-        ctx.font = '800 ' + size + 'px Pretendard, "Noto Sans KR", sans-serif';
-        const width = ctx.measureText(str).width;
-        const padX = 16;
-        const boxH = size + 18;
-        const left = (o.align === 'center' ? x - width / 2 : x) - padX;
-        rr(ctx, left, y, width + padX * 2, boxH, boxH / 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-        ctx.restore();
-        text(ctx, str, o.align === 'center' ? x : x, y + 8, {
-            size: size,
-            weight: 800,
-            align: o.align || 'left',
-            color: '#111827'
-        });
-    }
-
-    function drawTraffic(ctx, w, h) {
-        const sky = ctx.createLinearGradient(0, 0, 0, h * 0.78);
-        sky.addColorStop(0, '#e0f2fe');
-        sky.addColorStop(1, '#bae6fd');
-        ctx.fillStyle = sky;
+    function drawParking(ctx, w, h) {
+        ctx.fillStyle = '#0f172a';
         ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#374151';
-        ctx.fillRect(0, 590, w, h - 590);
-        ctx.fillStyle = '#f8fafc';
-        for (let i = 0; i < 6; i++) ctx.fillRect(390 + i * 72, 640, 40, 14);
 
-        function housing(x, y, lit) {
-            rr(ctx, x, y, 500, 150, 28);
-            ctx.fillStyle = '#111827';
+        const ceiling = ctx.createLinearGradient(0, 0, 0, 210);
+        ceiling.addColorStop(0, '#020617');
+        ceiling.addColorStop(1, '#1e293b');
+        ctx.fillStyle = ceiling;
+        ctx.fillRect(0, 0, w, 210);
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(0, 196, w, 16);
+        ctx.fillStyle = '#475569';
+        for (let i = 0; i < 5; i++) {
+            rr(ctx, 90 + i * 220, 28, 120, 14, 4);
             ctx.fill();
-            const colors = ['#FF2A2A', '#F5B400', '#22C55E'];
-            for (let i = 0; i < 3; i++) drawLamp(ctx, x + 90 + i * 160, y + 75, colors[i], i === lit);
         }
-        housing(70, 70, 0);
-        housing(640, 70, 2);
-        pill(ctx, '왼쪽 신호 · 빨간 불이 켜짐', 70, 240, { size: 24 });
-        pill(ctx, '오른쪽 신호 · 초록 불이 켜짐', 640, 240, { size: 24 });
 
-        function pedBox(x, color, walking, label) {
-            rr(ctx, x, 360, 160, 190, 18);
-            ctx.fillStyle = '#111827';
-            ctx.fill();
-            drawPerson(ctx, x + 80, 400, color, walking);
-            pill(ctx, label, x + 80, 568, { size: 22, align: 'center' });
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(0, 212, w, 150);
+        function pillar(x) {
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(x, 212, 70, 430);
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(x + 12, 212, 12, 430);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(x + 8, 430, 54, 18);
         }
-        pedBox(250, '#FF2A2A', false, '서 있음');
-        pedBox(790, '#22C55E', true, '걷는 중');
+        pillar(28);
+        pillar(w - 98);
+
+        const floor = ctx.createLinearGradient(0, 350, 0, h);
+        floor.addColorStop(0, '#334155');
+        floor.addColorStop(1, '#111827');
+        ctx.fillStyle = floor;
+        ctx.fillRect(0, 350, w, h - 350);
+
+        ctx.fillStyle = '#1f2937';
+        ctx.beginPath();
+        ctx.moveTo(250, 350);
+        ctx.lineTo(950, 350);
+        ctx.lineTo(1080, h);
+        ctx.lineTo(120, h);
+        ctx.closePath();
+        ctx.fill();
+
+        const bays = [
+            { vacant: false, car: '#2563eb' },
+            { vacant: true, car: null },
+            { vacant: false, car: '#cbd5e1' },
+            { vacant: true, car: null }
+        ];
+        bays.forEach(function (bay, i) {
+            const near = 168 + i * 216;
+            const far = 198 + i * 200;
+            ctx.fillStyle = bay.vacant ? '#475569' : '#3f4b5c';
+            ctx.beginPath();
+            ctx.moveTo(far, 368);
+            ctx.lineTo(far + 176, 368);
+            ctx.lineTo(near + 196, 700);
+            ctx.lineTo(near, 700);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#f8fafc';
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.moveTo(far, 368);
+            ctx.lineTo(near, 700);
+            ctx.moveTo(far + 176, 368);
+            ctx.lineTo(near + 196, 700);
+            ctx.stroke();
+            ctx.strokeStyle = '#facc15';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.moveTo(near + 18, 686);
+            ctx.lineTo(near + 178, 686);
+            ctx.stroke();
+            if (bay.car) drawParkedCar(ctx, near + 28, 455, 150, 190, bay.car);
+            drawParkingLed(ctx, 255 + i * 230, 128, bay.vacant);
+        });
     }
 
     function drawSubway(ctx, w, h) {
@@ -528,12 +557,19 @@
         ctx.stroke();
     }
 
+    const SCENE_ALIAS = { traffic: 'parking' };
+
+    function resolveSceneId(id) {
+        if (!id) return id;
+        return SCENE_ALIAS[id] || id;
+    }
+
     const SCENES = [
         {
-            id: 'traffic',
-            name: '신호등',
-            caption: '왼쪽은 빨간 불, 오른쪽은 초록 불입니다.',
-            draw: drawTraffic
+            id: 'parking',
+            name: '주차장 빈자리 표시등',
+            caption: '실내 주차장은 빈자리와 만차를 천장 LED의 초록과 빨강만으로 알려 주는 곳이 많습니다. 적록색약이 있으면 두 불이 거의 같은 색으로 보여, 통로를 달리며 빈자리를 찾기 어렵습니다. 파랑과 주황처럼 구분되는 색을 쓰거나, 아이콘과 글자를 함께 두면 누구든 알아볼 수 있습니다.',
+            draw: drawParking
         },
         {
             id: 'subway',
@@ -680,7 +716,7 @@
     }
 
     function initPage() {
-        const state = { type: 'deutan', severity: 100, scene: null, userPhoto: false, camera: false };
+        const state = { type: 'deutan', severity: 100, scene: null, userPhoto: false, camera: false, legacyScene: false };
         const HUB_TITLE = '약 150만 명이 보는 색을 카메라로 확인해 보세요';
         const CAMERA_TITLE = '사진을 찍어서 색약자가 보는 시선을 확인해보세요.';
         let cameraOn = false;
@@ -884,7 +920,7 @@
 
         function showScene(id, opts) {
             stopCamera(false);
-            const scene = sceneById[id] || sceneById.traffic;
+            const scene = sceneById[resolveSceneId(id)] || sceneById.parking;
             state.scene = scene.id;
             state.userPhoto = false;
             state.camera = false;
@@ -1054,7 +1090,10 @@
             const params = new URLSearchParams(location.search);
             const type = params.get('type');
             if (TYPE_LABEL[type]) state.type = type;
-            state.scene = sceneById[params.get('scene')] ? params.get('scene') : null;
+            const requested = params.get('scene');
+            const sceneId = resolveSceneId(requested);
+            state.scene = sceneById[sceneId] ? sceneId : null;
+            state.legacyScene = requested === 'traffic' && state.scene === 'parking';
             state.camera = params.get('camera') === '1' && !state.scene;
         }
 
@@ -1495,6 +1534,7 @@
                 try { buildScenes(); } catch (err) { console.error(err); }
                 if (state.scene) {
                     try { showScene(state.scene, { silent: true, keepUrl: true }); } catch (err) { console.error(err); }
+                    if (state.legacyScene) syncUrl();
                 } else if (state.camera) {
                     try { openCameraScreen(false); } catch (err) { console.error(err); }
                 }
