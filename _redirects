@@ -1,3 +1,3 @@
-# 대표 주소는 https://savecolor.org 입니다.
-# /media.html 같은 주소는 Cloudflare Pages 가 이미 /media 로 보냅니다.
-https://www.savecolor.org/* https://savecolor.org/:splat 301
+# 호스트 전체 리다이렉트(www → savecolor.org)는 이 파일에서 동작하지 않습니다.
+# Cloudflare Pages 는 경로 리다이렉트만 읽고, 도메인 단위 규칙은 조용히 무시합니다.
+# www 를 대표 주소로 모으려면 존의 Redirect Rule 또는 Bulk Redirect 를 사용하세요.
