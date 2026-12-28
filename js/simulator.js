@@ -504,6 +504,161 @@
         });
     }
 
+    const BOARD_GREEN = '#2E7D32';
+    const BOARD_RED = '#D32F2F';
+    const BOARD_MAGENTA = '#D81B60';
+    const TILE_GREEN = '#4CAF50';
+    const TILE_RED = '#EF5350';
+    const TILE_MAGENTA = '#E91E63';
+
+    function drawMeeple(ctx, x, y, color, scale) {
+        const s = scale || 1;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(s, s);
+        ctx.fillStyle = 'rgba(15,23,42,0.22)';
+        ctx.beginPath();
+        ctx.ellipse(0, 46, 28, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(0, -28, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-13, -16);
+        ctx.lineTo(13, -16);
+        ctx.lineTo(18, 8);
+        ctx.lineTo(30, 18);
+        ctx.lineTo(24, 42);
+        ctx.lineTo(8, 42);
+        ctx.lineTo(6, 22);
+        ctx.lineTo(-6, 22);
+        ctx.lineTo(-8, 42);
+        ctx.lineTo(-24, 42);
+        ctx.lineTo(-30, 18);
+        ctx.lineTo(-18, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(-5, -32, 5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.38)';
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function drawBoardgame(ctx, w, h) {
+        const wall = ctx.createLinearGradient(0, 0, 0, 210);
+        wall.addColorStop(0, '#efe6d6');
+        wall.addColorStop(1, '#e2d3bb');
+        ctx.fillStyle = wall;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#d7c4a4';
+        ctx.fillRect(0, 168, w, h - 168);
+        ctx.fillStyle = '#cbb892';
+        for (let y = 188; y < h; y += 26) ctx.fillRect(0, y, w, 2);
+
+        text(ctx, '보드게임 카페', 48, 28, { size: 40, weight: 800 });
+        text(ctx, '말과 칸은 모두 같은 모양이고, 초록·자주·빨강 색만 다릅니다.', 48, 86, { size: 22, weight: 600, color: '#44403c' });
+
+        function mug(x, y, body) {
+            ctx.fillStyle = 'rgba(15,23,42,0.16)';
+            ctx.beginPath();
+            ctx.ellipse(x + 28, y + 62, 30, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+            rr(ctx, x, y, 56, 58, 12);
+            ctx.fillStyle = body;
+            ctx.fill();
+            ctx.strokeStyle = body;
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.arc(x + 62, y + 28, 14, -1.1, 1.1);
+            ctx.stroke();
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.ellipse(x + 28, y + 10, 20, 7, 0, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        mug(980, 40, '#0055AA');
+        mug(1060, 52, '#FFD700');
+
+        const boardX = 48;
+        const boardY = 148;
+        const boardW = 760;
+        const boardH = 548;
+        ctx.fillStyle = 'rgba(15,23,42,0.18)';
+        rr(ctx, boardX + 10, boardY + 14, boardW, boardH, 28);
+        ctx.fill();
+        rr(ctx, boardX, boardY, boardW, boardH, 28);
+        ctx.fillStyle = '#6b4a2b';
+        ctx.fill();
+        rr(ctx, boardX + 22, boardY + 22, boardW - 44, boardH - 44, 18);
+        ctx.fillStyle = '#f3e6cf';
+        ctx.fill();
+
+        const tiles = [
+            [TILE_GREEN, TILE_RED, TILE_MAGENTA, TILE_GREEN, TILE_RED],
+            [TILE_MAGENTA, TILE_GREEN, TILE_RED, TILE_MAGENTA, TILE_GREEN],
+            [TILE_RED, TILE_MAGENTA, TILE_GREEN, TILE_RED, TILE_MAGENTA],
+            [TILE_GREEN, TILE_RED, TILE_MAGENTA, TILE_GREEN, TILE_RED]
+        ];
+        const cols = 5;
+        const rows = 4;
+        const gap = 10;
+        const innerX = boardX + 40;
+        const innerY = boardY + 40;
+        const innerW = boardW - 80;
+        const innerH = boardH - 80;
+        const tileW = (innerW - gap * (cols - 1)) / cols;
+        const tileH = (innerH - gap * (rows - 1)) / rows;
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const x = innerX + c * (tileW + gap);
+                const y = innerY + r * (tileH + gap);
+                rr(ctx, x, y, tileW, tileH, 12);
+                ctx.fillStyle = tiles[r][c];
+                ctx.fill();
+            }
+        }
+
+        function tileCenter(c, r) {
+            return {
+                x: innerX + c * (tileW + gap) + tileW / 2,
+                y: innerY + r * (tileH + gap) + tileH / 2 + 8
+            };
+        }
+        const placed = [
+            { c: 1, r: 0, color: BOARD_GREEN },
+            { c: 3, r: 0, color: BOARD_MAGENTA },
+            { c: 0, r: 1, color: BOARD_RED },
+            { c: 2, r: 1, color: BOARD_GREEN },
+            { c: 4, r: 1, color: BOARD_MAGENTA },
+            { c: 1, r: 2, color: BOARD_RED },
+            { c: 3, r: 2, color: BOARD_GREEN },
+            { c: 0, r: 3, color: BOARD_MAGENTA },
+            { c: 2, r: 3, color: BOARD_RED },
+            { c: 4, r: 3, color: BOARD_GREEN }
+        ];
+        placed.forEach(function (piece) {
+            const p = tileCenter(piece.c, piece.r);
+            drawMeeple(ctx, p.x, p.y, piece.color, 0.92);
+        });
+
+        function sidePiece(x, y, color, label) {
+            rr(ctx, x, y, 300, 148, 22);
+            ctx.fillStyle = '#fffaf2';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#e7d7bc';
+            ctx.stroke();
+            drawMeeple(ctx, x + 78, y + 78, color, 1.18);
+            text(ctx, label, x + 148, y + 58, { size: 30, weight: 800 });
+        }
+        sidePiece(848, 168, BOARD_GREEN, '초록 말');
+        sidePiece(848, 336, BOARD_MAGENTA, '자주 말');
+        sidePiece(848, 504, BOARD_RED, '빨간 말');
+    }
+
     function drawChart(ctx, w, h) {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
@@ -570,6 +725,12 @@
             name: '주차장 빈자리 표시등',
             caption: '실내 주차장은 빈자리와 만차를 천장 LED의 초록과 빨강만으로 알려 주는 곳이 많습니다. 적록색약이 있으면 두 불이 거의 같은 색으로 보여, 통로를 달리며 빈자리를 찾기 어렵습니다. 파랑과 주황처럼 구분되는 색을 쓰거나, 아이콘과 글자를 함께 두면 누구든 알아볼 수 있습니다.',
             draw: drawParking
+        },
+        {
+            id: 'boardgame',
+            name: '보드게임 카페',
+            caption: '보드게임 카페에서는 보드 바탕과 말의 색을 초록, 자주, 빨강처럼 색만으로 나누는 경우가 많습니다. 모양이나 무늬가 없으면 적록색약이 있는 사람은 어느 말이 어느 칸인지, 누구의 말인지 구분하기 어렵습니다. 말마다 다른 모양·기호·무늬를 두면 색과 함께 누구든 알아볼 수 있습니다.',
+            draw: drawBoardgame
         },
         {
             id: 'subway',
